@@ -10,8 +10,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Vice City Xmas" />
-  <title>Grand Theft Santa: Vice City Christmas • Dec 21–27</title>
+  <meta name="apple-mobile-web-app-title" content="Grand Theft Santa" />
+  <title>Grand Theft Santa VI: Merry Leonida Road Trip • Dec 21–27</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E" />
   <!-- Only external dependency: Pacifico for the logo. If it fails to load (weak signal in the Keys), the page falls back to a system script font and everything else still works. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,6 +45,7 @@
       --s-option: #c4a5ff;
       --s-verify: #fbbf24;
       --star-on: #ffd23f;
+      --star-on-hero: #ffd23f;
       --star-off: rgba(255, 255, 255, 0.20);
       --on-c: #0b0a1e;
       --sans: system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -125,54 +126,67 @@
     .hero {
       position: relative;
       color: #fff;
-      background: linear-gradient(135deg, #ff2a85 0%, #7b2cbf 52%, #0b4f5a 100%);
+      /* GTA-style Florida sunset */
+      background: linear-gradient(180deg, #1d0a4d 0%, #6a1b9a 34%, #e0287e 66%, #ff8a3d 100%);
       padding-top: env(safe-area-inset-top);
       overflow: hidden;
     }
-    .hero::after {
-      content: "";
-      position: absolute; inset: 0;
-      background: radial-gradient(280px 160px at 88% 0%, rgba(255, 220, 120, 0.35), transparent 70%);
-      pointer-events: none;
-    }
-    .lights { display: flex; justify-content: space-around; padding: 0 6px; height: 22px; position: relative; }
+    .sun { position: absolute; right: -26px; top: 38px; width: 160px; height: 160px; opacity: 0.8; pointer-events: none; }
+    .palm { position: absolute; bottom: -6px; width: 104px; height: 158px; fill: #14052e; opacity: 0.8; pointer-events: none; }
+    .palm-l { left: -16px; }
+    .palm-r { right: -16px; transform: scaleX(-1); }
+    .lights { display: flex; justify-content: space-around; padding: 0 6px; height: 22px; position: relative; z-index: 1; }
     .lights::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: #0f3a26; }
     .bulb { position: relative; width: 9px; height: 12px; margin-top: 5px; border-radius: 50% 50% 45% 45%; animation: twinkle 1.6s infinite alternate ease-in-out; }
     .bulb::before { content: ""; position: absolute; top: -3px; left: 2.5px; width: 4px; height: 3px; background: #1b2e26; border-radius: 1px; }
     @keyframes twinkle { 0% { opacity: 0.55; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1.1); } }
 
-    .hero-in { position: relative; z-index: 1; padding-top: 6px; padding-bottom: 14px; }
+    .hero-in { position: relative; z-index: 1; padding-top: 6px; padding-bottom: 16px; }
     .edition {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
       padding: 4px 11px; border-radius: 999px;
-      background: rgba(11, 10, 30, 0.45); border: 1px solid rgba(53, 232, 255, 0.55);
+      background: rgba(11, 10, 30, 0.5); border: 1px solid rgba(255, 210, 63, 0.7);
     }
-    h1 {
-      margin: 8px 0 2px;
-      font-family: var(--script);
-      font-weight: 400;
-      line-height: 1.12;
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.35), 0 0 26px rgba(0, 240, 255, 0.55), 2px 2px 0 rgba(19, 111, 58, 0.9);
+    h1 { margin: 10px 0 4px; line-height: 1.05; }
+    h1 .t1 {
+      display: block; font: 900 italic clamp(27px, 8.4vw, 40px)/1.02 var(--sans);
+      text-transform: uppercase; letter-spacing: 0.01em; color: #fff;
+      text-shadow: 0 2px 0 #b0125f, 0 0 18px rgba(255, 61, 148, 0.7);
     }
-    h1 .t1 { display: block; font-size: clamp(28px, 8.4vw, 42px); }
-    h1 .t2 { display: block; font-size: clamp(20px, 6vw, 28px); color: #c8fbff; }
-    .tag { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: #d9fbff; }
-    .hero-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-    .countdown {
-      margin: 0; padding: 6px 12px; border-radius: 999px; min-width: 0;
-      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3);
-      font-size: 13.5px; font-weight: 700; line-height: 1.3;
+    h1 .vi {
+      display: inline-block; margin-left: 4px; padding: 0 9px; border-radius: 8px; transform: skew(-8deg);
+      background: linear-gradient(135deg, #ffd23f, #ff7a3c); color: #2a0b3e; text-shadow: none; font-size: 0.78em; vertical-align: 0.05em;
     }
-    .tools { display: flex; flex: none; gap: 8px; }
+    h1 .t2 {
+      display: block; margin-top: 3px; font-family: var(--script); font-weight: 400; font-size: clamp(20px, 6vw, 27px); color: #ffe9a8;
+      text-shadow: 0 0 14px rgba(255, 150, 60, 0.7), 2px 2px 0 rgba(19, 111, 58, 0.9);
+    }
+    .tag { margin: 6px 0 0; font-size: 14px; font-weight: 650; color: #ffeedd; text-shadow: 0 1px 6px rgba(40, 5, 60, 0.7); }
+
+    .tag .dates { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #ffd23f; }
+
+    /* HUD: wanted-level stars + countdown + one-liner for the day */
+    .hud {
+      margin-top: 12px; padding: 10px 13px 11px; border-radius: 14px;
+      background: rgba(10, 4, 30, 0.62); border: 1px solid rgba(255, 210, 63, 0.6);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hud-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd23f; }
+    .wanted { font-size: 19px; line-height: 1; letter-spacing: 2px; font-family: system-ui, "Segoe UI Symbol", "Apple Symbols", sans-serif; }
+    .wanted .on { color: var(--star-on-hero); text-shadow: 0 0 8px rgba(255, 210, 63, 0.7); }
+    .wanted .off { color: rgba(255, 255, 255, 0.25); }
+    .countdown { margin: 5px 0 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .hud-sub { margin: 2px 0 0; font-size: 13.5px; line-height: 1.35; color: #ffe9c2; }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .tool {
-      width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 20px; line-height: 1;
-      background: rgba(11, 10, 30, 0.40); border: 1px solid rgba(255, 255, 255, 0.4);
-      color: #fff; cursor: pointer;
+      min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; line-height: 1; cursor: pointer;
+      background: rgba(10, 4, 30, 0.5); border: 1px solid rgba(255, 255, 255, 0.45); color: #fff;
     }
-    .tool[aria-pressed="true"] { background: #fff; border-color: #fff; box-shadow: 0 0 14px rgba(255, 255, 255, 0.7); }
+    .tool[aria-pressed="true"] { background: #fff; border-color: #fff; color: #2a0b3e; box-shadow: 0 0 14px rgba(255, 255, 255, 0.7); }
     .cane {
-      height: 7px;
+      position: relative; z-index: 1; height: 7px;
       background: repeating-linear-gradient(-45deg, #c81e2e 0 10px, #fff 10px 20px, #136f3a 20px 30px, #fff 30px 40px);
     }
 
@@ -314,14 +328,17 @@
     .pill-cat { color: var(--c); }
     .pill-status { color: var(--s); }
     .pill-vegan { color: var(--c-activity); }
-    .pill-dist { color: var(--muted); }
     @supports (background: color-mix(in srgb, red 10%, transparent)) {
       .pill-cat { background: color-mix(in srgb, var(--c) 16%, transparent); border-color: color-mix(in srgb, var(--c) 40%, transparent); }
       .pill-status { background: color-mix(in srgb, var(--s) 16%, transparent); border-color: color-mix(in srgb, var(--s) 45%, transparent); }
       .pill-vegan { background: color-mix(in srgb, var(--c-activity) 16%, transparent); border-color: color-mix(in srgb, var(--c-activity) 45%, transparent); }
     }
+    .go-col { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 10px 0 4px; min-width: 50px; }
+    .go-dist { font-size: 11.5px; font-weight: 750; color: var(--muted); white-space: nowrap; }
+    .dirwrap { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+    .dir-dist { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
     .go {
-      flex: none; width: 46px; height: 46px; margin: 0 12px 0 4px; border-radius: 50%;
+      flex: none; width: 46px; height: 46px; border-radius: 50%;
       display: grid; place-items: center; color: #fff; text-decoration: none;
       background: linear-gradient(135deg, #ff2a85, #7b2cbf); box-shadow: 0 4px 14px rgba(255, 42, 133, 0.4);
     }
@@ -343,7 +360,7 @@
       background: rgba(251, 191, 36, 0.13); border: 1px solid rgba(251, 191, 36, 0.45); border-left-width: 4px;
     }
     .check b { color: var(--s-verify); }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding-top: 4px; }
     .act {
       display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px;
       color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap;
@@ -399,18 +416,42 @@
   <div class="status-cover" aria-hidden="true"></div>
   <div id="festiveLayer" aria-hidden="true"></div>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="palm" viewBox="0 0 132 200">
+      <path d="M56 200C58 150 56 110 63 72L69 72C64 112 66 150 66 200Z"/>
+      <path d="M66 72C84 44 112 46 126 70C106 58 86 60 66 72Z"/>
+      <path d="M66 72C90 66 112 82 116 108C102 90 84 80 66 72Z"/>
+      <path d="M66 72C48 44 20 46 6 70C26 58 46 60 66 72Z"/>
+      <path d="M66 72C42 66 20 82 16 108C30 90 48 80 66 72Z"/>
+      <path d="M66 72C70 40 88 22 108 20C92 32 80 50 66 72Z"/>
+      <path d="M66 72C62 40 44 22 24 20C40 32 52 50 66 72Z"/>
+      <path d="M66 72C58 44 62 20 66 6C72 22 74 48 66 72Z"/>
+    </symbol>
+  </svg>
+
   <header class="hero">
+    <svg class="sun" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff3d94"/></linearGradient>
+        <mask id="sunMask"><rect width="100" height="100" fill="#fff"/><rect y="58" width="100" height="4" fill="#000"/><rect y="70" width="100" height="5" fill="#000"/><rect y="82" width="100" height="6" fill="#000"/></mask>
+      </defs>
+      <circle cx="50" cy="50" r="46" fill="url(#sunGrad)" mask="url(#sunMask)"/>
+    </svg>
+    <svg class="palm palm-l" aria-hidden="true" focusable="false"><use href="#palm"/></svg>
+    <svg class="palm palm-r" aria-hidden="true" focusable="false"><use href="#palm"/></svg>
     <div class="lights" id="lights" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <span class="edition"><span aria-hidden="true">🌴</span> Leonida Holiday Edition <span aria-hidden="true">🦩</span></span>
-      <h1><span class="t1"><span aria-hidden="true">🎅</span> Grand Theft Santa</span><span class="sr">: </span><span class="t2">Vice City Christmas <span aria-hidden="true">🎄</span></span></h1>
-      <p class="tag">Vice Beach • Overseas Hwy • Dec 21–27, 2026</p>
-      <div class="hero-row">
+      <h1><span class="t1">Grand Theft Santa <b class="vi">VI</b></span><span class="sr">: </span><span class="t2">Merry Leonida Road Trip <span aria-hidden="true">🎄</span></span></h1>
+      <p class="tag">Everglades → Miami → Key West → Sarasota<span class="dates">Dec 21–27, 2026</span></p>
+      <div class="hud">
+        <div class="hud-top"><span class="hud-label">Wanted level</span><span class="wanted" id="wanted" role="img" aria-label="Wanted level 0 of 5"></span></div>
         <p class="countdown" id="countdown"></p>
-        <div class="tools">
-          <button id="toggleLocBtn" class="tool" type="button" aria-pressed="false" aria-label="Distance from my location: off" title="Show distance from my location">📍</button>
-          <button id="toggleSnowBtn" class="tool" type="button" aria-pressed="false" aria-label="Falling flamingos: off" title="Falling flamingos">🦩</button>
-        </div>
+        <p class="hud-sub" id="countdownSub"></p>
+      </div>
+      <div class="tools">
+        <button id="toggleLocBtn" class="tool" type="button" aria-pressed="false" aria-label="Distance from my location: off" title="Show how far each stop is from you">📍 Show distances</button>
+        <button id="toggleSnowBtn" class="tool" type="button" aria-pressed="false" aria-label="Falling flamingos: off" title="Falling flamingos">🦩 Flamingos</button>
       </div>
     </div>
     <div class="cane" aria-hidden="true"></div>
@@ -426,7 +467,7 @@
         <p class="sub" id="daySubtitle"></p>
         <p class="stats" id="dayStats"></p>
       </div>
-      <button id="toggleAllBtn" class="linkbtn" type="button">🎁 Unwrap all</button>
+      <button id="toggleAllBtn" class="linkbtn" type="button">🎁 Open all</button>
     </section>
 
     <div class="search" id="searchBox" role="search">
@@ -455,13 +496,13 @@
   <script>
     // --- Trip Itinerary Data (Dec 21–27, 2026) ---
     const DAYS = [
-      { id: "2026-12-21", label: "🐊 Mon 21", title: "Monday, Dec 21 • Gator & Glades", subtitle: "Everglades → Miami Beach • Mele Kalikimaka!" },
-      { id: "2026-12-22", label: "🛥️ Tue 22", title: "Tuesday, Dec 22 • Vice City Options", subtitle: "Miami Beach • Flexible tours, boats & dining" },
-      { id: "2026-12-23", label: "🦋 Wed 23", title: "Wednesday, Dec 23 • Key West Sleigh Run", subtitle: "Miami Beach → Key West → Key Largo • Nice List locked!" },
-      { id: "2026-12-24", label: "⚓ Thu 24", title: "Thursday, Dec 24 • Rusty Anchor & Santa’s Reef", subtitle: "Key Largo & Tavernier • Christmas Eve" },
-      { id: "2026-12-25", label: "🎅 Fri 25", title: "Friday, Dec 25 • Mele Kalikimaka Key Largo", subtitle: "Key Largo • Christmas Day holiday dining" },
-      { id: "2026-12-26", label: "🏊 Sat 26", title: "Saturday, Dec 26 • Saltwater Pool & Candy Cane Drive", subtitle: "Key Largo → Bradenton • Pool house night" },
-      { id: "2026-12-27", label: "🎨 Sun 27", title: "Sunday, Dec 27 • Ringling Ho-Ho-Home", subtitle: "Bradenton & Sarasota • Museum finale, then home" },
+      { id: "2026-12-21", label: "🐊 Mon 21", title: "Monday, Dec 21 • Ho-Ho-Gator Getaway", subtitle: "Airboats and swamp snacks, then a neon welcome to Miami Beach" },
+      { id: "2026-12-22", label: "🛥️ Tue 22", title: "Tuesday, Dec 22 • Wanted Level: Festive", subtitle: "Boats, murals, arcades and vegan tacos. Plan your own heist, no felonies required" },
+      { id: "2026-12-23", label: "🦋 Wed 23", title: "Wednesday, Dec 23 • Sleigh Run to the End of the Road", subtitle: "Four hours down the Overseas Highway to Key West, then butterflies, Duval Street and the Southernmost Point" },
+      { id: "2026-12-24", label: "⚓ Thu 24", title: "Thursday, Dec 24 • Christmas Eve at the Reef", subtitle: "Reef boats, birds and one very busy Santa tracker" },
+      { id: "2026-12-25", label: "🎅 Fri 25", title: "Friday, Dec 25 • Santa’s Day Off", subtitle: "Palm trees, presents and a holiday dinner that had better be open" },
+      { id: "2026-12-26", label: "🏊 Sat 26", title: "Saturday, Dec 26 • Candy Cane Cruise North", subtitle: "Long drive up the coast, then a saltwater pool to wash off the road" },
+      { id: "2026-12-27", label: "🎨 Sun 27", title: "Sunday, Dec 27 • The Ho-Ho-Home Stretch", subtitle: "Art museum finale, then one last drive. Mission passed, respect +100" },
     ];
 
     const ITINERARY = [
@@ -1704,7 +1745,7 @@
     }
 
     // --- App constants & helpers ---
-    const VERSION = '2026-12-19';
+    const VERSION = '2026-12-19b';
     const $ = (id) => document.getElementById(id);
     const IS_IOS =
       /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -1726,8 +1767,8 @@
     // --- App View State ---
     let selectedDay = pickInitialDay();
     let veganOnly = false;
-    let activeCategory = 'all';
-    let activeStatus = 'all';
+    const activeCats = new Set();      // multi-select: a stop matches if it is in ANY selected category
+    const activeStatuses = new Set();  // multi-select: ...and in ANY selected status; the groups combine with AND
     let searchQuery = '';
     const expandedIds = new Set();
     let snowEnabled = false;
@@ -1739,7 +1780,7 @@
 
     // --- Category & Badge Metadata ---
     const CATEGORY_META = {
-      lodging: { label: 'Lodging', icon: '🛏️' },
+      lodging: { label: 'Stay', icon: '🛏️' },
       food: { label: 'Food', icon: '🍽️' },
       activity: { label: 'Activity', icon: '🌴' },
       gta: { label: 'GTA 6', icon: '🦩' },
@@ -1754,16 +1795,17 @@
       ['gta', '🦩 GTA 6'],
       ['drive', '🛷 Drives'],
     ];
+    // Plain-language statuses: Happening = it's the plan, Maybe = pick what you like, Confirm first = call or check before going
     const STATUS_CHIPS = [
-      ['locked', '✅ Locked'],
-      ['option', '🎁 Options'],
-      ['verify', '📞 Verify'],
+      ['locked', '✅ Happening'],
+      ['option', '🤔 Maybes'],
+      ['verify', '📞 Confirm first'],
     ];
 
     function getStatusBadge(item) {
-      if (item.status === 'locked') return { text: '✅ Locked' };
-      if (item.status === 'verify') return { text: '📞 Verify' };
-      return { text: '🎁 Option' };
+      if (item.status === 'locked') return { text: '✅ Happening' };
+      if (item.status === 'verify') return { text: '📞 Confirm first' };
+      return { text: '🤔 Maybe' };
     }
 
     // --- Map links: Apple Maps for directions on iPhone/iPad, Google Maps everywhere else ---
@@ -1834,6 +1876,26 @@
       $('lights').innerHTML = html;
     }
 
+    // Wanted level (GTA stars) climbs through the trip; every trip day has its own headline and one-liner.
+    const WANTED_BY_DAY = [1, 2, 3, 3, 4, 5, 5];
+    const TRIP_LINES = [
+      ['Gator Getaway', 'The gators have been notified. Sleigh leaves at 7 AM.'],
+      ['Vice City Day', 'Pick your own adventure. Wanted level rising.'],
+      ['Key West Run', 'End of the road ahead. Pack sunglasses, not socks.'],
+      ['Christmas Eve', 'Santa is airborne. Keep arms and snorkels inside the boat.'],
+      ['Christmas Day', 'Merry Christmas! Presents optional, palm trees mandatory.'],
+      ['Candy Cane Cruise', 'Wanted level maxed out. The pool is the only item on the to-do list.'],
+      ['Home Stretch', 'Museum finale, then home. Mission passed, respect +100.'],
+    ];
+    const PRE_LINES = {
+      6: 'Sunscreen is the real Christmas present.',
+      5: 'Cooler shopping season is now open.',
+      4: 'Download offline maps. The Keys have dead zones.',
+      3: 'Charge everything. Then charge it again.',
+      2: 'Fill the tank. Wrap the gators.',
+      1: 'Set a 6 AM alarm. Santa is judging you.',
+    };
+
     function renderCountdown() {
       const now = new Date();
       const dayMs = 86400000;
@@ -1842,12 +1904,30 @@
       const [ey, em, ed] = DAYS[DAYS.length - 1].id.split('-').map(Number);
       const diffStart = Math.round((Date.UTC(sy, sm - 1, sd) - todayUtc) / dayMs);
       const diffEnd = Math.round((Date.UTC(ey, em - 1, ed) - todayUtc) / dayMs);
-      let text;
-      if (diffStart > 1) text = `🎅 ${diffStart} days until launch`;
-      else if (diffStart === 1) text = '🎅 Sleigh launches tomorrow!';
-      else if (diffEnd >= 0) text = `🌴 Day ${DAYS.length - diffEnd} of ${DAYS.length} • Merry & bright`;
-      else text = '🎄 Trip complete. Hope it was merry!';
+      let text, sub, stars = 0;
+      if (diffStart > 1) {
+        text = `🎅 ${diffStart} days until launch`;
+        sub = PRE_LINES[diffStart] || 'Wanted level: 0. Enjoy the quiet while it lasts.';
+      } else if (diffStart === 1) {
+        text = '🎅 Sleigh launches tomorrow!';
+        sub = PRE_LINES[1];
+      } else if (diffEnd >= 0) {
+        const n = DAYS.length - diffEnd;
+        const line = TRIP_LINES[n - 1] || ['Merry & Bright', 'Enjoy the ride.'];
+        text = `🌴 Day ${n} of ${DAYS.length} • ${line[0]}`;
+        sub = line[1];
+        stars = WANTED_BY_DAY[n - 1] || 5;
+      } else {
+        text = '🎄 Trip complete. Hope it was merry!';
+        sub = 'Mission passed. Wanted level cleared.';
+      }
       $('countdown').textContent = text;
+      $('countdownSub').textContent = sub;
+      let st = '';
+      for (let i = 0; i < 5; i++) st += `<span class="${i < stars ? 'on' : 'off'}">★︎</span>`;
+      const w = $('wanted');
+      w.innerHTML = st;
+      w.setAttribute('aria-label', `Wanted level ${stars} of 5`);
     }
 
     // --- Render Functions ---
@@ -1860,7 +1940,7 @@
         const verify = ITINERARY.filter((i) => i.day === d.id && i.status === 'verify').length;
         const active = d.id === selectedDay && !isSearching();
         const isToday = d.id === todayKey;
-        const aria = `${d.title.split(' • ')[0]}${verify ? `, ${verify} to verify` : ''}${isToday ? ', today' : ''}`;
+        const aria = `${d.title.split(' • ')[0]}${verify ? `, ${verify} to confirm` : ''}${isToday ? ', today' : ''}`;
         return `<button type="button" class="daytab${active ? ' active' : ''}${isToday ? ' today' : ''}" data-day="${d.id}" aria-label="${escapeHtml(aria)}"${active ? ' aria-current="true"' : ''}>
           <span class="wd">${escapeHtml(wd)}</span><span class="dn">${escapeHtml(dn)}</span>${verify ? '<i class="vdot" aria-hidden="true"></i>' : ''}
         </button>`;
@@ -1868,7 +1948,7 @@
     }
 
     function filtersActive() {
-      return veganOnly || activeCategory !== 'all' || activeStatus !== 'all' || isSearching();
+      return veganOnly || activeCats.size > 0 || activeStatuses.size > 0 || isSearching();
     }
 
     function renderFilterBar() {
@@ -1876,10 +1956,10 @@
         `<button type="button" class="chip" data-${kind}="${key}" aria-pressed="${pressed}">${label}</button>`;
       let html = '';
       if (filtersActive()) html += `<button type="button" class="chip clear" data-clear="1">✕ Clear</button>`;
-      html += CAT_CHIPS.map(([k, l]) => chip('cat', k, l, activeCategory === k)).join('');
+      html += CAT_CHIPS.map(([k, l]) => chip('cat', k, l, k === 'all' ? activeCats.size === 0 : activeCats.has(k))).join('');
       html += '<span class="chip-sep" aria-hidden="true"></span>';
       html += chip('vegan', '1', '🌱 Vegan only', veganOnly);
-      html += STATUS_CHIPS.map(([k, l]) => chip('status', k, l, activeStatus === k)).join('');
+      html += STATUS_CHIPS.map(([k, l]) => chip('status', k, l, activeStatuses.has(k))).join('');
       $('chips').innerHTML = html;
       $('searchBox').classList.toggle('has-value', $('searchInput').value !== '');
     }
@@ -1890,8 +1970,8 @@
       return ITINERARY.filter((item) => {
         if (!isSearching() && item.day !== selectedDay) return false;
         if (veganOnly && !item.vegan) return false;
-        if (activeCategory !== 'all' && item.category !== activeCategory) return false;
-        if (activeStatus !== 'all' && item.status !== activeStatus) return false;
+        if (activeCats.size && !activeCats.has(item.category)) return false;
+        if (activeStatuses.size && !activeStatuses.has(item.status)) return false;
         if (q) {
           const hay = norm(`${item.title} ${item.address || ''} ${item.note || ''} ${item.actionNote || ''} ${item.time || ''}`);
           if (!hay.includes(q)) return false;
@@ -1921,8 +2001,8 @@
       const verify = filtered.filter((i) => i.status === 'verify').length;
       const vegan = filtered.filter((i) => i.vegan).length;
       const stats = [`${filtered.length} stop${filtered.length === 1 ? '' : 's'}`];
-      if (locked) stats.push(`${locked} locked`);
-      if (verify) stats.push(`${verify} to verify`);
+      if (locked) stats.push(`${locked} happening`);
+      if (verify) stats.push(`${verify} to confirm`);
       if (vegan) stats.push(`${vegan} vegan`);
       $('dayStats').textContent = stats.join(' · ');
     }
@@ -1950,7 +2030,7 @@
         ? `${itemDayObj.label.split(' ').slice(1).join(' ')} • ${item.time}`
         : item.time;
       const distMi = getDistanceMiles(item.id);
-      const distLabel = distMi !== null ? (distMi < 1 ? `${distMi.toFixed(1)} mi away` : `${Math.round(distMi)} mi away`) : null;
+      const distShort = distMi !== null ? (distMi < 1 ? `${distMi.toFixed(1)} mi` : `${Math.round(distMi)} mi`) : null;
       const dirUrl = item.noRoute ? '' : getDirectionsUrl(item.address);
 
       return `
@@ -1965,23 +2045,22 @@
                   ${starsHtml(item.rating)}
                   <span class="meta">
                     <span class="pill pill-cat">${cat.icon} ${cat.label}</span>
-                    <span class="pill pill-status">${status.text}</span>
                     ${item.vegan ? '<span class="pill pill-vegan">🌱 Vegan</span>' : ''}
-                    ${distLabel ? `<span class="pill pill-dist">📏 ${escapeHtml(distLabel)}</span>` : ''}
+                    <span class="pill pill-status">${status.text}</span>
                   </span>
                 </button>
               </h3>
-              ${item.noRoute ? '' : `<a class="go" href="${dirUrl}" aria-label="Directions to ${escapeHtml(item.title)}">${GO_ICON}</a>`}
+              ${item.noRoute ? '' : `<div class="go-col"><a class="go" href="${dirUrl}" aria-label="Directions to ${escapeHtml(item.title)}">${GO_ICON}</a>${distShort ? `<span class="go-dist">${distShort}</span>` : ''}</div>`}
             </div>
             <div class="accordion-content${isOpen ? ' open' : ''}" id="body-${item.id}">
               <div class="accordion-inner">
                 <div class="body">
                   <div class="addr"><span aria-hidden="true">📍</span><span>${escapeHtml(item.address)}</span></div>
                   ${item.note ? formatNoteHtml(item.note) : ''}
-                  ${item.actionNote ? `<div class="check"><b>Holiday Check:</b> ${escapeHtml(item.actionNote)}</div>` : ''}
+                  ${item.actionNote ? `<div class="check"><b>Before you go:</b> ${escapeHtml(item.actionNote)}</div>` : ''}
                   <div class="actions">
                     ${item.noRoute ? '' : `<a class="act act-maps" href="${getMapsUrl(item.address)}"><span aria-hidden="true">🗺️</span>Maps</a>
-                    <a class="act act-dir" href="${dirUrl}"><span aria-hidden="true">🧭</span>Directions</a>`}
+                    <span class="dirwrap"><a class="act act-dir" href="${dirUrl}"><span aria-hidden="true">🧭</span>Directions</a>${distShort ? `<span class="dir-dist">📏 ${distShort} away</span>` : ''}</span>`}
                     ${item.website ? `<a class="act act-web" href="${escapeHtml(item.website)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌐</span>Website</a>` : ''}
                     ${item.airbnbUrl ? `<a class="act act-bnb" href="${escapeHtml(item.airbnbUrl)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏠</span>Airbnb</a>` : ''}
                     ${item.phone ? `<a class="act act-call" href="tel:${item.phone.replace(/[^0-9+]/g, '')}"><span aria-hidden="true">📞</span>Call ${escapeHtml(item.phone)}</a>` : ''}
@@ -2028,7 +2107,7 @@
     function updateToggleAllLabel(filtered) {
       const items = filtered || getFilteredItems();
       const allOpen = items.length > 0 && items.every((i) => expandedIds.has(i.id));
-      $('toggleAllBtn').textContent = allOpen ? '🎀 Wrap all' : '🎁 Unwrap all';
+      $('toggleAllBtn').textContent = allOpen ? '🎀 Close all' : '🎁 Open all';
       $('toggleAllBtn').hidden = items.length === 0;
     }
 
@@ -2130,19 +2209,21 @@
     $('chips').addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn) return;
+      const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
       if (btn.dataset.clear) {
         veganOnly = false;
-        activeCategory = 'all';
-        activeStatus = 'all';
+        activeCats.clear();
+        activeStatuses.clear();
         searchQuery = '';
         $('searchInput').value = '';
         showToast('Filters cleared');
       } else if (btn.dataset.cat) {
-        activeCategory = btn.dataset.cat;
+        if (btn.dataset.cat === 'all') activeCats.clear();
+        else toggle(activeCats, btn.dataset.cat);
       } else if (btn.dataset.vegan) {
         veganOnly = !veganOnly;
       } else if (btn.dataset.status) {
-        activeStatus = activeStatus === btn.dataset.status ? 'all' : btn.dataset.status;
+        toggle(activeStatuses, btn.dataset.status);
       }
       render();
     });
@@ -2227,7 +2308,7 @@
     });
 
     // --- Initial render ---
-    $('footNote').textContent = `Hours and details can change, so call ahead on holidays. Itinerary v${VERSION}.`;
+    $('footNote').textContent = `Hours and details can change, so call ahead on holidays. An amber dot on a day means stops to confirm first. Itinerary v${VERSION}.`;
     buildLights();
     renderCountdown();
     populateFestiveLayer();
