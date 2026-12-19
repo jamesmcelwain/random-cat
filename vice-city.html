@@ -425,12 +425,22 @@
     }
     .toast.show { opacity: 1; }
     #festiveLayer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
-    .festive-flake { position: absolute; top: -40px; opacity: 0.85; animation: fallDown linear infinite; user-select: none; }
-    @keyframes fallDown {
-      0% { transform: translateY(-40px) rotate(0deg) translateX(0); }
-      50% { transform: translateY(50vh) rotate(180deg) translateX(18px); }
-      100% { transform: translateY(110vh) rotate(360deg) translateX(-12px); }
-    }
+    /* Sleigh chase: a sleigh and a police chopper cross the sky (transform-only animation, so it stays smooth on phones) */
+    .chase { position: absolute; left: 0; display: flex; align-items: center; gap: 6px; font-size: 30px; line-height: 1; user-select: none; will-change: transform; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45)); }
+    .chase.to-right { animation: chaseRight 7.5s linear forwards; }
+    .chase.to-left { flex-direction: row-reverse; animation: chaseLeft 7.5s linear forwards; }
+    .chase .heli { font-size: 26px; animation: heliBob 0.5s ease-in-out infinite alternate; }
+    .chase .sleigh { font-size: 34px; }
+    .chase .gift { position: absolute; top: 100%; font-size: 16px; opacity: 0.9; animation: giftDrop 1.6s ease-in infinite; }
+    .chase.to-right .gift { right: 8px; }
+    .chase.to-left .gift { left: 8px; }
+    .chase .wl { position: absolute; top: -16px; left: 0; font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #fcd34d; text-shadow: 0 0 6px rgba(252, 211, 77, 0.8); animation: wlFlash 0.6s steps(2) infinite; }
+    .chase.to-left .wl { left: auto; right: 0; }
+    @keyframes chaseRight { from { transform: translateX(-190px); } to { transform: translateX(calc(100vw + 40px)); } }
+    @keyframes chaseLeft { from { transform: translateX(calc(100vw + 40px)); } to { transform: translateX(-190px); } }
+    @keyframes heliBob { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+    @keyframes giftDrop { from { transform: translateY(0) rotate(0deg); opacity: 0.9; } to { transform: translateY(46px) rotate(40deg); opacity: 0; } }
+    @keyframes wlFlash { from { opacity: 1; } to { opacity: 0.25; } }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -482,7 +492,7 @@
       </div>
       <div class="tools">
         <button id="toggleLocBtn" class="tool" type="button" aria-pressed="false" aria-label="Distance from my location: off" title="Show how far each stop is from you">📍 Show distances</button>
-        <button id="toggleSnowBtn" class="tool" type="button" aria-pressed="false" aria-label="Falling flamingos: off" title="Falling flamingos">🦩 Flamingos</button>
+        <button id="toggleChaseBtn" class="tool" type="button" aria-pressed="false" aria-label="Sleigh chase: off" title="Sleigh chase">🛷 Sleigh chase</button>
       </div>
     </div>
     <div class="cane" aria-hidden="true"></div>
@@ -2402,7 +2412,7 @@
     }
 
     // --- App constants & helpers ---
-    const VERSION = '2026-12-19k';
+    const VERSION = '2026-12-19l';
     const $ = (id) => document.getElementById(id);
     const IS_IOS =
       /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -2436,7 +2446,7 @@
     const activeStatuses = new Set();  // multi-select: ...and in ANY selected status; the groups combine with AND
     let searchQuery = '';
     const expandedIds = new Set();
-    let snowEnabled = false;
+    let chaseEnabled = false;
     let userLocation = null;
     const openBundles = new Set(); // keys like '2026-12-22|food'
 
@@ -3006,26 +3016,32 @@
       updateToggleAllLabel();
     }
 
-    // --- Toggleable Falling Snowflakes / Flamingos / Palm Leaves ---
+    // --- Toggleable "Sleigh chase": Santa's sleigh flies across the screen with a police chopper on his tail (a GTA wanted-level nod) ---
+    let chaseTimer = null;
+    let chaseCount = 0;
+    function spawnChase() {
+      const layer = $('festiveLayer');
+      if (!chaseEnabled || REDUCED_MOTION) return;
+      if (!document.hidden) {
+        const rightward = chaseCount % 2 === 0;
+        const top = 26 + Math.random() * 48;
+        const stars = 1 + (chaseCount % 5);
+        const el = document.createElement('div');
+        el.className = `chase ${rightward ? 'to-right' : 'to-left'}`;
+        el.style.top = `${top.toFixed(0)}%`;
+        el.innerHTML = `<span class="wl">${'★'.repeat(stars)}</span><span class="heli">🚁</span><span class="sleigh">🛷</span><span class="gift">🎁</span>`;
+        el.addEventListener('animationend', () => el.remove());
+        layer.appendChild(el);
+        chaseCount += 1;
+      }
+      chaseTimer = setTimeout(spawnChase, 6500 + Math.random() * 3500);
+    }
     function populateFestiveLayer() {
       const layer = $('festiveLayer');
-      if (!snowEnabled || REDUCED_MOTION) {
-        layer.innerHTML = '';
-        return;
-      }
-      const icons = ['❄️', '🦩', '🌴', '🎅', '🎄', '✨'];
-      const items = [];
-      for (let i = 0; i < 18; i++) {
-        const icon = icons[i % icons.length];
-        const left = (i * 5.7 + Math.random() * 4) % 98;
-        const duration = 9 + Math.random() * 9;
-        const delay = -Math.random() * 14;
-        const size = 13 + Math.random() * 9;
-        items.push(
-          `<span class="festive-flake" style="left:${left.toFixed(1)}%;font-size:${size.toFixed(0)}px;animation-duration:${duration.toFixed(1)}s;animation-delay:${delay.toFixed(1)}s;">${icon}</span>`
-        );
-      }
-      layer.innerHTML = items.join('');
+      clearTimeout(chaseTimer);
+      layer.innerHTML = '';
+      if (!chaseEnabled || REDUCED_MOTION) return;
+      spawnChase();
     }
 
     // --- Event wiring (delegated) ---
@@ -3098,14 +3114,14 @@
       renderCards();
     });
 
-    $('toggleSnowBtn').addEventListener('click', (e) => {
+    $('toggleChaseBtn').addEventListener('click', (e) => {
       const btn = e.currentTarget;
-      snowEnabled = !snowEnabled;
-      btn.setAttribute('aria-pressed', String(snowEnabled));
-      btn.setAttribute('aria-label', `Falling flamingos: ${snowEnabled ? 'on' : 'off'}`);
+      chaseEnabled = !chaseEnabled;
+      btn.setAttribute('aria-pressed', String(chaseEnabled));
+      btn.setAttribute('aria-label', `Sleigh chase: ${chaseEnabled ? 'on' : 'off'}`);
       populateFestiveLayer();
-      if (snowEnabled && REDUCED_MOTION) showToast('Reduce Motion is on, so no flamingos 🦩');
-      else showToast(snowEnabled ? '🦩 Let it snow… Florida style!' : '🌴 Clear skies on US-1!');
+      if (chaseEnabled && REDUCED_MOTION) showToast('Reduce Motion is on, so no sleigh chase 🛷');
+      else showToast(chaseEnabled ? '🚁 Wanted level: Santa! Cops are on his tail' : '🌴 Coast is clear on US-1!');
     });
 
     $('toggleLocBtn').addEventListener('click', (e) => {
