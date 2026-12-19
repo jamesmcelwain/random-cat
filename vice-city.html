@@ -920,18 +920,74 @@
     }
 
     function getFeaturedPhotos(item) {
-      const safeTitle = encodeURIComponent(item.title.slice(0, 22));
-      const catColor = {
-        lodging: '0B4F5A',
-        food: 'C81E2E',
-        activity: '136F3A',
-        gta: 'FF2A85',
-        drive: '116B78',
-      }[item.category] || '0B4F5A';
-      return [
-        `https://placehold.co/320x180/${catColor}/FFFFFF?text=${safeTitle}`,
-        `https://placehold.co/320x180/7B2CBF/00F0FF?text=Maps+Preview`,
-      ];
+      // Real public photo pools keyed by stop/category (graceful fallback via onerror)
+      const BY_ID = {
+        'mon-0': [
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=640&q=75',
+        ],
+        'mon-1': [
+          'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=640&q=75',
+        ],
+        'mon-2': [
+          'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1506966953602-c20cc11f75e3?auto=format&fit=crop&w=640&q=75',
+        ],
+        'tue-2': [
+          'https://images.unsplash.com/photo-1535498730771-e735b998cd64?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1506966953602-c20cc11f75e3?auto=format&fit=crop&w=640&q=75',
+        ],
+        'tue-3': [
+          'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=640&q=75',
+        ],
+        'tue-4': [
+          'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=75',
+        ],
+        'wed-3': [
+          'https://images.unsplash.com/photo-1559563362-c667ba5f5480?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=75',
+        ],
+        'wed-9': [
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=640&q=75',
+        ],
+        'sat-2': [
+          'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=640&q=75',
+        ],
+        'sun-2': [
+          'https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=640&q=75',
+        ],
+      };
+
+      const BY_CAT = {
+        lodging: [
+          'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=75',
+        ],
+        food: [
+          'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=640&q=75',
+        ],
+        activity: [
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=640&q=75',
+        ],
+        gta: [
+          'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1506966953602-c20cc11f75e3?auto=format&fit=crop&w=640&q=75',
+        ],
+        drive: [
+          'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=640&q=75',
+          'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=640&q=75',
+        ],
+      };
+
+      return BY_ID[item.id] || BY_CAT[item.category] || BY_CAT.activity;
     }
 
     // --- Category & Badge Metadata ---
