@@ -10,8 +10,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Grand Theft Santa" />
-  <title>Grand Theft Santa VI: Merry Leonida Road Trip • Dec 21–27</title>
+  <meta name="apple-mobile-web-app-title" content="Grand Theft Sleigh" />
+  <title>Grand Theft Sleigh VI: Sandy Claws Is Comin’ to Town • Dec 21–27</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E" />
   <!-- Only external dependency: Pacifico for the logo. If it fails to load (weak signal in the Keys), the page falls back to a system script font and everything else still works. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,6 +40,7 @@
       --c-food: #ff6b78;
       --c-activity: #4ade80;
       --c-gta: #ff3d94;
+      --c-nature: #2dd4bf;
       --c-drive: #4cc2ff;
       --s-locked: #34d399;
       --s-option: #c4a5ff;
@@ -74,6 +75,7 @@
         --c-food: #c4202f;
         --c-activity: #12803f;
         --c-gta: #c9136a;
+        --c-nature: #0f766e;
         --c-drive: #0b6aa8;
         --s-locked: #0f7a4a;
         --s-option: #6532c9;
@@ -334,10 +336,12 @@
     .pill-cat { color: var(--c); }
     .pill-status { color: var(--s); }
     .pill-vegan { color: var(--c-activity); }
+    .pill-nature { color: var(--c-nature); }
     @supports (background: color-mix(in srgb, red 10%, transparent)) {
       .pill-cat { background: color-mix(in srgb, var(--c) 16%, transparent); border-color: color-mix(in srgb, var(--c) 40%, transparent); }
       .pill-status { background: color-mix(in srgb, var(--s) 16%, transparent); border-color: color-mix(in srgb, var(--s) 45%, transparent); }
       .pill-vegan { background: color-mix(in srgb, var(--c-activity) 16%, transparent); border-color: color-mix(in srgb, var(--c-activity) 45%, transparent); }
+      .pill-nature { background: color-mix(in srgb, var(--c-nature) 16%, transparent); border-color: color-mix(in srgb, var(--c-nature) 45%, transparent); }
     }
     .go-col { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 10px 0 4px; min-width: 50px; }
     .go-dist { font-size: 11.5px; font-weight: 750; color: var(--muted); white-space: nowrap; }
@@ -469,7 +473,7 @@
     <div class="lights" id="lights" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <span class="edition"><span aria-hidden="true">🌴</span> Leonida Holiday Edition <span aria-hidden="true">🦩</span></span>
-      <h1><span class="t1">Grand Theft Santa <b class="vi">VI</b></span><span class="sr">: </span><span class="t2">Merry Leonida Road Trip <span aria-hidden="true">🎄</span></span></h1>
+      <h1><span class="t1">Grand Theft Sleigh <b class="vi">VI</b></span><span class="sr">: </span><span class="t2">Sandy Claws Is Comin’ to Town <span aria-hidden="true">🎄</span></span></h1>
       <p class="tag">Everglades → Miami → Key West → Sarasota<span class="dates">Dec 21–27, 2026</span></p>
       <div class="hud">
         <div class="hud-top"><span class="hud-label">Wanted level</span><span class="wanted" id="wanted" role="img" aria-label="Wanted level 0 of 5"></span></div>
@@ -561,6 +565,7 @@
         title: "Captain Jack’s Airboat Tours",
         category: "activity",
         status: "verify",
+        nature: true,
         time: "Late Morning",
         address: "200 Collier Ave, Everglades City, FL 34139",
         phone: "239-695-4400",
@@ -576,6 +581,7 @@
         title: "Fakahatchee Strand Preserve State Park",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Late Morning",
         address: "137 Coast Line Dr, Copeland, FL 34137",
         phone: "239-961-1925",
@@ -590,6 +596,7 @@
         title: "Ten Thousand Islands Boat Tour (Everglades National Park)",
         category: "activity",
         status: "verify",
+        nature: true,
         time: "Late Morning",
         address: "815 Oyster Bar Ln, Everglades City, FL 34139",
         phone: "786-758-0635",
@@ -689,6 +696,7 @@
         title: "Big Cypress Oasis Gator Boardwalk",
         category: "activity",
         status: "option",
+        nature: true,
         time: "~2:00 PM • On the Way",
         address: "52105 Tamiami Trail E, Ochopee, FL 34141",
         website: "https://www.nps.gov/bicy/planyourvisit/oasis-visitor-center.htm",
@@ -840,6 +848,7 @@
         title: "South Pointe Park Pier Night Walk",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Evening",
         address: "1 Washington Ave, Miami Beach, FL 33139",
         phone: "305-673-7006",
@@ -933,6 +942,7 @@
         title: "Miami Beach Botanical Garden",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Morning / Midday",
         address: "2000 Convention Ctr Dr, Miami Beach, FL 33139",
         phone: "305-673-7256",
@@ -970,6 +980,7 @@
         title: "South Pointe Park & Pier",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Morning / Afternoon",
         address: "1 Washington Ave, Miami Beach, FL 33139",
         phone: "305-673-7006",
@@ -994,7 +1005,7 @@
         title: "Miami City Bus + Biscayne Bay Boat Combo",
         category: "activity",
         status: "option",
-        time: "Half-Day Option",
+        time: "Half-day Option",
         address: "401 Biscayne Blvd, Miami, FL 33132 (Bayside Marketplace)",
         rating: 4.4,
         optional: true,
@@ -1244,6 +1255,7 @@
         title: "Fairchild Tropical Botanic Garden",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Afternoon",
         address: "10901 Old Cutler Rd, Coral Gables, FL 33156",
         phone: "305-667-1651",
@@ -1423,6 +1435,7 @@
         title: "The Key West Butterfly & Nature Conservatory",
         category: "activity",
         status: "locked",
+        nature: true,
         time: "~2:30 PM • About 1 hour",
         address: "1316 Duval St, Key West, FL 33040",
         phone: "305-296-2988",
@@ -1457,13 +1470,12 @@
         day: "2026-12-23",
         title: "Key West → Key Largo Drive",
         category: "drive",
-        status: "verify",
+        status: "locked",
         assignedTo: "Jeff",
         time: "4:45 PM • Leave by",
         address: "Old Town Key West, FL 33040 to 107900 Overseas Hwy, Key Largo, FL 33037",
         phone: "305-451-1133",
-        note: "US-1 north (SunPass active) • ~108 miles, about 2.5 hours without traffic, so plan 2 hr 45 min with holiday traffic • Leaving by 4:45 PM puts you in Key Largo around 7:30 PM, ahead of the 8:00 PM check-in goal • Mostly two lanes with limited passing, so build in cushion",
-        actionNote: "Call Gilbert’s ahead if traffic puts you past 8:00 PM; the front desk is listed as open 8:00 AM–9:00 PM.",
+        note: "US-1 north (SunPass active) • ~108 miles, about 2.5 hours without traffic, so plan 2 hr 45 min with holiday traffic • Leaving by 4:45 PM puts you in Key Largo around 7:30 PM, ahead of the 8:00 PM check-in goal • Mostly two lanes with limited passing, so build in cushion • If traffic puts you past 8:00 PM, call Gilbert’s ahead (the front desk is listed as open 8:00 AM–9:00 PM)",
       },
       {
         id: "wed-8c",
@@ -1495,6 +1507,7 @@
         title: "Florida Keys Wild Bird Center",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Morning",
         address: "93600 Overseas Hwy, Tavernier, FL 33070",
         phone: "305-852-4486",
@@ -1508,6 +1521,7 @@
         title: "Dagny Johnson Key Largo Hammock Botanical State Park",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Morning",
         address: "County Road 905, Key Largo, FL 33037",
         phone: "305-451-1202",
@@ -1549,6 +1563,7 @@
         title: "John Pennekamp Coral Reef State Park",
         category: "activity",
         status: "verify",
+        nature: true,
         assignedTo: "Jeff",
         time: "Late Morning / Afternoon",
         address: "102601 Overseas Hwy, Key Largo, FL 33037",
@@ -1577,6 +1592,7 @@
         title: "Theater of the Sea",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Midday • Last show 2:15 PM",
         address: "84721 Overseas Hwy, Islamorada, FL 33036",
         phone: "305-664-2431",
@@ -1590,6 +1606,7 @@
         title: "Windley Key Fossil Reef Geological State Park",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Afternoon",
         address: "84900 Overseas Hwy, Islamorada, FL 33036",
         phone: "305-664-2540",
@@ -1603,6 +1620,7 @@
         title: "Robbie’s of Islamorada (Tarpon Feeding)",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Afternoon",
         address: "77522 Overseas Hwy, Islamorada, FL 33036",
         phone: "305-664-8070",
@@ -1613,13 +1631,13 @@
       {
         id: "thu-4e",
         day: "2026-12-24",
-        title: "Betsy the Lobster and Rain Barrel Village (GTA VI’s Wonder Whale)",
+        title: "Betsy the Lobster and Rain Barrel Village (GTA 6’s Wonder Whale)",
         category: "gta",
         status: "option",
         time: "Flexible • Photo stop",
         address: "86700 Overseas Hwy, Islamorada, FL 33036",
         optional: true,
-        note: "GTA VI’s Wonder Whale roadside shop is matched to this village by fan map sites, with a whale standing in for Betsy • Betsy is a roughly 30-foot-tall, 40-foot-long fiberglass lobster you can see from the highway at any hour • Open-air village of pastel shanties with local art, jewelry, and souvenirs • Shop hours vary by store • Quick stop on the way to or from Islamorada",
+        note: "GTA 6’s Wonder Whale roadside shop is matched to this village by fan map sites, with a whale standing in for Betsy • Betsy is a roughly 30-foot-tall, 40-foot-long fiberglass lobster you can see from the highway at any hour • Open-air village of pastel shanties with local art, jewelry, and souvenirs • Shop hours vary by store • Quick stop on the way to or from Islamorada",
       },
       {
         id: "thu-4f",
@@ -1640,6 +1658,7 @@
         title: "Dolphin Research Center (Grassy Key)",
         category: "activity",
         status: "verify",
+        nature: true,
         time: "Half-day • Marathon side quest",
         address: "58901 Overseas Hwy, Grassy Key, FL 33050",
         phone: "305-289-1121",
@@ -1654,6 +1673,7 @@
         title: "The Turtle Hospital (Marathon)",
         category: "activity",
         status: "verify",
+        nature: true,
         time: "Half-day • Marathon side quest",
         address: "2396 Overseas Hwy, Marathon, FL 33050",
         phone: "305-743-2552",
@@ -1734,7 +1754,7 @@
       {
         id: "thu-g3",
         day: "2026-12-24",
-        title: "Florida Keys Visitor Center (GTA VI’s Key Lento Tourist Information)",
+        title: "Florida Keys Visitor Center (GTA 6’s Key Lento Tourist Information)",
         category: "gta",
         status: "verify",
         time: "Morning • Quick stop",
@@ -1742,35 +1762,35 @@
         phone: "305-451-1414",
         website: "https://www.keylargochamber.org/",
         optional: true,
-        note: "Chamber hours are listed as 9:00 AM to 5:00 PM Monday through Friday • GTA VI’s Key Lento Tourist Information is matched to this building by one fan map site • Official Florida Keys welcome center with maps, pamphlets and restrooms • On the bayside at about mile marker 106 as you enter Key Largo",
+        note: "Chamber hours are listed as 9:00 AM to 5:00 PM Monday through Friday • GTA 6’s Key Lento Tourist Information is matched to this building by one fan map site • Official Florida Keys welcome center with maps, pamphlets and restrooms • On the bayside at about mile marker 106 as you enter Key Largo",
         actionNote: "Confirm Christmas Eve hours before you plan around it.",
       },
       {
         id: "thu-g4",
         day: "2026-12-24",
-        title: "The Yellow Bait House (GTA VI’s Sunshine Sports Bait & Tackle)",
+        title: "The Yellow Bait House (GTA 6’s Sunshine Sports Bait & Tackle)",
         category: "gta",
         status: "option",
         time: "Flexible • Drive-by photo",
         address: "101741 Overseas Hwy, Key Largo, FL 33037",
         optional: true,
-        note: "GTA VI’s Sunshine Sports Bait and Tackle is matched to this roadside shop by fan map sites, so treat the match as unconfirmed • Exterior photo stop only, so no opening hours needed • The address comes from a fan map site, so check it on your map before pulling over",
+        note: "GTA 6’s Sunshine Sports Bait and Tackle is matched to this roadside shop by fan map sites, so treat the match as unconfirmed • Exterior photo stop only, so no opening hours needed • The address comes from a fan map site, so check it on your map before pulling over",
       },
       {
         id: "thu-g1",
         day: "2026-12-24",
-        title: "Marina Club at Blackwater Sound (GTA VI’s Brian’s Marina)",
+        title: "Marina Club at Blackwater Sound (GTA 6’s Brian’s Marina)",
         category: "gta",
         status: "option",
         time: "Flexible • Drive-by photo",
         address: "103950 Overseas Hwy, Key Largo, FL 33037",
         optional: true,
-        note: "GTA VI’s Brian’s Boat Works and Marina is matched to this marina, and the red sign in the launch trailer is the clue fans point to • Working marina, so view it from the road or the parking lot and ask before walking onto the docks • Exterior stop only, so no opening hours needed • Sundowners is next door, which makes it an easy pairing with the Rusty Anchor bar",
+        note: "GTA 6’s Brian’s Boat Works and Marina is matched to this marina, and the red sign in the launch trailer is the clue fans point to • Working marina, so view it from the road or the parking lot and ask before walking onto the docks • Exterior stop only, so no opening hours needed • Sundowners is next door, which makes it an easy pairing with the Rusty Anchor bar",
       },
       {
         id: "thu-8b",
         day: "2026-12-24",
-        title: "Caribbean Club (GTA VI’s Rusty Anchor)",
+        title: "Caribbean Club (GTA 6’s Rusty Anchor)",
         category: "gta",
         status: "option",
         time: "Evening • Rusty Anchor sunset drinks",
@@ -1778,7 +1798,7 @@
         phone: "305-451-4466",
         website: "https://www.caribbeanclubkl.com/",
         optional: true,
-        note: "GTA VI’s Rusty Anchor bar is matched to this spot by fan map sites and press reports, though Rockstar has not confirmed it • Reports say the bar now shows Rusty Anchor banners and GTA VI signs, so expect other fans taking photos • Listed open every day from 7:00 AM until about 1:00 AM, with live music Thursday through Sunday • An older listing showed Christmas Day hours of 4:00 PM to midnight, so check before counting on Friday • Oldest bar in the Upper Keys (since 1938) and a filming location for the 1948 movie Key Largo • Sunset over Florida Bay, a dog-friendly backyard, a food truck on the property most days, and cash only (ATM on site)",
+        note: "GTA 6’s Rusty Anchor bar is matched to this spot by fan map sites and press reports, though Rockstar has not confirmed it • Reports say the bar now shows Rusty Anchor banners and GTA 6 signs, so expect other fans taking photos • Listed open every day from 7:00 AM until about 1:00 AM, with live music Thursday through Sunday • An older listing showed Christmas Day hours of 4:00 PM to midnight, so check before counting on Friday • Oldest bar in the Upper Keys (since 1938) and a filming location for the 1948 movie Key Largo • Sunset over Florida Bay, a dog-friendly backyard, a food truck on the property most days, and cash only (ATM on site)",
       },
       // Friday, Dec 25
       {
@@ -1828,6 +1848,7 @@
         title: "Harry Harris Park (Beach Picnic)",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Morning • Beach picnic",
         address: "50 E Beach Rd, Tavernier, FL 33070",
         phone: "305-852-7161",
@@ -1841,6 +1862,7 @@
         title: "Pennekamp Beach Day (Cannon Beach & Far Beach)",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Morning • Beach and mangroves",
         address: "102601 Overseas Hwy, Key Largo, FL 33037",
         phone: "305-451-1202",
@@ -1878,14 +1900,14 @@
       {
         id: "fri-g2",
         day: "2026-12-25",
-        title: "Lorelei Cabana Bar (GTA VI’s La Medusa)",
+        title: "Lorelei Cabana Bar (GTA 6’s La Medusa)",
         category: "gta",
         status: "verify",
         time: "Lunch Option • Mermaid bar",
         address: "81924 Overseas Hwy, Islamorada, FL 33036",
         phone: "305-664-2692",
         optional: true,
-        note: "One directory lists hours as 7:00 AM to midnight daily, but Christmas Day hours are not yet confirmed • GTA VI’s La Medusa restaurant is matched to this spot by fan map sites • Open-air bayside bar under a giant mermaid statue, with nightly sunset celebrations and live music • About 35 minutes south of Key Largo, so pair it with Founders Park or Anne’s Beach",
+        note: "One directory lists hours as 7:00 AM to midnight daily, but Christmas Day hours are not yet confirmed • GTA 6’s La Medusa restaurant is matched to this spot by fan map sites • Open-air bayside bar under a giant mermaid statue, with nightly sunset celebrations and live music • About 35 minutes south of Key Largo, so pair it with Founders Park or Anne’s Beach",
         actionNote: "Confirm Christmas Day hours and ask about a vegan option.",
       },
       {
@@ -1906,6 +1928,7 @@
         title: "Pennekamp Glass-Bottom Boat Tour",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Afternoon • Reef from the deck",
         address: "102601 Overseas Hwy, Key Largo, FL 33037",
         phone: "305-451-1202",
@@ -1919,6 +1942,7 @@
         title: "Islamorada Founders Park",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Afternoon • Palm-lined beach",
         address: "87000 Overseas Hwy, Islamorada, FL 33036",
         phone: "305-853-1685",
@@ -1932,6 +1956,7 @@
         title: "Anne’s Beach (Islamorada)",
         category: "activity",
         status: "verify",
+        nature: true,
         time: "Afternoon • Shallows and shade",
         address: "Anne’s Beach, Mile Marker 73.5, Islamorada, FL 33036",
         website: "https://islamorada.fl.us/260/Parks-Beaches",
@@ -1950,7 +1975,7 @@
         phone: "305-743-5999",
         website: "https://pigeonkey.net/",
         optional: true,
-        note: "Restored 2.2-mile bridge span open to walkers and cyclists seven days a week, with admission needed only for Pigeon Key itself • Christmas Day access and Pigeon Key tour times are not yet confirmed • The Seven Mile Bridge flyover in the first GTA VI trailer is the best-supported Keys match, and some fans link the broken-span bridge in the game to the old bridge • Allow about 1¼ hours each way from Key Largo and pair it with Bahia Honda",
+        note: "Restored 2.2-mile bridge span open to walkers and cyclists seven days a week, with admission needed only for Pigeon Key itself • Christmas Day access and Pigeon Key tour times are not yet confirmed • The Seven Mile Bridge flyover in the first GTA 6 trailer is the best-supported Keys match, and some fans link the broken-span bridge in the game to the old bridge • Allow about 1¼ hours each way from Key Largo and pair it with Bahia Honda",
         actionNote: "Confirm Christmas Day access and Pigeon Key tour times.",
       },
       {
@@ -1959,12 +1984,13 @@
         title: "Bahia Honda State Park",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Half-day • Lower Keys side quest",
         address: "36850 Overseas Hwy, Big Pine Key, FL 33043",
         phone: "305-872-2353",
         website: "https://www.floridastateparks.org/BahiaHonda",
         optional: true,
-        note: "Open 8:00 AM to sunset, 365 days a year • Often ranked among the best beaches in the country, with a walkable old railroad bridge and clear shallow water • Allow about 1¾ hours each way from Key Largo, so leave by about 8:30 AM • The park can close when its day-use areas reach capacity • GTA VI’s Keys bridges are widely matched to the Bahia Honda rail bridge and the Seven Mile Bridge",
+        note: "Open 8:00 AM to sunset, 365 days a year • Often ranked among the best beaches in the country, with a walkable old railroad bridge and clear shallow water • Allow about 1¾ hours each way from Key Largo, so leave by about 8:30 AM • The park can close when its day-use areas reach capacity • GTA 6’s Keys bridges are widely matched to the Bahia Honda rail bridge and the Seven Mile Bridge",
       },
       {
         id: "fri-a7",
@@ -1972,6 +1998,7 @@
         title: "Anhinga Trail at Royal Palm (Everglades National Park)",
         category: "activity",
         status: "option",
+        nature: true,
         time: "Half-day • Everglades side quest",
         address: "Royal Palm Visitor Center, Everglades National Park, Homestead, FL 33034",
         phone: "305-242-7700",
@@ -2067,7 +2094,7 @@
         phone: "305-451-4502",
         website: "https://sundownerskeylargo.com/",
         optional: true,
-        note: "Sources differ on hours (11:00 AM–10:00 PM most days), so Christmas Day hours are not yet confirmed • Bayfront restaurant with a covered deck and a long-running reputation for sunsets • Sunset is around 5:30 PM in late December • Vegan options: a plant-based burger and a sunset salad without feta, per visitor reports • GTA VI’s Cheeky Mutineer bar is matched to this spot by fan map sites",
+        note: "Sources differ on hours (11:00 AM–10:00 PM most days), so Christmas Day hours are not yet confirmed • Bayfront restaurant with a covered deck and a long-running reputation for sunsets • Sunset is around 5:30 PM in late December • Vegan options: a plant-based burger and a sunset salad without feta, per visitor reports • GTA 6’s Cheeky Mutineer bar is matched to this spot by fan map sites",
         actionNote: "Confirm Christmas Day hours and reserve a bayside table for sunset.",
       },
       // Saturday, Dec 26
@@ -2375,7 +2402,7 @@
     }
 
     // --- App constants & helpers ---
-    const VERSION = '2026-12-19j';
+    const VERSION = '2026-12-19k';
     const $ = (id) => document.getElementById(id);
     const IS_IOS =
       /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -2403,6 +2430,7 @@
     // --- App View State ---
     let selectedDay = pickInitialDay();
     let veganOnly = false;
+    let natureOnly = false;
     let hideOptional = false;          // hides every optional stop (and the dropdowns) so only the firm plan is left
     const activeCats = new Set();      // multi-select: a stop matches if it is in ANY selected category
     const activeStatuses = new Set();  // multi-select: ...and in ANY selected status; the groups combine with AND
@@ -2586,7 +2614,7 @@
     }
 
     function filtersActive() {
-      return veganOnly || hideOptional || activeCats.size > 0 || activeStatuses.size > 0 || isSearching();
+      return veganOnly || natureOnly || hideOptional || activeCats.size > 0 || activeStatuses.size > 0 || isSearching();
     }
 
     function renderFilterBar() {
@@ -2598,6 +2626,7 @@
       html += CAT_CHIPS.map(([k, l]) => chip('cat', k, l, k === 'all' ? activeCats.size === 0 : activeCats.has(k))).join('');
       html += '<span class="chip-sep" aria-hidden="true"></span>';
       html += chip('vegan', '1', '🌱 Vegan only', veganOnly);
+      html += chip('nature', '1', '🌿 Nature only', natureOnly);
       html += STATUS_CHIPS.map(([k, l]) => chip('status', k, l, activeStatuses.has(k))).join('');
       $('chips').innerHTML = html;
       $('searchBox').classList.toggle('has-value', $('searchInput').value !== '');
@@ -2609,11 +2638,12 @@
       return ITINERARY.filter((item) => {
         if (!isSearching() && item.day !== selectedDay) return false;
         if (veganOnly && !item.vegan) return false;
+        if (natureOnly && !item.nature) return false;
         if (hideOptional && item.optional) return false;
         if (activeCats.size && !activeCats.has(item.category)) return false;
         if (activeStatuses.size && !activeStatuses.has(item.status)) return false;
         if (q) {
-          const hay = norm(`${item.title} ${item.address || ''} ${item.note || ''} ${item.actionNote || ''} ${item.time || ''}`);
+          const hay = norm(`${item.title} ${item.address || ''} ${item.note || ''} ${item.actionNote || ''} ${item.time || ''} ${item.nature ? 'nature' : ''}`);
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2640,10 +2670,12 @@
       const locked = filtered.filter((i) => i.status === 'locked').length;
       const verify = filtered.filter((i) => i.status === 'verify').length;
       const vegan = filtered.filter((i) => i.vegan).length;
+      const nature = filtered.filter((i) => i.nature).length;
       const stats = [`${filtered.length} stop${filtered.length === 1 ? '' : 's'}`];
       if (locked) stats.push(`${locked} happening`);
       if (verify) stats.push(`${verify} to confirm`);
       if (vegan) stats.push(`${vegan} vegan`);
+      if (nature) stats.push(`${nature} nature`);
       $('dayStats').textContent = stats.join(' · ');
     }
 
@@ -2686,6 +2718,7 @@
                   ${starsHtml(item.rating)}
                   <span class="meta">
                     <span class="pill pill-cat">${cat.icon} ${cat.label}</span>
+                    ${item.nature ? '<span class="pill pill-nature">🌿 Nature</span>' : ''}
                     ${item.vegan ? '<span class="pill pill-vegan">🌱 Vegan</span>' : ''}
                     <span class="pill pill-status">${status.text}</span>
                   </span>
@@ -3019,6 +3052,7 @@
       const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
       if (btn.dataset.clear) {
         veganOnly = false;
+        natureOnly = false;
         hideOptional = false;
         activeCats.clear();
         activeStatuses.clear();
@@ -3032,6 +3066,8 @@
         hideOptional = !hideOptional;
       } else if (btn.dataset.vegan) {
         veganOnly = !veganOnly;
+      } else if (btn.dataset.nature) {
+        natureOnly = !natureOnly;
       } else if (btn.dataset.status) {
         toggle(activeStatuses, btn.dataset.status);
       }
