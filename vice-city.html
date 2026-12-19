@@ -1834,7 +1834,7 @@
     }
 
     // --- App constants & helpers ---
-    const VERSION = '2026-12-19c';
+    const VERSION = '2026-12-19d';
     const $ = (id) => document.getElementById(id);
     const IS_IOS =
       /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -2162,21 +2162,80 @@
         </article>`;
     }
 
-    // --- Optional stops fold into one bundle per day and type, so the day reads as a short list ---
-    const BUNDLE_META = {
-      food: { icon: '🍽️', label: 'Food ideas' },
-      do: { icon: '🌴', label: 'Things to do' },
+    // --- Optional stops fold into bundles by part of the day, placed where they happen in the day's flow ---
+    const PARTS = {
+      am: { icon: '🌅', label: 'Breakfast & morning', short: 'Morning', rank: 0 },
+      lunch: { icon: '🥪', label: 'Lunch', short: 'Lunch', rank: 1 },
+      pm: { icon: '☀️', label: 'Afternoon', short: 'Afternoon', rank: 2 },
+      dinner: { icon: '🍽️', label: 'Dinner', short: 'Dinner', rank: 3 },
+      eve: { icon: '🌙', label: 'Evening', short: 'Evening', rank: 4 },
     };
-    function bundleType(item) {
-      return item.category === 'food' ? 'food' : 'do';
+
+    // Which part of the day an optional stop belongs to, read from its time slot
+    function partOf(item) {
+      const t = String(item.time || '').toLowerCase().trim();
+      if (/^late lunch/.test(t)) return /dinner/.test(t) ? 'dinner' : 'pm';
+      if (/^(breakfast|morning|late morning)/.test(t)) return 'am';
+      if (/^lunch/.test(t)) return 'lunch';
+      if (/^(midday|afternoon|flexible|half-day|dessert)/.test(t)) return 'pm';
+      if (/^dinner/.test(t)) return 'dinner';
+      if (/^(evening|sunset)/.test(t)) return 'eve';
+      const m = t.match(/(\d{1,2}):(\d\d)\s*(am|pm)/);
+      if (m) {
+        const h = (Number(m[1]) % 12) + (m[3] === 'pm' ? 12 : 0);
+        return h < 11 ? 'am' : h < 14 ? 'lunch' : h < 17 ? 'pm' : h < 19 ? 'dinner' : 'eve';
+      }
+      return 'pm';
     }
-    function bundleKey(item) {
-      return `${item.day}|${bundleType(item)}`;
+
+    // Turns one day's stops into what is drawn, in order. Full cards (Happening stops, hotels, drives, Christmas Day) never move.
+    // Optional stops between two full cards are grouped by part of the day, so evening ideas land after check-in,
+    // lunch ideas land before the next stop, and so on. A part with 1 stop stays a plain card; neighboring single stops pair up,
+    // and a lone evening stop joins the dinner bundle.
+    function planDay(items) {
+      const seq = [];
+      let bucket = {};
+      let gap = 0;
+      const flush = () => {
+        const units = Object.keys(bucket)
+          .sort((x, y) => PARTS[x].rank - PARTS[y].rank)
+          .map((p) => ({ parts: [p], items: bucket[p] }));
+        const merged = [];
+        units.forEach((u) => {
+          const last = merged[merged.length - 1];
+          const lastPart = last && last.parts[last.parts.length - 1];
+          const pairSingles = last && last.items.length === 1 && u.items.length === 1;
+          const eveJoinsDinner = last && lastPart === 'dinner' && u.parts[0] === 'eve' && u.items.length === 1; // a lone evening stop joins the dinner bundle
+          if (pairSingles || eveJoinsDinner) {
+            last.parts.push(...u.parts);
+            last.items.push(...u.items);
+          } else merged.push(u);
+        });
+        merged.forEach((u) => {
+          if (u.items.length >= 2) seq.push({ bundle: `${u.items[0].day}|${gap}|${u.parts.join('+')}`, parts: u.parts, items: u.items });
+          else seq.push({ item: u.items[0] });
+        });
+        bucket = {};
+        gap += 1;
+      };
+      items.forEach((it) => {
+        if (it.optional) (bucket[partOf(it)] = bucket[partOf(it)] || []).push(it);
+        else { flush(); seq.push({ item: it }); }
+      });
+      flush();
+      return seq;
     }
-    function bundleHtml(key, items, isLast) {
-      const type = key.split('|')[1];
-      const meta = BUNDLE_META[type];
+
+    function bundleMeta(parts) {
+      const first = PARTS[parts[0]];
+      const label = parts.length === 1 ? `${first.label} ideas` : `${first.short} & ${PARTS[parts[parts.length - 1]].short.toLowerCase()} ideas`;
+      return { icon: first.icon, label };
+    }
+
+    function bundleHtml(key, parts, items, isLast) {
+      const meta = bundleMeta(parts);
       const open = openBundles.has(key);
+      const domId = 'bundle-' + key.replace(/[^a-z0-9]/gi, '-');
       const shown = items.slice(0, 3).map((i) => i.title);
       const more = items.length - shown.length;
       const preview = shown.join(' · ') + (more > 0 ? ` · +${more} more` : '');
@@ -2188,13 +2247,13 @@
           <div class="rail" aria-hidden="true"><span class="num num-bundle">${meta.icon}</span></div>
           <div class="card bundle-card">
             <h3 class="h">
-              <button type="button" class="head-main bundle-head" data-bundle-toggle="${key}" aria-expanded="${open}" aria-controls="bundle-${type}-${key.slice(5, 10)}">
+              <button type="button" class="head-main bundle-head" data-bundle-toggle="${key}" aria-expanded="${open}" aria-controls="${domId}">
                 <span class="toprow"><span class="time">Optional • pick what you like</span>${CHEVRON}</span>
-                <span class="title">${meta.icon} ${meta.label} <span class="bundle-count">${items.length}</span></span>
+                <span class="title">${meta.icon} ${escapeHtml(meta.label)} <span class="bundle-count">${items.length}</span></span>
                 <span class="bundle-preview">${escapeHtml(preview)}</span>
               </button>
             </h3>
-            <div class="accordion-content${open ? ' open' : ''}" id="bundle-${type}-${key.slice(5, 10)}">
+            <div class="accordion-content${open ? ' open' : ''}" id="${domId}">
               <div class="accordion-inner"><div class="bundle-body">${inner}</div></div>
             </div>
           </div>
@@ -2213,29 +2272,12 @@
       } else {
         emptyState.hidden = true;
         let html = '';
-        const bundling = !filtersActive();
-        // Which optional stops fold into bundles: grouped by day and type; a group needs 2+ stops, otherwise it stays a normal card
-        const groups = {};
-        if (bundling) {
-          filtered.forEach((it) => {
-            if (it.optional) (groups[bundleKey(it)] = groups[bundleKey(it)] || []).push(it);
-          });
-        }
-        const folded = (it) => it.optional && bundling && groups[bundleKey(it)].length >= 2;
-        // Build the render list: full cards stay in place, each bundle sits where its first stop was
-        const seq = [];
-        const placed = new Set();
-        filtered.forEach((it) => {
-          if (!folded(it)) { seq.push({ item: it }); return; }
-          const key = bundleKey(it);
-          if (placed.has(key)) return;
-          placed.add(key);
-          seq.push({ bundle: key, items: groups[key], day: it.day });
-        });
+        // With no filter or search the list is one day: fold the optional stops. Otherwise show every match flat.
+        const seq = filtersActive() ? filtered.map((item) => ({ item })) : planDay(filtered);
         let n = 0;
         let prevDay = null;
         seq.forEach((entry, idx) => {
-          const day = entry.item ? entry.item.day : entry.day;
+          const day = entry.item ? entry.item.day : entry.items[0].day;
           if (day !== prevDay) {
             n = 0;
             if (isSearching()) {
@@ -2245,12 +2287,12 @@
             prevDay = day;
           }
           const next = seq[idx + 1];
-          const isLast = !next || (next.item ? next.item.day : next.day) !== day;
+          const isLast = !next || (next.item ? next.item.day : next.items[0].day) !== day;
           if (entry.item) {
             n += 1;
             html += cardHtml(entry.item, String(n).padStart(2, '0'), isLast, false);
           } else {
-            html += bundleHtml(entry.bundle, entry.items, isLast);
+            html += bundleHtml(entry.bundle, entry.parts, entry.items, isLast);
           }
         });
         container.innerHTML = html;
@@ -2261,9 +2303,7 @@
     // Keys of the bundles that are on screen for these items (none while a filter or search is active)
     function bundleKeys(items) {
       if (filtersActive()) return [];
-      const counts = {};
-      items.forEach((i) => { if (i.optional) counts[bundleKey(i)] = (counts[bundleKey(i)] || 0) + 1; });
-      return Object.keys(counts).filter((k) => counts[k] >= 2);
+      return planDay(items).filter((e) => e.bundle).map((e) => e.bundle);
     }
 
     function updateToggleAllLabel(filtered) {
