@@ -257,6 +257,16 @@
     }
     .search.has-value .clr { display: block; }
 
+    .viewtoggle {
+      max-width: 440px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 8px;
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px;
+    }
+    .viewtoggle button {
+      min-height: 40px; border: 0; border-radius: 999px; background: none; color: var(--muted);
+      font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .viewtoggle button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+    .viewtoggle button:active { transform: scale(0.97); }
     .chips-wrap {
       margin: 0 -16px 6px;
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent 100%);
@@ -518,6 +528,7 @@
       <button id="searchClear" class="clr" type="button" aria-label="Clear search">✕</button>
     </div>
 
+    <div class="viewtoggle" id="viewToggle" role="group" aria-label="What to show"></div>
     <div class="chips-wrap"><div class="chips" id="chips" role="group" aria-label="Filters"></div></div>
 
     <div id="cardsContainer" class="list"></div>
@@ -2368,7 +2379,7 @@
     }
 
     // --- App constants & helpers ---
-    const VERSION = '2026-12-19l';
+    const VERSION = '2026-12-19m';
     const $ = (id) => document.getElementById(id);
     const IS_IOS =
       /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -2397,7 +2408,7 @@
     let selectedDay = pickInitialDay();
     let veganOnly = false;
     let natureOnly = false;
-    let hideOptional = false;          // hides every optional stop (and the dropdowns) so only the firm plan is left
+    let happeningOnly = false;         // the "Happening only" view: hides every optional stop (and the dropdowns) so only the firm plan is left
     const activeCats = new Set();      // multi-select: a stop matches if it is in ANY selected category
     const activeStatuses = new Set();  // multi-select: ...and in ANY selected status; the groups combine with AND
     let searchQuery = '';
@@ -2429,7 +2440,6 @@
     ];
     // Plain-language statuses: Happening = it's the plan, Maybe = pick what you like, Confirm first = call or check before going
     const STATUS_CHIPS = [
-      ['locked', '✅ Happening'],
       ['option', '🤔 Maybes'],
       ['verify', '📞 Confirm first'],
     ];
@@ -2580,15 +2590,17 @@
     }
 
     function filtersActive() {
-      return veganOnly || natureOnly || hideOptional || activeCats.size > 0 || activeStatuses.size > 0 || isSearching();
+      return veganOnly || natureOnly || happeningOnly || activeCats.size > 0 || activeStatuses.size > 0 || isSearching();
     }
 
     function renderFilterBar() {
       const chip = (kind, key, label, pressed) =>
         `<button type="button" class="chip" data-${kind}="${key}" aria-pressed="${pressed}">${label}</button>`;
+      $('viewToggle').innerHTML =
+        `<button type="button" data-view="all" aria-pressed="${!happeningOnly}">All stops</button>` +
+        `<button type="button" data-view="happening" aria-pressed="${happeningOnly}">✅ Happening only</button>`;
       let html = '';
       if (filtersActive()) html += `<button type="button" class="chip clear" data-clear="1">✕ Clear</button>`;
-      html += chip('hideopt', '1', '🙈 Hide optional', hideOptional);
       html += CAT_CHIPS.map(([k, l]) => chip('cat', k, l, k === 'all' ? activeCats.size === 0 : activeCats.has(k))).join('');
       html += '<span class="chip-sep" aria-hidden="true"></span>';
       html += chip('vegan', '1', '🌱 Vegan only', veganOnly);
@@ -2605,7 +2617,7 @@
         if (!isSearching() && item.day !== selectedDay) return false;
         if (veganOnly && !item.vegan) return false;
         if (natureOnly && !item.nature) return false;
-        if (hideOptional && item.optional) return false;
+        if (happeningOnly && item.optional) return false;
         if (activeCats.size && !activeCats.has(item.category)) return false;
         if (activeStatuses.size && !activeStatuses.has(item.status)) return false;
         if (q) {
@@ -2820,10 +2832,10 @@
       const emptyState = $('emptyState');
       if (filtered.length === 0) {
         container.innerHTML = '';
-        // A day with only optional ideas (Friday) would look broken with Hide optional on, so say what is going on
-        const onlyIdeas = !isSearching() && hideOptional && ITINERARY.some((i) => i.day === selectedDay) && !ITINERARY.some((i) => i.day === selectedDay && !i.optional);
+        // A day with only optional ideas (Thursday, Friday) would look broken in the Happening only view, so say what is going on
+        const onlyIdeas = !isSearching() && happeningOnly && ITINERARY.some((i) => i.day === selectedDay) && !ITINERARY.some((i) => i.day === selectedDay && !i.optional);
         emptyState.innerHTML = onlyIdeas
-          ? '<b>Everything today is optional! 🎁</b><span>Tap “Hide optional” or “Clear” above to bring the ideas back.</span>'
+          ? '<b>Nothing is locked in today! 🎁</b><span>Every stop is a pick-what-you-like idea. Tap “All stops” above to see them.</span>'
           : '<b>Nothing under the tree for this filter! 🎄</b><span>Tap “Clear” above to reset your filters.</span>';
         emptyState.hidden = false;
       } else {
@@ -3018,6 +3030,13 @@
       if (btn) setDay(btn.dataset.day, true);
     });
 
+    $('viewToggle').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      happeningOnly = btn.dataset.view === 'happening';
+      render();
+    });
+
     $('chips').addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn) return;
@@ -3025,7 +3044,7 @@
       if (btn.dataset.clear) {
         veganOnly = false;
         natureOnly = false;
-        hideOptional = false;
+        happeningOnly = false;
         activeCats.clear();
         activeStatuses.clear();
         searchQuery = '';
@@ -3034,8 +3053,6 @@
       } else if (btn.dataset.cat) {
         if (btn.dataset.cat === 'all') activeCats.clear();
         else toggle(activeCats, btn.dataset.cat);
-      } else if (btn.dataset.hideopt) {
-        hideOptional = !hideOptional;
       } else if (btn.dataset.vegan) {
         veganOnly = !veganOnly;
       } else if (btn.dataset.nature) {
