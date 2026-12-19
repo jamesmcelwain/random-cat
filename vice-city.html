@@ -143,16 +143,16 @@
     .bulb::before { content: ""; position: absolute; top: -3px; left: 2.5px; width: 4px; height: 3px; background: #1b2e26; border-radius: 1px; }
     @keyframes twinkle { 0% { opacity: 0.55; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1.1); } }
 
-    .hero-in { position: relative; z-index: 1; padding-top: 6px; padding-bottom: 16px; }
+    .hero-in { position: relative; z-index: 1; padding-top: 4px; padding-bottom: 12px; }
     .edition {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
       padding: 4px 11px; border-radius: 999px;
       background: rgba(11, 10, 30, 0.5); border: 1px solid rgba(255, 210, 63, 0.7);
     }
-    h1 { margin: 10px 0 4px; line-height: 1.05; }
+    h1 { margin: 8px 0 2px; line-height: 1.05; }
     h1 .t1 {
-      display: block; font: 900 italic clamp(27px, 8.4vw, 40px)/1.02 var(--sans);
+      display: block; font: 900 italic clamp(24px, 6.9vw, 40px)/1.02 var(--sans);
       text-transform: uppercase; letter-spacing: 0.01em; color: #fff;
       text-shadow: 0 2px 0 #b0125f, 0 0 18px rgba(255, 61, 148, 0.7);
     }
@@ -164,13 +164,13 @@
       display: block; margin-top: 3px; font-family: var(--script); font-weight: 400; font-size: clamp(20px, 6vw, 27px); color: #ffe9a8;
       text-shadow: 0 0 14px rgba(255, 150, 60, 0.7), 2px 2px 0 rgba(19, 111, 58, 0.9);
     }
-    .tag { margin: 6px 0 0; font-size: 14px; font-weight: 650; color: #ffeedd; text-shadow: 0 1px 6px rgba(40, 5, 60, 0.7); }
+    .tag { margin: 4px 0 0; font-size: 14px; font-weight: 650; color: #ffeedd; text-shadow: 0 1px 6px rgba(40, 5, 60, 0.7); }
 
     .tag .dates { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #ffd23f; }
 
     /* HUD: wanted-level stars + countdown + one-liner for the day */
     .hud {
-      margin-top: 12px; padding: 10px 13px 11px; border-radius: 14px;
+      margin-top: 8px; padding: 8px 13px 9px; border-radius: 14px;
       background: rgba(10, 4, 30, 0.62); border: 1px solid rgba(255, 210, 63, 0.6);
       -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     }
@@ -179,9 +179,9 @@
     .wanted { font-size: 19px; line-height: 1; letter-spacing: 2px; font-family: system-ui, "Segoe UI Symbol", "Apple Symbols", sans-serif; }
     .wanted .on { color: var(--star-on-hero); text-shadow: 0 0 8px rgba(255, 210, 63, 0.7); }
     .wanted .off { color: rgba(255, 255, 255, 0.25); }
-    .countdown { margin: 5px 0 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
-    .hud-sub { margin: 2px 0 0; font-size: 13.5px; line-height: 1.35; color: #ffe9c2; }
-    .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .countdown { margin: 3px 0 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .hud-sub { margin: 1px 0 0; font-size: 13px; line-height: 1.35; color: #ffe9c2; }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .tool {
       min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; line-height: 1; cursor: pointer;
       background: rgba(10, 4, 30, 0.5); border: 1px solid rgba(255, 255, 255, 0.45); color: #fff;
@@ -492,9 +492,9 @@
     <svg class="palm palm-r" aria-hidden="true" focusable="false"><use href="#palm"/></svg>
     <div class="lights" id="lights" aria-hidden="true"></div>
     <div class="wrap hero-in">
-      <span class="edition"><span aria-hidden="true">🌴</span> Leonida Holiday Edition <span aria-hidden="true">🦩</span></span>
+      <span class="edition"><span aria-hidden="true">🌴</span> Leonida Edition <span aria-hidden="true">•</span> Dec 21–27, 2026</span>
       <h1><span class="t1">Grand Theft Sleigh <b class="vi">VI</b></span><span class="sr">: </span><span class="t2">Sandy Claws Is Comin’ to Town <span aria-hidden="true">🎄</span></span></h1>
-      <p class="tag">Everglades → Miami → Key West → Sarasota<span class="dates">Dec 21–27, 2026</span></p>
+      <p class="tag">Everglades → Miami → Key West → Sarasota</p>
       <div class="hud">
         <div class="hud-top"><span class="hud-label">Wanted level</span><span class="wanted" id="wanted" role="img" aria-label="Wanted level 0 of 5"></span></div>
         <p class="countdown" id="countdown"></p>
