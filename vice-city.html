@@ -273,6 +273,12 @@
     .chip[aria-pressed="true"] { background: var(--accent); border-color: transparent; color: var(--on-accent); }
     .chip.clear { border-style: dashed; color: var(--muted); }
     .chip-sep { flex: none; width: 1px; margin: 6px 2px; background: var(--line-strong); }
+    /* day change: slide in from the side you swiped toward (Reduce Motion turns animations off below) */
+    main.wrap { overflow-x: clip; }
+    .slide-next .dayhead, .slide-next .list { animation: slideInNext 0.24s ease-out; }
+    .slide-prev .dayhead, .slide-prev .list { animation: slideInPrev 0.24s ease-out; }
+    @keyframes slideInNext { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    @keyframes slideInPrev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
 
     /* ============ Timeline of stops ============ */
     .list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; }
@@ -520,7 +526,7 @@
       { id: "2026-12-21", label: "🐊 Mon 21", title: "Monday, Dec 21 • Ho-Ho-Gator Getaway", subtitle: "Airboats and swamp snacks, then a neon welcome to Miami Beach" },
       { id: "2026-12-22", label: "🛥️ Tue 22", title: "Tuesday, Dec 22 • Wanted Level: Festive", subtitle: "Boats, murals, arcades and vegan tacos. Plan your own heist, no felonies required" },
       { id: "2026-12-23", label: "🦋 Wed 23", title: "Wednesday, Dec 23 • Sleigh Run to the End of the Road", subtitle: "Four hours down the Overseas Highway to Key West, then butterflies, Duval Street and the Southernmost Point" },
-      { id: "2026-12-24", label: "⚓ Thu 24", title: "Thursday, Dec 24 • Christmas Eve at the Reef", subtitle: "Reef boats, birds and one very busy Santa tracker" },
+      { id: "2026-12-24", label: "⚓ Thu 24", title: "Thursday, Dec 24 • Christmas Eve at the Reef", subtitle: "Reef boats, giant tarpon, an underwater hotel and one very busy Santa tracker" },
       { id: "2026-12-25", label: "🎅 Fri 25", title: "Friday, Dec 25 • Santa’s Day Off", subtitle: "Palm trees, presents and a holiday dinner that had better be open" },
       { id: "2026-12-26", label: "🏊 Sat 26", title: "Saturday, Dec 26 • Candy Cane Cruise North", subtitle: "Long drive up the coast, then a saltwater pool to wash off the road" },
       { id: "2026-12-27", label: "🎨 Sun 27", title: "Sunday, Dec 27 • The Ho-Ho-Home Stretch", subtitle: "Art museum finale, then one last drive. Mission passed, respect +100" },
@@ -1497,6 +1503,47 @@
         note: "Laura Quinn Wild Bird Sanctuary is listed open daily, sunrise to sunset • Top wildlife and birding stop for Cass in the Upper Keys • Boardwalk through mangroves with 40+ non-releasable wild birds and views of Florida Bay • Admission by donation",
       },
       {
+        id: "thu-2b",
+        day: "2026-12-24",
+        title: "Dagny Johnson Key Largo Hammock Botanical State Park",
+        category: "activity",
+        status: "option",
+        time: "Morning",
+        address: "County Road 905, Key Largo, FL 33037",
+        phone: "305-451-1202",
+        website: "https://www.floridastateparks.org/DagnyJohnson",
+        optional: true,
+        note: "Open sunrise to sunset, 365 days a year • Shady trails through one of the largest tropical hardwood hammocks left in the US • Full loop is about 2.1 miles (half loop about 1 mile) • Home to rare wildlife found only in North Key Largo • Bring bug spray and water",
+      },
+      {
+        id: "thu-2c",
+        day: "2026-12-24",
+        title: "Jules’ Undersea Lodge (Key Largo Undersea Park)",
+        category: "activity",
+        status: "verify",
+        time: "Morning • By reservation",
+        address: "51 Shoreland Dr, Key Largo, FL 33037",
+        phone: "305-451-2353",
+        website: "https://jul.com/",
+        optional: true,
+        note: "World’s first underwater hotel: you scuba dive 21 feet down to get inside • Has offered a few-hours “mini adventure” and lunch inside the lodge by reservation • Non-certified guests can usually take a short intro dive course first • Sessions are by reservation only, so there are no walk-in hours",
+        actionNote: "Call to confirm Christmas Eve availability, what each option includes, and whether a dive is required for everyone.",
+      },
+      {
+        id: "thu-2d",
+        day: "2026-12-24",
+        title: "African Queen Canal Cruise",
+        category: "activity",
+        status: "verify",
+        time: "Late Morning • 10 AM, 12, 2 or 4 PM",
+        address: "Marina Del Mar, 99701 Overseas Hwy, Key Largo, FL 33037",
+        phone: "305-451-8080",
+        website: "https://africanqueenflkeys.com/",
+        optional: true,
+        note: "Posted daily departures at 10:00 AM, 12:00 PM, 2:00 PM, and 4:00 PM • About 1.5 hours through the Port Largo canals out to the Atlantic and back • The actual steamboat from the 1951 Bogart and Hepburn movie • Ask the captain for a turn at the helm and a toot of the whistle • Pairs with the Caribbean Club (the Bogart bar) later",
+        actionNote: "Confirm Christmas Eve departure times and book ahead.",
+      },
+      {
         id: "thu-3",
         day: "2026-12-24",
         title: "John Pennekamp Coral Reef State Park",
@@ -1524,6 +1571,97 @@
         note: "Fun local Key lime treats and handmade chocolates • Right off US-1",
       },
       {
+        id: "thu-4b",
+        day: "2026-12-24",
+        title: "Theater of the Sea",
+        category: "activity",
+        status: "option",
+        time: "Midday • Last show 2:15 PM",
+        address: "84721 Overseas Hwy, Islamorada, FL 33036",
+        phone: "305-664-2431",
+        website: "https://theaterofthesea.com/",
+        optional: true,
+        note: "Open 365 days a year, 9:30 AM–5:00 PM • Last set of shows starts at 2:15 PM, so arrive by about 1:00 PM • Dolphin, sea lion, and parrot shows plus a lagoon-side beach • Opened in 1946 and one of the oldest marine mammal parks in the world",
+      },
+      {
+        id: "thu-4c",
+        day: "2026-12-24",
+        title: "Windley Key Fossil Reef Geological State Park",
+        category: "activity",
+        status: "option",
+        time: "Afternoon",
+        address: "84900 Overseas Hwy, Islamorada, FL 33036",
+        phone: "305-664-2540",
+        website: "https://www.floridastateparks.org/WindleyKey",
+        optional: true,
+        note: "Park open 8:00 AM–5:00 PM Thursday through Monday • Walk through an old railroad quarry with 125,000-year-old fossilized coral in the walls • About 1.3 miles of trails, so allow 1–2 hours • Visitor center hours can be shorter than the park (older listings show Friday to Sunday only)",
+      },
+      {
+        id: "thu-4d",
+        day: "2026-12-24",
+        title: "Robbie’s of Islamorada (Tarpon Feeding)",
+        category: "activity",
+        status: "option",
+        time: "Afternoon",
+        address: "77522 Overseas Hwy, Islamorada, FL 33036",
+        phone: "305-664-8070",
+        website: "https://www.robbies.com/",
+        optional: true,
+        note: "Tarpon dock open daily 7:00 AM–9:00 PM • 100+ giant tarpon crowd the dock and snap up the bait fish you toss or hand-feed • Watch for pelicans trying to steal the fish first • Shops, boat rentals, and the Hungry Tarpon restaurant are on site",
+      },
+      {
+        id: "thu-4e",
+        day: "2026-12-24",
+        title: "Betsy the Lobster & Rain Barrel Village",
+        category: "gta",
+        status: "option",
+        time: "Flexible • Photo stop",
+        address: "86700 Overseas Hwy, Islamorada, FL 33036",
+        optional: true,
+        note: "Betsy is a roughly 30-foot-tall, 40-foot-long fiberglass lobster you can see from the highway at any hour • Open-air village of pastel shanties with local art, jewelry, and souvenirs • Shop hours vary by store • Quick stop on the way to or from Islamorada",
+      },
+      {
+        id: "thu-4f",
+        day: "2026-12-24",
+        title: "History of Diving Museum",
+        category: "activity",
+        status: "verify",
+        time: "Afternoon",
+        address: "82990 Overseas Hwy, Islamorada, FL 33036",
+        website: "https://divingmuseum.org/",
+        optional: true,
+        note: "Listed open daily 10:00 AM–5:00 PM, except some holidays • Huge collection of antique diving helmets, gear, and artifacts from thousands of years of going underwater • Allow about an hour • A mile or so from Theater of the Sea",
+        actionNote: "Call or check the website to confirm Christmas Eve hours (the museum closes on some holidays).",
+      },
+      {
+        id: "thu-4g",
+        day: "2026-12-24",
+        title: "Dolphin Research Center (Grassy Key)",
+        category: "activity",
+        status: "verify",
+        time: "Half-day • Marathon side quest",
+        address: "58901 Overseas Hwy, Grassy Key, FL 33050",
+        phone: "305-289-1121",
+        website: "https://dolphins.org/",
+        optional: true,
+        note: "Open seven days a week and closed only on Christmas Day, so Christmas Eve is a go • Listed hours 9:00 AM–4:30 PM with an earlier last admission • Nonprofit dolphin and sea lion research center on Grassy Key • Allow at least 1¼ hours each way from Key Largo, so leave by about 9:00 AM",
+        actionNote: "Confirm the last-admission time and Christmas Eve hours before the long drive.",
+      },
+      {
+        id: "thu-4h",
+        day: "2026-12-24",
+        title: "The Turtle Hospital (Marathon)",
+        category: "activity",
+        status: "verify",
+        time: "Half-day • Marathon side quest",
+        address: "2396 Overseas Hwy, Marathon, FL 33050",
+        phone: "305-743-2552",
+        website: "https://www.turtlehospital.org/",
+        optional: true,
+        note: "Guided tours run daily on the hour, listed 10:00 AM–4:00 PM (gift shop 9:00 AM–6:00 PM) • Working sea turtle rescue hospital in a former motel, with patients you can see up close • Tours fill up, so reservations are highly recommended • A short drive from the Dolphin Research Center, so the two make one Marathon trip",
+        actionNote: "Call to reserve a tour and confirm Christmas Eve hours.",
+      },
+      {
         id: "thu-5",
         day: "2026-12-24",
         title: "Mrs. Mac’s Kitchen",
@@ -1536,6 +1674,20 @@
         optional: true,
         note: "Iconic Keys diner famous for Key lime pie and license-plate walls",
         actionNote: "Confirm Christmas Eve closing time.",
+      },
+      {
+        id: "thu-5b",
+        day: "2026-12-24",
+        title: "Hungry Tarpon at Robbie’s Marina",
+        category: "food",
+        status: "verify",
+        time: "Lunch Option • Islamorada",
+        address: "77522 Overseas Hwy, Islamorada, FL 33036",
+        phone: "305-664-0535",
+        website: "https://www.robbies.com/",
+        optional: true,
+        note: "Listed open daily 6:30 AM–9:00 PM • Waterfront restaurant at Robbie’s Marina, right next to the tarpon dock • Easy lunch between the Islamorada stops",
+        actionNote: "Confirm Christmas Eve hours.",
       },
       {
         id: "thu-6",
@@ -1577,6 +1729,19 @@
         website: "https://snooks.com/",
         optional: true,
         note: "Waterfront tiki bar and sunset dinner spot • Live music on many evenings",
+      },
+      {
+        id: "thu-8b",
+        day: "2026-12-24",
+        title: "Caribbean Club",
+        category: "activity",
+        status: "option",
+        time: "Evening • Sunset drinks",
+        address: "104080 Overseas Hwy, Key Largo, FL 33037",
+        phone: "305-451-4466",
+        website: "https://www.caribbeanclubkl.com/",
+        optional: true,
+        note: "Listed open every day from 7:00 AM until late • Oldest bar in the Upper Keys (since 1938), packed with memorabilia from the movie Key Largo • Live music four nights a week, usually Thursday through Sunday • Sunset views over Florida Bay and a dog-friendly backyard • Bar only with no food, and cash only (ATM on site)",
       },
       // Friday, Dec 25
       {
@@ -1873,6 +2038,18 @@
       'wed-8c': [25.0865, -80.4473],
       'sat-1c': [27.48, -82.66],
       'sun-5b': [27.3865, -82.5594],
+      'thu-2b': [25.1756, -80.3689],
+      'thu-2c': [25.121, -80.409],
+      'thu-2d': [25.0915, -80.4415],
+      'thu-4b': [24.952, -80.5925],
+      'thu-4c': [24.9492, -80.5961],
+      'thu-4d': [24.8968, -80.6633],
+      'thu-4e': [24.9605, -80.5835],
+      'thu-4f': [24.93, -80.619],
+      'thu-4g': [24.767, -80.9455],
+      'thu-4h': [24.724, -81.064],
+      'thu-5b': [24.8965, -80.663],
+      'thu-8b': [25.1512, -80.3922],
       'wed-1': [25.7770, -80.1325],
       'wed-2': [24.5475, -81.7969],
       'wed-3': [24.5471, -81.7963],
@@ -1924,7 +2101,7 @@
     }
 
     // --- App constants & helpers ---
-    const VERSION = '2026-12-19g';
+    const VERSION = '2026-12-19h';
     const $ = (id) => document.getElementById(id);
     const IS_IOS =
       /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -1935,17 +2112,24 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function pickInitialDay() {
+    // A link like #12-23 picks that day (used by hashchange and, outside the trip dates, on load)
+    function dayFromHash() {
       const h = decodeURIComponent((location.hash || '').replace('#', ''));
-      const byHash = DAYS.find((d) => d.id === h || d.id.slice(5) === h);
-      if (byHash) return byHash.id;
+      const d = DAYS.find((x) => x.id === h || x.id.slice(5) === h);
+      return d ? d.id : null;
+    }
+
+    // On load, during the trip the page always opens on today. Before or after the trip it opens on a day link, else the first day.
+    function pickInitialDay() {
       const today = DAYS.find((d) => d.id === localDateKey(new Date()));
-      return today ? today.id : DAYS[0].id;
+      if (today) return today.id;
+      return dayFromHash() || DAYS[0].id;
     }
 
     // --- App View State ---
     let selectedDay = pickInitialDay();
     let veganOnly = false;
+    let hideOptional = false;          // hides every optional stop (and the dropdowns) so only the firm plan is left
     const activeCats = new Set();      // multi-select: a stop matches if it is in ANY selected category
     const activeStatuses = new Set();  // multi-select: ...and in ANY selected status; the groups combine with AND
     let searchQuery = '';
@@ -2128,7 +2312,7 @@
     }
 
     function filtersActive() {
-      return veganOnly || activeCats.size > 0 || activeStatuses.size > 0 || isSearching();
+      return veganOnly || hideOptional || activeCats.size > 0 || activeStatuses.size > 0 || isSearching();
     }
 
     function renderFilterBar() {
@@ -2136,6 +2320,7 @@
         `<button type="button" class="chip" data-${kind}="${key}" aria-pressed="${pressed}">${label}</button>`;
       let html = '';
       if (filtersActive()) html += `<button type="button" class="chip clear" data-clear="1">✕ Clear</button>`;
+      html += chip('hideopt', '1', '🙈 Hide optional', hideOptional);
       html += CAT_CHIPS.map(([k, l]) => chip('cat', k, l, k === 'all' ? activeCats.size === 0 : activeCats.has(k))).join('');
       html += '<span class="chip-sep" aria-hidden="true"></span>';
       html += chip('vegan', '1', '🌱 Vegan only', veganOnly);
@@ -2150,6 +2335,7 @@
       return ITINERARY.filter((item) => {
         if (!isSearching() && item.day !== selectedDay) return false;
         if (veganOnly && !item.vegan) return false;
+        if (hideOptional && item.optional) return false;
         if (activeCats.size && !activeCats.has(item.category)) return false;
         if (activeStatuses.size && !activeStatuses.has(item.status)) return false;
         if (q) {
@@ -2432,14 +2618,38 @@
     }
 
     function setDay(id, scroll) {
+      const prevIdx = DAYS.findIndex((d) => d.id === selectedDay);
+      const nextIdx = DAYS.findIndex((d) => d.id === id);
+      const wasSearching = isSearching();
       selectedDay = id;
-      if (isSearching()) {
+      if (wasSearching) {
         searchQuery = '';
         $('searchInput').value = '';
       }
-      try { history.replaceState(null, '', '#' + id.slice(5)); } catch (e) { /* file:// or sandboxed */ }
+      // The URL is not updated on purpose: a refresh opens on today, never on the day you were browsing
       render();
+      if (!wasSearching && nextIdx !== prevIdx) slideDays(nextIdx > prevIdx ? 1 : -1);
       if (scroll) scrollToDayHead(false);
+    }
+
+    // Short slide-in so a day change reads as moving forward or back (disabled by Reduce Motion in CSS)
+    function slideDays(dir) {
+      const main = document.querySelector('main.wrap');
+      main.classList.remove('slide-next', 'slide-prev');
+      void main.offsetWidth;
+      main.classList.add(dir > 0 ? 'slide-next' : 'slide-prev');
+    }
+
+    // delta +1 = next day, -1 = previous day
+    function stepDay(delta) {
+      if (isSearching()) return;
+      const idx = DAYS.findIndex((d) => d.id === selectedDay);
+      const target = DAYS[idx + delta];
+      if (!target) {
+        showToast(delta > 0 ? '🏁 That’s the last day' : '🌴 That’s the first day');
+        return;
+      }
+      setDay(target.id, true);
     }
 
     // Brings the day heading just under the sticky day bar. force=true also scrolls down (used on first load during the trip).
@@ -2525,6 +2735,7 @@
       const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
       if (btn.dataset.clear) {
         veganOnly = false;
+        hideOptional = false;
         activeCats.clear();
         activeStatuses.clear();
         searchQuery = '';
@@ -2533,6 +2744,8 @@
       } else if (btn.dataset.cat) {
         if (btn.dataset.cat === 'all') activeCats.clear();
         else toggle(activeCats, btn.dataset.cat);
+      } else if (btn.dataset.hideopt) {
+        hideOptional = !hideOptional;
       } else if (btn.dataset.vegan) {
         veganOnly = !veganOnly;
       } else if (btn.dataset.status) {
@@ -2610,20 +2823,60 @@
     });
 
     window.addEventListener('hashchange', () => {
-      const id = pickInitialDay();
-      if (id !== selectedDay) setDay(id, true);
+      const id = dayFromHash();
+      if (id && id !== selectedDay) setDay(id, true);
     });
 
     // Refresh "today" marker and countdown when the page comes back to the foreground
+    let lastDateKey = localDateKey(new Date());
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         renderCountdown();
         renderDayTabs();
+        // A tab left open overnight: move to the new day, like a refresh would
+        const key = localDateKey(new Date());
+        if (key !== lastDateKey) {
+          lastDateKey = key;
+          if (key !== selectedDay && DAYS.some((d) => d.id === key) && !isSearching()) setDay(key, true);
+        }
       }
     });
 
+    // --- Swipe left / right (or arrow keys) to change day ---
+    (function () {
+      const main = document.querySelector('main.wrap');
+      let sx = 0, sy = 0, st = 0, tracking = false;
+      main.addEventListener('touchstart', (e) => {
+        tracking = false;
+        if (e.touches.length !== 1 || isSearching()) return;
+        const t = e.touches[0];
+        // leave the phone's own edge swipe (browser back) alone, and the scrolling filter chips and the search box
+        if (t.clientX < 28 || t.clientX > window.innerWidth - 28) return;
+        if (e.target.closest('.chips-wrap, .search, input, textarea, select')) return;
+        sx = t.clientX; sy = t.clientY; st = Date.now(); tracking = true;
+      }, { passive: true });
+      main.addEventListener('touchend', (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - sx;
+        const dy = t.clientY - sy;
+        // a quick, mostly-horizontal flick of at least 70px, so scrolling and taps never change the day
+        if (Date.now() - st > 700 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+        if (window.getSelection && String(window.getSelection()).length) return;
+        stepDay(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      main.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (e.target.closest && e.target.closest('input, textarea, select')) return;
+        if (e.key === 'ArrowRight') stepDay(1);
+        else if (e.key === 'ArrowLeft') stepDay(-1);
+      });
+    })();
+
     // --- Initial render ---
-    $('footNote').textContent = `Hours and details can change, so call ahead on holidays. An amber dot on a day means stops to confirm first. Itinerary v${VERSION}.`;
+    $('footNote').textContent = `Hours and details can change, so call ahead on holidays. Swipe left or right to change days. An amber dot on a day means stops to confirm first. Itinerary v${VERSION}.`;
     buildLights();
     renderCountdown();
     populateFestiveLayer();
