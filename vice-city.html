@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Theft Santa: Vice City Christmas • Dec 21–27</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter + Pacifico for retro cheesy Florida Christmas display headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Pacifico', 'cursive'],
+          },
+          colors: {
+            tealDeep: '#0B4F5A',
+            tealMid: '#116B78',
+            coralWarm: '#E86A50',
+            coralSoft: '#FCEBE7',
+            sandSoft: '#FFF8EC',
+            sandCard: '#F7EBD5',
+            seafoam: '#E1F2F1',
+            hollyRed: '#C81E2E',
+            hollyGreen: '#136F3A',
+            flamingoPink: '#FF5D9E',
+            vicePink: '#FF2A85',
+            viceCyan: '#00F0FF',
+            vicePurple: '#7B2CBF',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Hide scrollbar for horizontal day tabs while keeping scroll functionality */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Smooth collapse animation */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.22s ease-out;
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Subtle cheesy tropical-Christmas sandy background pattern */
+    body {
+      background-color: #FFF8EC;
+      background-image:
+        radial-gradient(rgba(255, 42, 133, 0.08) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(0, 240, 255, 0.09) 1.5px, #FFF8EC 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* GTA 6 / Vice City neon text glow accent */
+    .vice-title-glow {
+      text-shadow:
+        0 0 10px rgba(255, 42, 133, 0.75),
+        0 0 20px rgba(0, 240, 255, 0.45),
+        2px 2px 0 rgba(19, 111, 58, 0.85);
+    }
+    .vice-badge {
+      background: linear-gradient(90deg, rgba(255, 42, 133, 0.9), rgba(123, 44, 191, 0.9));
+      box-shadow: 0 0 12px rgba(255, 42, 133, 0.45);
+    }
+
+    /* Candy-cane striped border accent */
+    .candy-cane-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #C81E2E,
+        #C81E2E 10px,
+        #FFFFFF 10px,
+        #FFFFFF 20px,
+        #136F3A 20px,
+        #136F3A 30px,
+        #FFFFFF 30px,
+        #FFFFFF 40px
+      );
+    }
+    .candy-cane-card {
+      border-top: 4px solid transparent;
+      border-image: repeating-linear-gradient(
+        -45deg,
+        #C81E2E,
+        #C81E2E 8px,
+        #FFFFFF 8px,
+        #FFFFFF 16px,
+        #FF5D9E 16px,
+        #FF5D9E 24px,
+        #FFFFFF 24px,
+        #FFFFFF 32px
+      ) 1;
+    }
+
+    /* Twinkling multi-color Christmas string lights */
+    .string-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 4px 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .string-lights::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #0f3a26;
+      z-index: 0;
+    }
+    .bulb {
+      width: 9px;
+      height: 12px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 3px;
+      position: relative;
+      z-index: 1;
+      animation: twinkle 1.6s infinite alternate ease-in-out;
+    }
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 2.5px;
+      width: 4px;
+      height: 3px;
+      background: #1b2e26;
+      border-radius: 1px;
+    }
+    .bulb-red { background: #ff4d5a; box-shadow: 0 0 8px #ff4d5a; animation-delay: 0s; }
+    .bulb-green { background: #34d399; box-shadow: 0 0 8px #34d399; animation-delay: 0.4s; }
+    .bulb-gold { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; animation-delay: 0.8s; }
+    .bulb-pink { background: #ff5d9e; box-shadow: 0 0 8px #ff5d9e; animation-delay: 1.2s; }
+    .bulb-cyan { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 0.6s; }
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Toggleable falling snowflakes, flamingos, palm leaves & Santa hats */
+    #festiveLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 40;
+    }
+    .festive-flake {
+      position: absolute;
+      top: -40px;
+      font-size: 16px;
+      opacity: 0.85;
+      animation-name: fallDown;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      user-select: none;
+    }
+    @keyframes fallDown {
+      0% { transform: translateY(-40px) rotate(0deg) translateX(0px); }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(18px); }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(-12px); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 font-sans antialiased min-h-screen pb-16">
+  <!-- Toggleable Falling Festive Layer (Snowflakes + Flamingos + Palm Leaves) -->
+  <div id="festiveLayer" aria-hidden="true"></div>
+
+  <!-- Sticky Header & Quick Info Strip -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-vicePurple via-tealDeep to-hollyRed text-white shadow-lg border-b border-viceCyan/40">
+    <!-- Twinkling Christmas String Lights -->
+    <div class="string-lights" aria-hidden="true">
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-pink"></span>
+      <span class="bulb bulb-cyan"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-pink"></span>
+      <span class="bulb bulb-cyan"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-pink"></span>
+      <span class="bulb bulb-cyan"></span>
+      <span class="bulb bulb-red"></span>
+    </div>
+
+    <div class="max-w-xl mx-auto px-4 pt-1.5 pb-2.5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-1.5 vice-badge text-white text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1 border border-viceCyan/60">
+            <span>🌴</span>
+            <span>Leonida Holiday Edition</span>
+            <span>🦩</span>
+          </div>
+          <h1 class="font-display text-lg sm:text-2xl tracking-wide leading-tight vice-title-glow">
+            🎅 Grand Theft Santa: Vice City Christmas 🎄
+          </h1>
+          <p class="text-[11px] font-semibold text-cyan-200 mt-0.5 tracking-wide">
+            Vice Beach • Overseas Hwy • Dec 21–27, 2026
+          </p>
+          <div class="mt-1.5 inline-flex items-center gap-1.5 bg-white/15 border border-white/25 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
+            <span>🚗⚡</span>
+            <span>Powered by SunPass, Sugar-Free Red Bull &amp; Christmas Spirit</span>
+          </div>
+        </div>
+        <div class="flex flex-col items-end gap-1.5 shrink-0">
+          <button
+            id="jumpTodayBtn"
+            type="button"
+            class="bg-flamingoPink hover:bg-pink-600 active:scale-95 transition text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-md border border-white/40"
+          >
+            🎁 Jump to Today
+          </button>
+          <button
+            id="toggleLocBtn"
+            type="button"
+            class="bg-white/20 hover:bg-white/30 active:scale-95 transition text-white text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/30"
+          >
+            📍 Distance: OFF
+          </button>
+          <button
+            id="toggleSnowBtn"
+            type="button"
+            class="bg-white/20 hover:bg-white/30 active:scale-95 transition text-white text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/30"
+          >
+            ❄️ Flamingos: ON
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Day Tabs -->
+      <nav id="dayTabs" aria-label="Trip days" class="mt-3 flex sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible no-scrollbar pb-1"></nav>
+    </div>
+
+    <!-- Candy-cane divider -->
+    <div class="candy-cane-bar"></div>
+
+    <!-- Top Filter Bar -->
+    <div class="bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-xl mx-auto px-4 py-2 flex sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible no-scrollbar">
+        <button data-filter="all" type="button" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap">
+          🎄 All the Cheer
+        </button>
+        <button data-filter="vegan" type="button" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap inline-flex items-center gap-1">
+          <span>🌱🛷</span>
+          <span>Cass's Plant-Based Sleigh (Vegan)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 pt-4">
+    <!-- Quick Summary Strip (Intuitive At-a-Glance) -->
+    <div class="grid grid-cols-3 gap-2 mb-3">
+      <div class="bg-white rounded-xl border border-pink-200/70 px-3 py-2 shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Showing</div>
+        <div id="statShowing" class="text-sm font-extrabold text-tealDeep">0 stops</div>
+      </div>
+      <div class="bg-white rounded-xl border border-pink-200/70 px-3 py-2 shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Locked</div>
+        <div id="statLocked" class="text-sm font-extrabold text-hollyGreen">0 locked</div>
+      </div>
+      <div class="bg-white rounded-xl border border-pink-200/70 px-3 py-2 shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Vegan Picks</div>
+        <div id="statVegan" class="text-sm font-extrabold text-emerald-700">0 vegan</div>
+      </div>
+    </div>
+
+    <!-- Search & Advanced Filters Card -->
+    <div class="bg-white rounded-2xl shadow-sm border border-pink-200/80 candy-cane-card px-4 py-3 mb-3 space-y-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <div class="relative flex-1">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search stops, addresses, notes (e.g., vegan, boat, mural, pool)..."
+            class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealMid/40"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 bg-sandCard px-2.5 py-1.5 rounded-full cursor-pointer">
+            <input id="allDaysToggle" type="checkbox" class="accent-hollyRed" />
+            <span>Search All Days</span>
+          </label>
+          <button
+            id="clearFiltersBtn"
+            type="button"
+            class="text-[11px] font-bold text-slate-500 hover:text-hollyRed px-2.5 py-1.5 rounded-full border border-slate-200 transition"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Category & Status Filter Chips -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[10px] font-bold uppercase text-slate-400 mr-1">Type:</span>
+        <button data-cat="all" type="button" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">All</button>
+        <button data-cat="lodging" type="button" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">🛏️ Lodging</button>
+        <button data-cat="food" type="button" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">🍽️ Food</button>
+        <button data-cat="activity" type="button" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">🌴 Activity</button>
+        <button data-cat="gta" type="button" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">🦩 GTA 6</button>
+        <button data-cat="drive" type="button" class="cat-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">🛷 Drive</button>
+        <span class="text-slate-300 mx-1 hidden sm:inline">|</span>
+        <span class="text-[10px] font-bold uppercase text-slate-400 mr-1">Status:</span>
+        <button data-status="all" type="button" class="status-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">Any</button>
+        <button data-status="locked" type="button" class="status-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">✅ Locked</button>
+        <button data-status="option" type="button" class="status-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">🎁 Option</button>
+        <button data-status="verify" type="button" class="status-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition">📞 Verify</button>
+      </div>
+    </div>
+
+    <!-- Cheesy Festive Day Banner -->
+    <div class="bg-white rounded-2xl shadow-sm border border-pink-200/80 px-4 py-3 mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 id="dayTitle" class="font-display text-lg text-hollyRed leading-snug"></h2>
+        <p id="daySubtitle" class="text-xs font-semibold text-hollyGreen mt-0.5"></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="toggleAllBtn"
+          type="button"
+          class="text-[11px] font-bold text-tealDeep hover:text-hollyRed bg-sandCard border border-amber-200 px-3 py-1.5 rounded-full shrink-0 transition"
+        >
+          Unwrap All
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards List (Responsive 1-col mobile, 2-col desktop) -->
+    <div id="cardsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start"></div>
+
+    <!-- Empty Filter State -->
+    <div id="emptyState" class="hidden text-center bg-white rounded-2xl border border-pink-200 candy-cane-card p-6 mt-3">
+      <p class="text-sm font-bold text-hollyRed">Nothing under the tree for this filter! 🎄</p>
+      <p class="text-xs text-slate-500 mt-1">Try clicking "Reset" above or toggle "Search All Days".</p>
+    </div>
+
+    <!-- Toast / Cheesy Festive Notice -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-hollyGreen border-2 border-amber-300 text-white text-xs font-bold px-4 py-2 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
+  </main>
+
+  <script>
+    // --- Trip Itinerary Data (Dec 21–27, 2026) ---
+    const DAYS = [
+      { id: '2026-12-21', label: '🐊 Mon 21', title: 'Monday, Dec 21 • Gator & Glades', subtitle: 'Everglades → Miami Beach • Mele Kalikimaka!' },
+      { id: '2026-12-22', label: '🛥️ Tue 22', title: 'Tuesday, Dec 22 • Vice City & Reindeer Boats', subtitle: "Miami Beach • Jeff's Tour & Boat Picks" },
+      { id: '2026-12-23', label: '🦋 Wed 23', title: 'Wednesday, Dec 23 • Key West Sleigh Run', subtitle: 'Miami Beach → Key West → Key Largo (Nice List Locked!)' },
+      { id: '2026-12-24', label: '⚓ Thu 24', title: "Thursday, Dec 24 • Rusty Anchor & Santa's Reef", subtitle: 'Key Largo / Tavernier (Christmas Eve)' },
+      { id: '2026-12-25', label: '🎅 Fri 25', title: 'Friday, Dec 25 • Mele Kalikimaka Key Largo', subtitle: 'Christmas Day • Jeff on Ho-Ho-Hold Music' },
+      { id: '2026-12-26', label: '🏊 Sat 26', title: 'Saturday, Dec 26 • Saltwater Pool & Candy Cane Drive', subtitle: 'Key Largo → Bradenton Pool House' },
+      { id: '2026-12-27', label: '🎨 Sun 27', title: 'Sunday, Dec 27 • Ringling Ho-Ho-Home', subtitle: 'Bradenton / Sarasota Finale' },
+    ];
+
+    const ITINERARY = [
+      // Monday, Dec 21
+      {
+        id: 'mon-0',
+        day: '2026-12-21',
+        title: 'Start: Clearwater Home → Southbound',
+        category: 'drive',
+        status: 'locked',
+        time: '7:00 AM',
+        address: 'Clearwater, FL to Everglades, FL',
+        note: 'Full tank in 2021 Honda CR-V EX-L (SunPass active). Pack cooler & keep bags out of sight on stops.',
+      },
+      {
+        id: 'mon-1',
+        day: '2026-12-21',
+        title: 'Fakahatchee Strand Preserve State Park',
+        category: 'activity',
+        status: 'option',
+        time: '~10:30 AM',
+        address: '137 Coast Line Dr, Copeland, FL',
+        note: 'Everglades/Glades stop (birding & wildlife for Cass). Stick to graded entrance; avoid deep ruts with luggage.',
+      },
+      {
+        id: 'mon-1b',
+        day: '2026-12-21',
+        title: 'Skunk Ape Research Headquarters',
+        category: 'gta',
+        status: 'locked',
+        time: '~1:00 PM',
+        address: '40904 Tamiami Trail E, Ochopee, FL',
+        note: 'Quirky GTA 6 / Leonida roadside photo stop on US-41.',
+      },
+      {
+        id: 'mon-1c',
+        day: '2026-12-21',
+        title: 'Micro Center Miami',
+        category: 'activity',
+        status: 'locked',
+        time: '~3:00 PM',
+        address: '7795 W Flagler St Ste M31, Miami, FL',
+        note: 'Tech & PC errand before crossing into Miami Beach.',
+      },
+      {
+        id: 'mon-2',
+        day: '2026-12-21',
+        title: "Airbnb: Vice City ('SeaBreeze' #407)",
+        category: 'lodging',
+        status: 'locked',
+        time: '3:00 PM Check-In',
+        address: '834 Ocean Dr, Miami Beach, FL',
+        note: '2 nights. Unload first, then park at 200 7th St garage (~3 min walk, 24h).',
+      },
+      {
+        id: 'mon-3',
+        day: '2026-12-21',
+        title: 'Avo Miami',
+        category: 'food',
+        status: 'option',
+        vegan: true,
+        time: 'Dinner / Flexible',
+        address: 'Miami Beach, FL',
+        note: 'Plant-based anchor for Cass near your Ocean Dr stay.',
+      },
+
+      // Tuesday, Dec 22
+      {
+        id: 'tue-1',
+        day: '2026-12-22',
+        title: "Airbnb: Vice City ('SeaBreeze' #407)",
+        category: 'lodging',
+        status: 'locked',
+        time: 'Base',
+        address: '834 Ocean Dr, Miami Beach, FL',
+        note: 'Morning base before tour/boat.',
+      },
+      {
+        id: 'tue-2',
+        day: '2026-12-22',
+        title: 'Miami City Tours – 5 Sites, 4 Stops',
+        category: 'activity',
+        status: 'option',
+        time: '3.5 Hours',
+        address: '401 Biscayne Blvd, Miami, FL 33132 (Bayside Marketplace)',
+        note: 'From ~$28.99/person • 4.7/5 (967+ reviews on Booking.com) / 1,030 on Viator. Meet at Bayside Marketplace in front of Victoria’s Secret (arrive 15 min early). Includes South Beach (25m), Wynwood (30m), Little Havana (40m), Key Biscayne (20m), Star Island drive-by, Cuban coffee & water.',
+        votable: true,
+      },
+      {
+        id: 'tue-3',
+        day: '2026-12-22',
+        title: 'Private Miami Boat Charter: Sightseeing, Sunset & Sandbar',
+        category: 'activity',
+        status: 'option',
+        time: '2–5 Hours',
+        address: 'Miami River, Miami, FL (Downtown marina sent day prior)',
+        note: 'From $179.10/group (up to 10; 2h ~$249, 2h Sunset ~$299, 3h ~$399, 4h ~$499) • 10/10 (732 reviews on Booking.com). Includes BYOB, cooler/ice/water, towels, restroom, sound system & floating mat. Extra fees: Captain $50/hr + Fuel $50/booking. Free cancellation up to 24h.',
+        votable: true,
+      },
+      {
+        id: 'tue-4',
+        day: '2026-12-22',
+        title: 'Miami Private 52 ft Boat | Sandbar, Dolphins & Biscayne Bay!',
+        category: 'activity',
+        status: 'option',
+        time: '4 Hours',
+        address: 'Miami Beach, FL',
+        note: 'From $550–$1,400/group (up to 13) • 6/10 on Booking.com. Includes bottled water, floating mat, life jackets & 100% storm refund. Extra fees: Landing fee $300/booking, Captain $50/hr, Mate $25/hr.',
+        votable: true,
+      },
+      {
+        id: 'tue-5',
+        day: '2026-12-22',
+        title: 'Love Life Cafe (Wynwood Edge)',
+        category: 'food',
+        status: 'option',
+        vegan: true,
+        time: 'Lunch / Option',
+        address: 'Wynwood, Miami, FL',
+        note: 'Great art + vegan combo for Cass near Wynwood Walls.',
+      },
+      {
+        id: 'tue-6',
+        day: '2026-12-22',
+        title: 'Scott Hall / Razor Ramon Mural Check',
+        category: 'gta',
+        status: 'option',
+        time: 'Drive-By',
+        address: 'Little Havana / Calle Ocho, Miami, FL',
+        note: 'Street-art tribute check for Jim & Jeff (verify current wall status).',
+      },
+      {
+        id: 'tue-7',
+        day: '2026-12-22',
+        title: 'The Thousand Sunny (Anime Dining)',
+        category: 'food',
+        status: 'option',
+        time: 'Dinner Option',
+        address: 'Pinecrest / South Miami-Dade, FL',
+        note: 'One Piece-inspired dining for Megan & Jeff; check Cass’s vegan options first.',
+      },
+
+      // Wednesday, Dec 23
+      {
+        id: 'wed-1',
+        day: '2026-12-23',
+        title: 'Checkout & Drive South to Key West',
+        category: 'drive',
+        status: 'locked',
+        time: '8:30 AM',
+        address: '200 7th St Garage, Miami Beach, FL to Key West, FL',
+        note: '~173 mi south on US-1 in CR-V (SunPass active).',
+      },
+      {
+        id: 'wed-2',
+        day: '2026-12-23',
+        title: 'Key West Parking Lot',
+        category: 'drive',
+        status: 'locked',
+        time: '~1:25–1:45 PM',
+        address: '808 Southard St, Key West, FL',
+        note: 'Open 24 hours. Keep bags covered/out of sight.',
+      },
+      {
+        id: 'wed-3',
+        day: '2026-12-23',
+        title: 'The Key West Butterfly and Nature Conservatory',
+        category: 'activity',
+        status: 'locked',
+        time: '~1:45–2:45 PM',
+        address: '1316 Duval St, Key West, FL',
+        note: 'Closes at 4:30 PM.',
+      },
+      {
+        id: 'wed-4',
+        day: '2026-12-23',
+        title: 'The Hemingway Home and Museum',
+        category: 'activity',
+        status: 'locked',
+        time: '~3:00–4:15 PM',
+        address: '907 Whitehead St, Key West, FL',
+        note: '~0.4 mi walk, closes 5:00 PM. Bring cash for admission.',
+      },
+      {
+        id: 'wed-5',
+        day: '2026-12-23',
+        title: 'Moondog Cafe Key West (Primary Dinner)',
+        category: 'food',
+        status: 'locked',
+        vegan: true,
+        time: '~4:15–5:15 PM',
+        address: '823 Whitehead St, Key West, FL',
+        note: 'Open until 10:00 PM; vegan options confirmed.',
+      },
+      {
+        id: 'wed-6',
+        day: '2026-12-23',
+        title: 'Kaya Island Eats (Backup)',
+        category: 'food',
+        status: 'option',
+        vegan: true,
+        time: 'Backup',
+        address: '618 Duval St, Key West, FL',
+        note: 'Open until 10:00 PM.',
+      },
+      {
+        id: 'wed-7',
+        day: '2026-12-23',
+        title: 'Sugar Apple Organic Cafe & Market (Backup)',
+        category: 'food',
+        status: 'option',
+        vegan: true,
+        time: 'Backup',
+        address: '917 Simonton St, Key West, FL',
+        note: '100% vegan; closes 6:00 PM.',
+      },
+      {
+        id: 'wed-8',
+        day: '2026-12-23',
+        title: 'Banana Cafe (Backup)',
+        category: 'food',
+        status: 'option',
+        vegan: true,
+        time: 'Backup',
+        address: '1215 Duval St, Key West, FL',
+        note: 'Dinner 4:00–9:00 PM.',
+      },
+      {
+        id: 'wed-9',
+        day: '2026-12-23',
+        title: "Drive North & Check-In: Gilbert's Resort & Marina",
+        category: 'lodging',
+        status: 'locked',
+        time: '~5:15–8:00 PM',
+        address: '107900 Overseas Hwy, Key Largo, FL',
+        phone: '305-451-1133',
+        note: '~107 mi (~2h 23m). 3 nights. Check-in from 4:00 PM.',
+      },
+
+      // Thursday, Dec 24
+      {
+        id: 'thu-1',
+        day: '2026-12-24',
+        title: "Gilbert's Resort & Marina (Base & Hangout)",
+        category: 'lodging',
+        status: 'locked',
+        time: 'Base',
+        address: '107900 Overseas Hwy, Key Largo, FL',
+        phone: '305-451-1133',
+        note: 'Pool, beach, tiki bar (std Thu 11 AM–9 PM).',
+      },
+      {
+        id: 'thu-2',
+        day: '2026-12-24',
+        title: 'Wild Bird Sanctuary - Florida Keys Wild Bird Center',
+        category: 'activity',
+        status: 'option',
+        time: '7:00 AM–7:00 PM',
+        address: '93600 Overseas Hwy, Tavernier, FL',
+        note: 'Injured-bird reserve & daily pelican feeding.',
+      },
+      {
+        id: 'thu-3',
+        day: '2026-12-24',
+        title: 'Dagny Johnson Key Largo Hammock Botanical State Park',
+        category: 'activity',
+        status: 'option',
+        time: '8:00 AM–6:00 PM',
+        address: 'Key Largo, FL',
+        note: 'Shaded woodland trails without a boat.',
+      },
+      {
+        id: 'thu-4',
+        day: '2026-12-24',
+        title: 'John Pennekamp Coral Reef State Park Visitor Center',
+        category: 'activity',
+        status: 'option',
+        time: '9:00 AM–5:00 PM',
+        address: '102601 Overseas Hwy, Key Largo, FL',
+        note: 'Check park advisories & exhibits.',
+      },
+      {
+        id: 'thu-5',
+        day: '2026-12-24',
+        title: 'Key Largo Snorkel Fun',
+        category: 'activity',
+        status: 'option',
+        time: '8:00 AM–8:00 PM',
+        address: '112 La Paloma Rd, Key Largo, FL',
+        note: 'Longest evening window for water outings.',
+      },
+      {
+        id: 'thu-6',
+        day: '2026-12-24',
+        title: 'Captain Stewys Charters',
+        category: 'activity',
+        status: 'option',
+        time: '8:00 AM–6:00 PM',
+        address: '400 Ocean Dr, Key Largo, FL',
+        note: 'Captain-led private boat option.',
+      },
+      {
+        id: 'thu-7',
+        day: '2026-12-24',
+        title: "Caribbean Club ('The Rusty Anchor' GTA 6)",
+        category: 'gta',
+        status: 'verify',
+        time: '7:00 AM–2:00 AM',
+        address: '104080 Overseas Hwy, Key Largo, FL',
+        assignedTo: 'Jeff',
+        actionNote: 'Verify Dec 24 Christmas Eve hours & snacks.',
+      },
+      {
+        id: 'thu-8',
+        day: '2026-12-24',
+        title: 'Eco Eats',
+        category: 'food',
+        status: 'verify',
+        vegan: true,
+        time: '11:00 AM–4:30 PM',
+        address: '99607 Overseas Hwy, Key Largo, FL',
+        assignedTo: 'Jeff',
+        actionNote: 'Verify Dec 24 hours. Vegan wraps/salads/pitas.',
+      },
+      {
+        id: 'thu-9',
+        day: '2026-12-24',
+        title: 'C&C wood fire eats',
+        category: 'food',
+        status: 'verify',
+        vegan: true,
+        time: '4:00–10:00 PM',
+        address: '99201 Overseas Hwy, Key Largo, FL',
+        assignedTo: 'Jeff',
+        actionNote: 'Verify Dec 24 hours & vegan pizza dough/cheese.',
+      },
+
+      // Friday, Dec 25
+      {
+        id: 'fri-1',
+        day: '2026-12-25',
+        title: "Lounge Day at Gilbert's Resort & Marina",
+        category: 'lodging',
+        status: 'locked',
+        time: 'Daytime',
+        address: '107900 Overseas Hwy, Key Largo, FL',
+        phone: '305-451-1133',
+        note: 'Relaxing/pool day. Pack backup vegan snacks/groceries in CR-V.',
+      },
+      {
+        id: 'fri-2',
+        day: '2026-12-25',
+        title: "Sal's Ballyhoo's Historic Grille",
+        category: 'food',
+        status: 'verify',
+        vegan: true,
+        time: 'Christmas Dinner #1',
+        address: '97860 Overseas Hwy, Key Largo, FL',
+        phone: '305-852-0822',
+        assignedTo: 'Jeff',
+        actionNote: 'Open Dec 25? Hours? Reservation for 4? Dedicated 2-page vegan menu available?',
+      },
+      {
+        id: 'fri-3',
+        day: '2026-12-25',
+        title: "Snook's Bayside Restaurant & Grand Tiki Bar",
+        category: 'food',
+        status: 'verify',
+        vegan: true,
+        time: 'Christmas Dinner #2',
+        address: '99470 Overseas Hwy, Key Largo, FL',
+        phone: '305-453-5004',
+        assignedTo: 'Jeff',
+        actionNote: 'Dec 25 hours? Still walk-in only for 4? Vegan options on holiday menu?',
+      },
+      {
+        id: 'fri-4',
+        day: '2026-12-25',
+        title: 'Keys Bite',
+        category: 'food',
+        status: 'verify',
+        vegan: true,
+        time: 'Christmas Dinner #3',
+        address: '99000 Overseas Hwy, Key Largo, FL',
+        phone: '305-451-4843',
+        assignedTo: 'Jeff',
+        actionNote: 'Open Dec 25? Hours? Flexible vegan tacos/burritos/salads.',
+      },
+      {
+        id: 'fri-5',
+        day: '2026-12-25',
+        title: "Gilbert's Resort & Marina (Dinner Fallback)",
+        category: 'food',
+        status: 'verify',
+        vegan: true,
+        time: 'Fallback',
+        address: '107900 Overseas Hwy, Key Largo, FL',
+        phone: '305-451-1133',
+        assignedTo: 'Jeff',
+        actionNote: 'Kitchen/tiki bar open Dec 25? Any vegan options?',
+      },
+
+      // Saturday, Dec 26
+      {
+        id: 'sat-1',
+        day: '2026-12-26',
+        title: "Checkout Gilbert's & Drive North to Bradenton",
+        category: 'drive',
+        status: 'locked',
+        time: '11:00 AM',
+        address: '107900 Overseas Hwy, Key Largo, FL to 7816 22nd Ave W, Bradenton, FL',
+        note: '~285 mi (~4h 32m) via I-75 N, ~$7.86 tolls (SunPass active).',
+      },
+      {
+        id: 'sat-2',
+        day: '2026-12-26',
+        title: 'Airbnb: Bradenton (Saltwater Pool House)',
+        category: 'lodging',
+        status: 'locked',
+        time: '3:00 PM Check-In',
+        address: '7816 22nd Ave W, Bradenton, FL',
+        note: '1 night. Heated saltwater pool + turf putting green. Evening open for pool & local dinner.',
+      },
+
+      // Sunday, Dec 27
+      {
+        id: 'sun-1',
+        day: '2026-12-27',
+        title: 'Checkout Bradenton Airbnb',
+        category: 'lodging',
+        status: 'locked',
+        time: '10:00 AM',
+        address: '7816 22nd Ave W, Bradenton, FL',
+        note: 'Load CR-V for museum visit.',
+      },
+      {
+        id: 'sun-2',
+        day: '2026-12-27',
+        title: 'The John and Mable Ringling Museum of Art',
+        category: 'activity',
+        status: 'locked',
+        time: '10:00 AM–5:00 PM',
+        address: '5401 Bay Shore Rd, Sarasota, FL',
+        note: 'Trip anchor. Rest of day & drive home to Clearwater open.',
+      },
+    ];
+
+    // --- Persistence Helpers ---
+    const STORAGE_KEY = 'fl_trip_dec2026_state_v1';
+    const CALL_STATUS_CYCLE = ['To Call', 'Confirmed Open', 'Closed / Skip'];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      return {
+        callStatuses: {}, // { itemId: 'To Call' | 'Confirmed Open' | 'Closed / Skip' }
+        notes: {},        // { itemId: string }
+        votes: {},        // { itemId: number }
+        myVotes: {},      // { itemId: boolean }
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not save localStorage:', e);
+      }
+    }
+
+    let appState = loadState();
+    let selectedDay = DAYS[0].id;
+    let activeFilter = 'all';
+    let activeCategory = 'all';
+    let activeStatus = 'all';
+    let searchQuery = '';
+    let searchAllDays = false;
+    let expandedIds = new Set();
+    let snowEnabled = true;
+    let userLocation = null; // { lat, lng } when geolocation is enabled
+
+    // Approximate coordinates for distance calculation (Haversine)
+    const STOP_COORDS = {
+      'mon-0': [27.9659, -82.8001],
+      'mon-1': [26.0367, -81.3636],
+      'mon-1b': [25.8997, -81.2981],
+      'mon-1c': [25.7706, -80.3215],
+      'mon-2': [25.7789, -80.1304],
+      'mon-3': [25.7907, -80.1355],
+      'tue-1': [25.7789, -80.1304],
+      'tue-2': [25.7786, -80.1866],
+      'tue-3': [25.7700, -80.1970],
+      'tue-4': [25.7907, -80.1355],
+      'tue-5': [25.8010, -80.1990],
+      'tue-6': [25.7654, -80.2266],
+      'tue-7': [25.6637, -80.3106],
+      'wed-1': [25.7770, -80.1325],
+      'wed-2': [24.5553, -81.8015],
+      'wed-3': [24.5471, -81.7963],
+      'wed-4': [24.5512, -81.8008],
+      'wed-5': [24.5522, -81.8000],
+      'wed-6': [24.5567, -81.8027],
+      'wed-7': [24.5540, -81.7985],
+      'wed-8': [24.5484, -81.7972],
+      'wed-9': [25.1763, -80.3665],
+      'thu-1': [25.1763, -80.3665],
+      'thu-2': [24.9977, -80.5256],
+      'thu-3': [25.1642, -80.3712],
+      'thu-4': [25.1264, -80.4090],
+      'thu-5': [25.0910, -80.4480],
+      'thu-6': [25.0940, -80.4440],
+      'thu-7': [25.1500, -80.3910],
+      'thu-8': [25.0931, -80.4414],
+      'thu-9': [25.0870, -80.4465],
+      'fri-1': [25.1763, -80.3665],
+      'fri-2': [25.0695, -80.4648],
+      'fri-3': [25.0911, -80.4437],
+      'fri-4': [25.0846, -80.4488],
+      'fri-5': [25.1763, -80.3665],
+      'sat-1': [25.1763, -80.3665],
+      'sat-2': [27.4765, -82.6584],
+      'sun-1': [27.4765, -82.6584],
+      'sun-2': [27.3865, -82.5594],
+    };
+
+    function getDistanceMiles(itemId) {
+      if (!userLocation || !STOP_COORDS[itemId]) return null;
+      const [lat2, lon2] = STOP_COORDS[itemId];
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R = 3958.8; // Earth radius in miles
+      const dLat = toRad(lat2 - userLocation.lat);
+      const dLon = toRad(lon2 - userLocation.lng);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(userLocation.lat)) *
+          Math.cos(toRad(lat2)) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function getFeaturedPhotos(item) {
+      const safeTitle = encodeURIComponent(item.title.slice(0, 22));
+      const catColor = {
+        lodging: '0B4F5A',
+        food: 'C81E2E',
+        activity: '136F3A',
+        gta: 'FF2A85',
+        drive: '116B78',
+      }[item.category] || '0B4F5A';
+      return [
+        `https://placehold.co/320x180/${catColor}/FFFFFF?text=${safeTitle}`,
+        `https://placehold.co/320x180/7B2CBF/00F0FF?text=Maps+Preview`,
+      ];
+    }
+
+    // --- Category & Badge Metadata ---
+    const CATEGORY_META = {
+      lodging: { label: 'Lodging', icon: '🛏️', cls: 'bg-teal-50 text-tealDeep border-teal-200' },
+      food: { label: 'Food', icon: '🍽️', cls: 'bg-red-50 text-hollyRed border-red-200' },
+      activity: { label: 'Activity', icon: '🌴', cls: 'bg-emerald-50 text-hollyGreen border-emerald-200' },
+      gta: { label: 'GTA 6', icon: '🦩', cls: 'bg-pink-50 text-pink-700 border-pink-200' },
+      drive: { label: 'Drive', icon: '🛷', cls: 'bg-sky-50 text-sky-800 border-sky-200' },
+    };
+
+    function getStatusBadge(item) {
+      if (item.assignedTo === 'Jeff') {
+        const callStatus = appState.callStatuses[item.id] || 'To Call';
+        if (callStatus === 'Confirmed Open') {
+          return { text: '✅ Confirmed (Nice List!)', cls: 'bg-emerald-100 text-emerald-800' };
+        }
+        if (callStatus === 'Closed / Skip') {
+          return { text: '🚫 Closed / Coal', cls: 'bg-slate-200 text-slate-600 line-through' };
+        }
+        return { text: 'Jeff to Call (Ho-Ho-Hold Music)', cls: 'bg-coralSoft text-hollyRed' };
+      }
+      if (item.status === 'locked') return { text: "Locked (On Santa's Nice List)", cls: 'bg-emerald-100 text-hollyGreen' };
+      if (item.status === 'verify') return { text: 'Verify Holiday Hours (Call the Elves)', cls: 'bg-amber-100 text-amber-800' };
+      return { text: 'Option (Under the Tree)', cls: 'bg-pink-100 text-pink-800' };
+    }
+
+    function getMapsUrl(address) {
+      if (address.includes(' to ')) {
+        const [origin, dest] = address.split(' to ');
+        return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}`;
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+    }
+
+    function getPendingJeffCount() {
+      return ITINERARY.filter((item) => {
+        if (item.assignedTo !== 'Jeff') return false;
+        const st = appState.callStatuses[item.id] || 'To Call';
+        return st === 'To Call';
+      }).length;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    // --- Render Functions ---
+    function renderDayTabs() {
+      const nav = document.getElementById('dayTabs');
+      nav.innerHTML = DAYS.map((d) => {
+        const active = d.id === selectedDay;
+        const pendingOnDay = ITINERARY.filter(
+          (i) => i.day === d.id && i.assignedTo === 'Jeff' && (appState.callStatuses[i.id] || 'To Call') === 'To Call'
+        ).length;
+        return `
+          <button
+            type="button"
+            data-day="${d.id}"
+            class="day-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition inline-flex items-center gap-1.5 ${
+              active
+                ? 'bg-white text-hollyRed shadow-md ring-2 ring-amber-300'
+                : 'bg-white/15 text-white hover:bg-white/25'
+            }"
+          >
+            <span>${d.label}</span>
+            ${pendingOnDay > 0 ? `<span class="w-2 h-2 rounded-full ${active ? 'bg-hollyRed' : 'bg-amber-300'}" title="${pendingOnDay} pending calls"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      nav.querySelectorAll('.day-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedDay = btn.dataset.day;
+          render();
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      });
+    }
+
+    function renderFilterBar() {
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        const isActive = btn.dataset.filter === activeFilter;
+        btn.className = `filter-pill px-3 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap inline-flex items-center gap-1.5 ${
+          isActive
+            ? 'bg-hollyRed text-white shadow-sm ring-2 ring-amber-300'
+            : 'bg-sandCard text-tealDeep hover:bg-amber-100'
+        }`;
+      });
+
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        const isActive = btn.dataset.cat === activeCategory;
+        btn.className = `cat-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
+          isActive ? 'bg-tealDeep text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }`;
+      });
+
+      document.querySelectorAll('.status-pill').forEach((btn) => {
+        const isActive = btn.dataset.status === activeStatus;
+        btn.className = `status-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
+          isActive ? 'bg-hollyGreen text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }`;
+      });
+    }
+
+    function getFilteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return ITINERARY.filter((item) => {
+        if (!searchAllDays && item.day !== selectedDay) return false;
+        if (activeFilter === 'vegan' && !item.vegan) return false;
+        if (activeFilter === 'jeff' && item.assignedTo !== 'Jeff') return false;
+        if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+        if (activeStatus !== 'all' && item.status !== activeStatus) return false;
+        if (q) {
+          const hay = `${item.title} ${item.address || ''} ${item.note || ''} ${item.actionNote || ''} ${item.time || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderStats(filtered) {
+      document.getElementById('statShowing').textContent = `${filtered.length} stop${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('statLocked').textContent = `${filtered.filter((i) => i.status === 'locked').length} locked`;
+      document.getElementById('statVegan').textContent = `${filtered.filter((i) => i.vegan).length} vegan`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCards() {
+      const dayObj = DAYS.find((d) => d.id === selectedDay);
+      document.getElementById('dayTitle').textContent = searchAllDays ? 'All Days • Dec 21–27' : dayObj.title;
+      document.getElementById('daySubtitle').textContent = searchAllDays
+        ? 'Showing matching stops across the entire trip'
+        : dayObj.subtitle;
+
+      const filtered = getFilteredItems();
+      renderStats(filtered);
+
+      const container = document.getElementById('cardsContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered
+        .map((item) => {
+          const cat = CATEGORY_META[item.category] || CATEGORY_META.activity;
+          const status = getStatusBadge(item);
+          const isOpen = expandedIds.has(item.id);
+          const callStatus = appState.callStatuses[item.id] || 'To Call';
+          const savedNote = appState.notes[item.id] || '';
+          const voteCount = appState.votes[item.id] || 0;
+          const hasVoted = !!appState.myVotes[item.id];
+          const itemDayObj = DAYS.find((d) => d.id === item.day);
+          const timeDisplay = searchAllDays && itemDayObj
+            ? `${itemDayObj.label} • ${item.time}`
+            : item.time;
+          const distMi = getDistanceMiles(item.id);
+          const distLabel = distMi !== null
+            ? distMi < 1
+              ? `${distMi.toFixed(1)} mi away`
+              : `${Math.round(distMi)} mi away`
+            : null;
+          const photos = getFeaturedPhotos(item);
+
+          const callBtnCls =
+            callStatus === 'Confirmed Open'
+              ? 'bg-emerald-600 text-white border-emerald-600'
+              : callStatus === 'Closed / Skip'
+              ? 'bg-slate-600 text-white border-slate-600'
+              : 'bg-coralWarm text-white border-coralWarm';
+
+          return `
+            <article class="bg-white rounded-2xl border border-pink-100 ${item.status === 'locked' || item.day === '2026-12-25' ? 'candy-cane-card' : ''} shadow-sm overflow-hidden transition">
+              <!-- Collapsed Header Row -->
+              <button
+                type="button"
+                data-toggle="${item.id}"
+                class="w-full text-left px-3.5 py-3 flex items-start justify-between gap-2.5 hover:bg-sandSoft/50 transition"
+              >
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${cat.cls}">
+                      <span>${cat.icon}</span>${cat.label}
+                    </span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${status.cls}">
+                      ${status.text}
+                    </span>
+                    ${item.vegan ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-800">🌱 Vegan</span>` : ''}
+                  </div>
+                  <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(item.title)}</h3>
+                  <p class="text-[11px] font-semibold text-tealMid mt-0.5">${escapeHtml(timeDisplay)}</p>
+                  ${
+                    distLabel
+                      ? `<div class="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-hollyGreen bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                           <span>📍</span><span>${escapeHtml(distLabel)}</span>
+                         </div>`
+                      : ''
+                  }
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 pt-1">
+                  ${
+                    item.votable
+                      ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${hasVoted ? 'bg-hollyRed text-white' : 'bg-seafoam text-tealDeep'}">▲ ${voteCount}</span>`
+                      : ''
+                  }
+                  <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </div>
+              </button>
+
+              <!-- Collapsible Body -->
+              <div class="accordion-content ${isOpen ? 'open' : ''}">
+                <div class="accordion-inner">
+                  <div class="px-3.5 pb-3.5 pt-1 border-t border-slate-100 space-y-2.5 text-xs">
+                    <!-- Featured Photos Strip (Placeholder Previews) -->
+                    <div class="grid grid-cols-2 gap-2">
+                      ${photos
+                        .map(
+                          (src, i) => `
+                        <a href="${getMapsUrl(item.address)}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-xl border border-slate-200 hover:opacity-90 transition">
+                          <img
+                            src="${src}"
+                            alt="${escapeHtml(item.title)} preview ${i + 1}"
+                            loading="lazy"
+                            onerror="this.src='https://placehold.co/320x180/0B4F5A/FFFFFF?text=Florida+Trip'"
+                            class="w-full h-24 object-cover"
+                          />
+                        </a>`
+                        )
+                        .join('')}
+                    </div>
+
+                    <!-- Address -->
+                    <div class="flex items-start gap-1.5 text-slate-600">
+                      <span class="shrink-0">📍</span>
+                      <span>${escapeHtml(item.address)}</span>
+                    </div>
+
+                    <!-- Notes / Jeff Action Prompt -->
+                    ${item.note ? `<p class="text-slate-700 bg-sandSoft/70 rounded-xl px-3 py-2 leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
+                    ${
+                      item.actionNote
+                        ? `<div class="bg-coralSoft/70 border border-coralWarm/20 text-slate-800 rounded-xl px-3 py-2 leading-relaxed">
+                             <span class="font-bold text-coralWarm">Jeff:</span> ${escapeHtml(item.actionNote)}
+                           </div>`
+                        : ''
+                    }
+
+                    <!-- Inline Jeff Controls (Status Cycle + Editable Note) -->
+                    ${
+                      item.assignedTo === 'Jeff'
+                        ? `<div class="space-y-2 pt-0.5">
+                             <div class="flex items-center justify-between gap-2">
+                               <span class="text-[11px] font-semibold text-slate-500">Call Status (tap to cycle):</span>
+                               <button
+                                 type="button"
+                                 data-cycle="${item.id}"
+                                 class="px-3 py-1 rounded-full text-[11px] font-semibold border transition active:scale-95 ${callBtnCls}"
+                               >
+                                 ${escapeHtml(callStatus)}
+                               </button>
+                             </div>
+                             <input
+                               type="text"
+                               data-note="${item.id}"
+                               value="${escapeHtml(savedNote)}"
+                               placeholder="Add note (e.g., Open 12–8 PM, walk-in only)..."
+                               class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealMid/40"
+                             />
+                           </div>`
+                        : ''
+                    }
+
+                    <!-- Action Links + Group Vote -->
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                      <a
+                        href="${getMapsUrl(item.address)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 bg-tealDeep hover:bg-tealMid text-white font-semibold px-3 py-1.5 rounded-full transition active:scale-95"
+                      >
+                        <span>🗺️</span><span>Maps</span>
+                      </a>
+                      ${
+                        item.phone
+                          ? `<a
+                               href="tel:${item.phone.replace(/[^0-9+]/g, '')}"
+                               class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-full transition active:scale-95"
+                             >
+                               <span>📞</span><span>Call ${escapeHtml(item.phone)}</span>
+                             </a>`
+                          : ''
+                      }
+                      ${
+                        item.votable
+                          ? `<button
+                               type="button"
+                               data-vote="${item.id}"
+                               class="inline-flex items-center gap-1.5 font-semibold px-3 py-1.5 rounded-full border transition active:scale-95 ${
+                                 hasVoted
+                                   ? 'bg-coralWarm text-white border-coralWarm'
+                                   : 'bg-white text-tealDeep border-tealDeep/30 hover:bg-seafoam'
+                               }"
+                             >
+                               <span>${hasVoted ? '★ Picked' : '☆ Vote / Pick'}</span>
+                               <span class="font-bold">(${voteCount})</span>
+                             </button>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Attach listeners
+      container.querySelectorAll('[data-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggle;
+          if (expandedIds.has(id)) expandedIds.delete(id);
+          else expandedIds.add(id);
+          renderCards();
+        });
+      });
+
+      container.querySelectorAll('[data-cycle]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.cycle;
+          const current = appState.callStatuses[id] || 'To Call';
+          const next = CALL_STATUS_CYCLE[(CALL_STATUS_CYCLE.indexOf(current) + 1) % CALL_STATUS_CYCLE.length];
+          appState.callStatuses[id] = next;
+          saveState();
+          showToast(`🎅 Ho-Ho-Hooray! Saved as "${next}"`);
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-note]').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          const id = input.dataset.note;
+          appState.notes[id] = e.target.value;
+          saveState();
+        });
+      });
+
+      container.querySelectorAll('[data-vote]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.vote;
+          const already = !!appState.myVotes[id];
+          appState.myVotes[id] = !already;
+          appState.votes[id] = Math.max(0, (appState.votes[id] || 0) + (already ? -1 : 1));
+          saveState();
+          showToast(already ? '🦩 Removed from Santa’s sleigh!' : "🎄 Ho-Ho-Hooray! Saved to Santa's list!");
+          renderCards();
+        });
+      });
+
+      // Update Expand/Collapse All button text
+      const allOpen = filtered.length > 0 && filtered.every((i) => expandedIds.has(i.id));
+      document.getElementById('toggleAllBtn').textContent = allOpen ? 'Wrap All Up' : 'Unwrap All';
+    }
+
+    // --- Toggleable Falling Snowflakes / Flamingos / Palm Leaves ---
+    function populateFestiveLayer() {
+      const layer = document.getElementById('festiveLayer');
+      if (!snowEnabled) {
+        layer.innerHTML = '';
+        return;
+      }
+      const icons = ['❄️', '🦩', '🌴', '🎅', '🎄', '✨'];
+      const items = [];
+      for (let i = 0; i < 18; i++) {
+        const icon = icons[i % icons.length];
+        const left = (i * 5.7 + Math.random() * 4) % 98;
+        const duration = 9 + Math.random() * 9;
+        const delay = -Math.random() * 14;
+        const size = 13 + Math.random() * 9;
+        items.push(
+          `<span class="festive-flake" style="left:${left.toFixed(1)}%;font-size:${size.toFixed(0)}px;animation-duration:${duration.toFixed(1)}s;animation-delay:${delay.toFixed(1)}s;">${icon}</span>`
+        );
+      }
+      layer.innerHTML = items.join('');
+    }
+
+    document.getElementById('toggleSnowBtn').addEventListener('click', (e) => {
+      snowEnabled = !snowEnabled;
+      e.currentTarget.textContent = snowEnabled ? '❄️ Flamingos: ON' : '❄️ Flamingos: OFF';
+      populateFestiveLayer();
+      showToast(snowEnabled ? '🦩 Let it snow… Florida style!' : '🌴 Clear skies on US-1!');
+    });
+
+    document.getElementById('toggleLocBtn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (userLocation) {
+        userLocation = null;
+        btn.textContent = '📍 Distance: OFF';
+        showToast('📍 Location distances turned off.');
+        render();
+        return;
+      }
+      if (!navigator.geolocation) {
+        showToast('📍 Geolocation not supported in this browser.');
+        return;
+      }
+      btn.textContent = '📍 Locating...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLocation = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+          };
+          btn.textContent = '📍 Distance: ON';
+          showToast('📍 Live distances enabled!');
+          render();
+        },
+        () => {
+          userLocation = null;
+          btn.textContent = '📍 Distance: OFF';
+          showToast('📍 Location permission denied or unavailable.');
+        },
+        { enableHighAccuracy: false, timeout: 8000 }
+      );
+    });
+
+    function render() {
+      renderDayTabs();
+      renderFilterBar();
+      renderCards();
+    }
+
+    // --- Event Wiring ---
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.cat-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.status-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeStatus = btn.dataset.status;
+        render();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById('allDaysToggle').addEventListener('change', (e) => {
+      searchAllDays = e.target.checked;
+      render();
+    });
+
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      activeFilter = 'all';
+      activeCategory = 'all';
+      activeStatus = 'all';
+      searchQuery = '';
+      searchAllDays = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('allDaysToggle').checked = false;
+      render();
+      showToast('Filters reset!');
+    });
+
+    document.getElementById('toggleAllBtn').addEventListener('click', () => {
+      const visible = getFilteredItems();
+      const allOpen = visible.length > 0 && visible.every((i) => expandedIds.has(i.id));
+      visible.forEach((i) => {
+        if (allOpen) expandedIds.delete(i.id);
+        else expandedIds.add(i.id);
+      });
+      renderCards();
+    });
+
+    document.getElementById('jumpTodayBtn').addEventListener('click', () => {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const todayKey = `${yyyy}-${mm}-${dd}`;
+      const match = DAYS.find((d) => d.id === todayKey);
+      if (match) {
+        selectedDay = match.id;
+        showToast(`🎁 Ho-Ho-Jumped to ${match.label}`);
+      } else {
+        selectedDay = DAYS[0].id;
+        showToast('🎅 Sleigh launches Mon, Dec 21!');
+      }
+      render();
+    });
+
+    // Initial render
+    populateFestiveLayer();
+    render();
+  </script>
+</body>
+</html>
