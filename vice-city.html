@@ -344,6 +344,27 @@
     }
     .go svg { width: 22px; height: 22px; }
 
+    /* Optional-stops bundle: looks like a card, but dashed and neutral so it reads as "extras" */
+    .bundle { --c: #8b7bd8; }
+    .num-bundle { font-size: 15px; background: var(--surface); color: inherit; border: 2px dashed var(--c); }
+    .bundle-card { border-left: 4px solid var(--c); border-style: solid; border-left-style: solid; }
+    .bundle-head .title { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .bundle-count {
+      display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 8px; border-radius: 999px;
+      background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 800;
+    }
+    .bundle-preview {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      color: var(--muted); font-size: 13.5px; line-height: 1.4;
+    }
+    .bundle.is-open .bundle-preview { display: none; }
+    .bundle.is-open > .card > .h .title { margin-bottom: 0; }
+    .bundle.is-open > .card > .h .chev { transform: rotate(180deg); }
+    .bundle-body { display: flex; flex-direction: column; gap: 10px; padding: 10px 8px 12px 6px; border-top: 1px dashed var(--line-strong); }
+    .bundle-body .stop { grid-template-columns: 26px minmax(0, 1fr); gap: 6px; }
+    .bundle-body .num { width: 26px; height: 26px; margin-top: 12px; font-size: 13px; box-shadow: 0 0 0 3px var(--surface); }
+    .bundle-body .rail::before { top: 36px; }
+    .bundle-body .card { box-shadow: none; background: var(--bg); }
     .accordion-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease-out; }
     .accordion-content.open { grid-template-rows: 1fr; }
     .accordion-inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear 0.22s; }
@@ -542,6 +563,7 @@
         phone: "239-961-1925",
         website: "https://www.floridastateparks.org/parks-and-trails/fakahatchee-strand-preserve-state-park",
         rating: 4.6,
+        optional: true,
         note: "Open Mon 8:00 AM–8:00 PM • Backup Everglades stop with birding and wildlife for Cass • Stick to the graded entrance road and avoid deep ruts with luggage",
       },
       {
@@ -556,6 +578,7 @@
         phone: "239-695-2003",
         website: "https://www.camelliastgrill.com/",
         rating: 4.4,
+        optional: true,
         note: "Open Mon 11:30 AM–8:00 PM • Top vegan-friendly spot in Everglades City with waterfront seating • Vegan options: black bean burger, veggie tacos, black bean soup, chips and black bean salsa, salads • Seafood for everyone else",
       },
       {
@@ -570,6 +593,7 @@
         phone: "239-695-2214",
         website: "https://www.havannacafe.com/",
         rating: 4.6,
+        optional: true,
         note: "Open Mon 8:00 AM–3:00 PM • ~5 min south of Everglades City • Laid-back Cuban garden patio with Cuban seafood specialties • Vegan options: vegan and gluten-free friendly sides (check prep with the server)",
       },
       {
@@ -583,6 +607,7 @@
         phone: "239-695-0003",
         website: "https://island-cafe.rest/",
         rating: 4.4,
+        optional: true,
         note: "Open Mon 6:00 AM–9:00 PM • Right down the street from Captain Jack’s • Casual diner-style and island-inspired menu with salads and quick lunch plates",
       },
       {
@@ -596,6 +621,7 @@
         phone: "239-695-2662",
         website: "https://www.triadseafoodmarketcafe.com/",
         rating: 4.6,
+        optional: true,
         note: "Open Mon 7:00 AM–4:00 PM • Casual waterside market and cafe known for fresh local seafood and stone crab",
       },
       {
@@ -623,6 +649,7 @@
         phone: "786-703-7641",
         website: "https://lagranjarestaurants.com/west-flagler",
         rating: 4.9,
+        optional: true,
         note: "Open Mon 11:00 AM–10:00 PM • Peruvian fast-casual ~1 mi from Micro Center • Vegan options: build-your-own plant-based sides (rice, black beans, sweet plantains, yuca, salad)",
       },
       {
@@ -669,6 +696,7 @@
         address: "1834 Bay Rd, Miami Beach, FL 33139",
         phone: "305-397-8881",
         website: "https://avo-miami.com/",
+        optional: true,
         note: "Sunset Harbour spot with fresh bowls and salads • Vegan options: plenty of plant-based choices",
         actionNote: "Confirm holiday hours before heading over.",
       },
@@ -683,6 +711,7 @@
         address: "110 Washington Ave, Miami Beach, FL 33139",
         phone: "305-535-4142",
         website: "https://www.puravidamiami.com/locations/florida/southbeach",
+        optional: true,
         note: "Easy walk from Ocean Dr • All-day cafe with wraps, bowls, and smoothies • Vegan options: clearly marked on the menu",
       },
       {
@@ -695,6 +724,7 @@
         address: "1410 Ocean Dr, Miami Beach, FL 33139",
         phone: "305-763-8671",
         website: "https://havana1957.com/locations/ocean-drive-1410",
+        optional: true,
         note: "Classic Ocean Drive Cuban dining • Right down the strip from the Ocean Dr stay",
       },
       {
@@ -708,6 +738,7 @@
         address: "850 Commerce St, Miami Beach, FL 33139",
         phone: "305-397-8513",
         website: "https://www.plantarestaurants.com/location/planta-miami",
+        optional: true,
         note: "Open Mon 4:00 PM–10:00 PM • 100% plant-based, upscale South Beach dining • Vegan sushi, Bang Bang Broccoli, pizzas, and cocktails • Great sit-down dinner pick • Reservations recommended",
       },
       {
@@ -718,6 +749,7 @@
         status: "option",
         time: "Evening",
         address: "736 Ocean Dr, Miami Beach, FL 33139",
+        optional: true,
         note: "Heads north along Ocean Dr past The Colony Hotel, Lummus Park, and Clevelander • ~1–10 min walk from the Ocean Dr stay • Peak GTA 6 / Vice City neon signs, classic cars, and holiday-lit palm trees",
       },
       {
@@ -731,6 +763,7 @@
         phone: "305-673-4422",
         website: "https://miami.mangos.com/",
         rating: 4.6,
+        optional: true,
         note: "Open Mon 12:00 PM–5:00 AM • ~2 min walk from the Ocean Dr stay • High-energy live Latin music, tropical drinks, and over-the-top Vice City people-watching",
       },
       {
@@ -744,6 +777,7 @@
         phone: "305-531-6200",
         website: "https://www.macsclubdeuce.com/",
         rating: 4.5,
+        optional: true,
         note: "Open Mon 8:00 AM–5:00 AM • ~10 min walk from the Ocean Dr stay • Iconic neon-lit Miami Beach dive bar with pool tables, jukebox, and classic Miami Vice / Vice City history",
       },
       {
@@ -754,6 +788,7 @@
         status: "option",
         time: "Evening",
         address: "Española Way, Miami Beach, FL 33139",
+        optional: true,
         note: "~11 min walk from the Ocean Dr stay • Pedestrian-only historic village with glowing overhead string lights, Mediterranean Revival architecture, and street music • Festive holiday vibe and great aesthetic for Cass and Megan",
       },
       {
@@ -766,6 +801,7 @@
         address: "1 Washington Ave, Miami Beach, FL 33139",
         phone: "305-673-7006",
         rating: 4.8,
+        optional: true,
         note: "~18 min walk from the Ocean Dr stay • Scenic 450-ft illuminated pier at the southern tip of South Beach • Ocean breezes, downtown Miami skyline views, and coastal night-bird spotting for Cass",
       },
       // Tuesday, Dec 22
@@ -791,6 +827,7 @@
         phone: "786-558-5103",
         website: "https://under-the-mango-tree.square.site/",
         rating: 4.7,
+        optional: true,
         note: "Open Tue 8:00 AM–6:00 PM • ~6 min walk from the Ocean Dr stay • South Beach juice, coffee, and açaí bowls • Vegan options: plant-based breakfast snacks",
       },
       {
@@ -802,6 +839,7 @@
         vegan: true,
         time: "Breakfast Option",
         address: "1414 Collins Ave, Miami Beach, FL 33139",
+        optional: true,
         note: "Listed open 8:00 AM–8:00 PM • Two-story cafe and market with outdoor seating on Collins Ave • Vegan options: plant-based and gluten-free menu items, açaí bowls • Short hop from Ocean Dr",
         actionNote: "Confirm hours (no official listing found).",
       },
@@ -814,6 +852,7 @@
         time: "Breakfast / Lunch Option",
         address: "860 Ocean Dr, Miami Beach, FL 33139",
         phone: "305-204-0328",
+        optional: true,
         note: "Open Tue 8:30 AM–12:00 AM • Beachside Ocean Dr cafe with outdoor seating and a mix of American, pizza, and seafood • Vegan options: ask the server about plant-based swaps • Walkable from the Ocean Dr stay",
       },
       {
@@ -826,6 +865,7 @@
         address: "Ocean Dr at 8th St, Miami Beach, FL 33139",
         phone: "786-628-3512",
         rating: 3,
+        optional: true,
         note: "Listed open 10:30 AM–12:00 AM • Lively Latin and Mexican menu with fajitas, tacos, and nachos • Vegan options: ask the server about plant-based swaps • Right on Ocean Dr with sidewalk seating",
         actionNote: "Confirm hours and vegan modifications with the server.",
       },
@@ -840,6 +880,7 @@
         address: "1834 Bay Rd, Miami Beach, FL 33139",
         phone: "305-397-8881",
         website: "https://avo-miami.com/",
+        optional: true,
         note: "Listed open 7:00 AM–10:00 PM • Plant-based Sunset Harbour spot with fresh bowls and salads • Vegan options: entire menu is plant-based • Short drive from Ocean Dr (same stop as Monday’s dinner option)",
         actionNote: "Confirm holiday hours before heading over.",
       },
@@ -854,6 +895,7 @@
         phone: "305-673-7256",
         website: "https://mbgarden.org/",
         rating: 4.7,
+        optional: true,
         note: "Open Tue 9:00 AM–5:00 PM • Lush 4-acre tropical garden with native Florida plants, palms, orchids, and a serene Japanese garden",
       },
       {
@@ -865,6 +907,7 @@
         time: "Morning",
         address: "1001 Ocean Dr, Miami Beach, FL 33139",
         website: "https://www.mdpl.org/",
+        optional: true,
         note: "Open daily 9:00 AM–5:00 PM • Free visitor center and small Art Deco museum • Guided walking tour departs 10:30 AM daily (about 90 minutes) • Self-guided audio tour also available • Zero driving from Ocean Dr",
       },
       {
@@ -875,6 +918,7 @@
         status: "option",
         time: "Morning",
         address: "Ocean Dr at 9th St (Lummus Park), Miami Beach, FL 33139",
+        optional: true,
         note: "Open daily 7:30 AM–sunset • Free outdoor gym on the sand with weights, pull-up bars, and gymnastics rings • Beachfront in Lummus Park along Ocean Dr • Zero driving from the Ocean Dr stay",
       },
       {
@@ -886,6 +930,7 @@
         time: "Morning / Afternoon",
         address: "1 Washington Ave, Miami Beach, FL 33139",
         phone: "305-673-7006",
+        optional: true,
         note: "Open daily sunrise–sunset • Walkable pier and waterfront views of PortMiami cruise ships and the Miami skyline • Beach access and a bark park • Paid parking nearby; walkable or a short hop from Ocean Dr",
       },
       {
@@ -897,6 +942,7 @@
         time: "Flexible Departure",
         address: "401 Biscayne Blvd, Miami, FL 33132 (Bayside Marketplace)",
         rating: 4.5,
+        optional: true,
         note: "Departs Bayside Marketplace • 90-min narrated cruise past Star Island, Hibiscus Island, the Venetian Islands, and the Miami skyline • Shaded deck with cash bar • Est. cost ~$25–$35/person plus any small port or booking fee",
       },
       {
@@ -908,6 +954,7 @@
         time: "Half-Day Option",
         address: "401 Biscayne Blvd, Miami, FL 33132 (Bayside Marketplace)",
         rating: 4.4,
+        optional: true,
         note: "~4.5–5 hrs total • Open-top sightseeing loop (South Beach, Wynwood, Little Havana, Brickell) plus a 90-min Biscayne Bay boat cruise • Est. cost ~$45–$65/person",
       },
       {
@@ -919,6 +966,7 @@
         time: "Flexible Departure",
         address: "Miami Beach Marina, 300 Alton Rd, Miami Beach, FL 33139",
         rating: 4.8,
+        optional: true,
         note: "2–4 hour charter • Customizable route through Biscayne Bay, Monument Island, and skyline views • Est. cost ~$300–$550 total for 4 guests plus captain, fuel, and dockage fee depending on operator",
       },
       {
@@ -932,6 +980,7 @@
         phone: "305-577-3344",
         website: "https://baysidemarketplace.com/",
         rating: 4.5,
+        optional: true,
         note: "Open Tue 10:00 AM–10:00 PM • Waterfront open-air shops, marina views, and live music • Where the Biscayne Bay boat tours depart",
       },
       {
@@ -944,6 +993,7 @@
         address: "301 Biscayne Blvd, Miami, FL 33132",
         phone: "305-358-7550",
         website: "https://bayfrontparkmiami.com/",
+        optional: true,
         note: "Open daily 7:00 AM–11:00 PM • 32-acre waterfront park on Biscayne Bay with a baywalk, amphitheater, and skyline views • Next door to Bayside Marketplace • Downtown across the causeway from Miami Beach",
       },
       {
@@ -956,6 +1006,7 @@
         address: "601 Biscayne Blvd, Miami, FL 33132",
         phone: "786-777-1000",
         website: "https://www.kaseyacenter.com/",
+        optional: true,
         note: "Arena is open on event days only, so plan an exterior stop • Biscayne Bay arena with a big skyline backdrop • GTA 6 “Sahara Arena” skyline-reference photo op • Quick stop on the way to or from Bayside Marketplace",
       },
       {
@@ -969,6 +1020,7 @@
         phone: "305-576-3334",
         website: "https://thewynwoodwalls.com/",
         rating: 4.7,
+        optional: true,
         note: "Open Tue 10:30 AM–6:30 PM • Open-air street art museum with massive murals from global artists • Pairs well with Love Life Cafe, Jajaja Mexicana, and 1-800-Lucky next door",
       },
       {
@@ -982,6 +1034,7 @@
         phone: "786-697-3405",
         website: "https://www.superblue.com/",
         rating: 4.2,
+        optional: true,
         note: "Open Tue 11:00 AM–7:00 PM • Immersive light-based digital art installations and a mirror labyrinth • On the edge of Wynwood",
       },
       {
@@ -995,6 +1048,7 @@
         phone: "305-614-3808",
         website: "https://paradoxmuseum.com/miami/",
         rating: 4.1,
+        optional: true,
         note: "Listed open Tue 12:00 PM–6:00 PM (some listings show 7:00 PM) • 70+ interactive optical-illusion rooms and photo spots • Plan 60–90 minutes • Strata garage next door offers partial parking reimbursement • Right next to Superblue and the Wynwood strip",
         actionNote: "Confirm holiday hours and book timed tickets online.",
       },
@@ -1008,6 +1062,7 @@
         address: "2812 NW 2nd Ave, Miami, FL 33127",
         website: "https://www.collectorsclub.com/",
         rating: 4.9,
+        optional: true,
         note: "Listed open Mon–Thu 11:00 AM–9:00 PM and Fri–Sun 11:00 AM–10:00 PM • Luxury sports-card and Pokémon shop with a lounge and bar • On the Wynwood strip",
       },
       {
@@ -1019,6 +1074,7 @@
         time: "Afternoon",
         address: "181 NW 25th St, Miami, FL 33127",
         website: "https://wynwoodshop.com/",
+        optional: true,
         note: "Listed open Mon–Thu 11:00 AM–8:00 PM (listing may be dated) • Indie prints, gifts, and street-culture goods from local artists • Easy walk once parked in Wynwood",
         actionNote: "Confirm hours before heading over.",
       },
@@ -1031,6 +1087,7 @@
         time: "Afternoon",
         address: "2719 NW 2nd Ave, Miami, FL 33127",
         website: "https://wynwoodmiami.com/businesses/wynwood-kollective/",
+        optional: true,
         note: "Hours not listed online • Boutique marketplace for independent local artists and makers • Right on the NW 2nd Ave mural loop",
         actionNote: "Confirm hours before heading over.",
       },
@@ -1046,6 +1103,7 @@
         phone: "305-640-8400",
         website: "https://www.lovelifecafe.com/",
         rating: 4.6,
+        optional: true,
         note: "Open Tue 9:00 AM–10:00 PM • 100% plant-based Wynwood favorite • Award-winning vegan burger, tacos, bowls, coffee, and baked goods • Easy to pair with Wynwood Walls",
       },
       {
@@ -1060,6 +1118,7 @@
         phone: "786-803-8070",
         website: "https://www.jajajamexicana.com/",
         rating: 4.9,
+        optional: true,
         note: "Open Tue 11:30 AM–10:00 PM • Vibrant 100% plant-based Mexican spot in Wynwood • Street tacos, nachos, queso, and cocktails",
       },
       {
@@ -1073,6 +1132,7 @@
         phone: "786-534-2768",
         website: "https://kitsunehouse.com/",
         rating: 4.8,
+        optional: true,
         note: "Open Tue 11:30 AM–11:30 PM • Japanese anime-inspired ramen and street food in Downtown Miami • ~5 min from Bayside Marketplace • Easy option without driving far south",
       },
       {
@@ -1087,6 +1147,7 @@
         phone: "786-630-3437",
         website: "https://www.thecocinitamiami.getsauce.com/",
         rating: 4.5,
+        optional: true,
         note: "Listed open Tue 11:00 AM–11:00 PM (the ordering page shows 9:00 AM–6:00 PM) • 100% vegan Latin spot in Brickell with arepas, burritos, burgers, and choripán • Vegan options: entire menu is plant-based • A few blocks from Kitsune House",
         actionNote: "Confirm hours before heading over.",
       },
@@ -1102,6 +1163,7 @@
         phone: "305-768-9826",
         website: "https://www.1-800-lucky.com/",
         rating: 4.4,
+        optional: true,
         note: "Open Tue 12:00 PM–1:00 AM • Lively Wynwood Asian food hall with ramen, sushi, dim sum, a vinyl record shop, and karaoke • Vegan options: plant-based vendors on site",
       },
       {
@@ -1114,6 +1176,7 @@
         address: "1444 SW 8th St, Miami, FL 33135",
         phone: "305-859-2717",
         rating: 4.5,
+        optional: true,
         note: "Open Tue 9:00 AM–6:00 PM • Classic Vice City / Little Havana hangout with domino tables, Cuban cafecito windows, murals, and live salsa vibes",
       },
       {
@@ -1128,6 +1191,7 @@
         phone: "786-909-3388",
         website: "https://www.ittlelitaly.com/",
         rating: 4.8,
+        optional: true,
         note: "Listed open Tue 2:00 PM–9:00 PM • 100% vegan Italian with pasta, pizza, sandwiches, and raw dishes in Coral Gables • Vegan options: entire menu is plant-based • ~25–35 min west of Miami Beach; pairs with Domino Park and Calle Ocho",
         actionNote: "Confirm hours and that the restaurant still operates under this name.",
       },
@@ -1142,6 +1206,7 @@
         phone: "305-667-1651",
         website: "https://fairchildgarden.org/",
         rating: 4.8,
+        optional: true,
         note: "Open Tue 10:00 AM–5:00 PM • Expansive 83-acre botanical garden with tram tours, tropical rainforest, birding, and a butterfly exhibit • Close to The Thousand Sunny if heading south",
       },
       {
@@ -1155,6 +1220,7 @@
         address: "7316 NE 2nd Ave, Miami, FL 33138",
         phone: "786-502-3363",
         rating: 4.8,
+        optional: true,
         note: "Listed open Tue 10:30 AM–9:00 PM (some listings show an 11:15 AM opening) • Plant-based organic deli and cafe in Little River with empanadas, quiches, and lasagna • Vegan options: entire menu is plant-based • Closed Sundays • ~20–30 min north of Miami Beach",
         actionNote: "Confirm opening time and holiday hours.",
       },
@@ -1169,6 +1235,7 @@
         phone: "305-970-2778",
         website: "https://www.stoneage-antiques.com/",
         rating: 4.5,
+        optional: true,
         note: "Listed open Tue 9:00 AM–4:45 PM (some listings show 5:00 PM) • Warehouse of nautical antiques, movie-prop pieces, and oddities • Allow an hour or more to browse • Short drive from downtown Miami",
         actionNote: "Call to confirm hours (listings differ) before the drive.",
       },
@@ -1183,6 +1250,7 @@
         phone: "786-860-5635",
         website: "https://thethousandsunny.getsauce.com/",
         rating: 4.9,
+        optional: true,
         note: "Open Tue 12:00 PM–10:00 PM • One Piece-inspired Japanese dining for Megan and Jeff on the south side of town",
         actionNote: "Confirm plant-based options and holiday hours before booking.",
       },
@@ -1197,6 +1265,7 @@
         phone: "786-770-8520",
         website: "https://www.naruto88bistro.getsauce.com/",
         rating: 4.6,
+        optional: true,
         note: "Open Tue 12:00 PM–10:00 PM • Naruto-themed ramen, sushi, and boba bistro in Kendall • Anime decor and specialty rolls",
       },
       {
@@ -1209,6 +1278,7 @@
         address: "12045 SW 117th Ave, Miami, FL 33186",
         phone: "305-253-2722",
         website: "https://www.arcadeodyssey.com/",
+        optional: true,
         note: "Open Tue 2:00 PM–12:00 AM • Retro arcade with 100+ classic cabinets and a wall of pinball machines • Kendall strip mall, far from the beach, so best paired with Naruto 88 Bistro if heading south",
       },
       {
@@ -1222,6 +1292,7 @@
         phone: "305-864-0037",
         website: "https://www.katanamiamibeach.com/",
         rating: 4.5,
+        optional: true,
         note: "Open Tue 6:00 PM–12:00 AM • Retro Miami Beach spot serving sushi and Japanese dishes on floating wooden boats along a conveyor canal",
       },
       // Wednesday, Dec 23
@@ -1255,6 +1326,7 @@
         status: "option",
         time: "Afternoon",
         address: "Whitehead St & South St, Key West, FL 33040",
+        optional: true,
         note: "Classic Keys photo op • Short walk from the Butterfly Conservatory",
       },
       {
@@ -1268,6 +1340,7 @@
         address: "618 Duval St, Key West, FL 33040",
         phone: "305-395-0213",
         website: "https://www.empouriumkeywest.com/kayaislandeats",
+        optional: true,
         note: "Island-fusion spot with seafood and grill favorites • Vegan options: dedicated plant-based bowls, tacos, and crispy tofu",
       },
       {
@@ -1281,6 +1354,7 @@
         address: "917 Simonton St, Key West, FL 33040",
         phone: "305-292-0043",
         website: "https://sugarapplekeywest.com/",
+        optional: true,
         note: "Casual organic cafe and market with wraps, sandwiches, and smoothies • Vegan options: plant-based grab-and-go items",
       },
       {
@@ -1294,6 +1368,7 @@
         address: "823 Whitehead St, Key West, FL 33040",
         phone: "305-741-7699",
         website: "https://moondogcafe.com/",
+        optional: true,
         note: "Relaxed garden patio near Hemingway House • Wood-fired pizza, salads, and bakery treats • Vegan options: vegan cheese on pizza",
       },
       {
@@ -1307,6 +1382,7 @@
         address: "1215 Duval St, Key West, FL 33040",
         phone: "305-294-7227",
         website: "https://www.bananacafekw.com/",
+        optional: true,
         note: "Right near the Butterfly Conservatory • French bistro with buckwheat galettes and salads • Vegan options: customizable plant-based options",
       },
       {
@@ -1317,6 +1393,7 @@
         status: "option",
         time: "Sunset • ~5:40 PM",
         address: "400 Wall St, Key West, FL 33040",
+        optional: true,
         note: "Waterfront sunset views, street performers, and local artisans • Gilbert’s front desk is reported to close at 9:00 PM and the drive north takes ~2.5–3 hours, so leaving right after sunset means arriving right at closing • Call Gilbert’s ahead about late arrival (see the drive card below)",
       },
       {
@@ -1355,6 +1432,7 @@
         address: "93600 Overseas Hwy, Tavernier, FL 33070",
         phone: "305-852-4486",
         website: "https://www.keepthemflying.org/",
+        optional: true,
         note: "Laura Quinn Wild Bird Sanctuary is listed open daily, sunrise to sunset • Top wildlife and birding stop for Cass in the Upper Keys • Boardwalk through mangroves with 40+ non-releasable wild birds and views of Florida Bay • Admission by donation",
       },
       {
@@ -1381,6 +1459,7 @@
         address: "100470 Overseas Hwy, Key Largo, FL 33037",
         phone: "305-453-6613",
         website: "https://www.keylargochocolates.com/",
+        optional: true,
         note: "Fun local Key lime treats and handmade chocolates • Right off US-1",
       },
       {
@@ -1393,6 +1472,7 @@
         address: "99336 Overseas Hwy, Key Largo, FL 33037",
         phone: "305-451-3722",
         website: "https://mrsmacskitchen.com/",
+        optional: true,
         note: "Iconic Keys diner famous for Key lime pie and license-plate walls",
         actionNote: "Confirm Christmas Eve closing time.",
       },
@@ -1406,6 +1486,7 @@
         address: "102401 Overseas Hwy, Key Largo, FL 33037",
         phone: "305-451-4665",
         website: "https://www.fishhouse.com/",
+        optional: true,
         note: "Classic Upper Keys seafood institution",
         actionNote: "Confirm Christmas Eve hours and reservations.",
       },
@@ -1419,6 +1500,7 @@
         address: "103900 Overseas Hwy, Key Largo, FL 33037",
         phone: "305-831-9899",
         website: "https://sundownerskeylargo.com/",
+        optional: true,
         note: "Listed hours Thu 11:30 AM–9:30 PM • Bayside sunset views over Blackwater Sound • Outdoor deck seating",
         actionNote: "Confirm Christmas Eve hours.",
       },
@@ -1432,6 +1514,7 @@
         address: "99470 Overseas Hwy, Key Largo, FL 33037",
         phone: "305-453-5004",
         website: "https://snooks.com/",
+        optional: true,
         note: "Waterfront tiki bar and sunset dinner spot • Live music on many evenings",
       },
       // Friday, Dec 25
@@ -1529,6 +1612,7 @@
         phone: "239-431-4580",
         website: "https://www.truefoodkitchen.com/menus/naples",
         rating: 4.3,
+        optional: true,
         note: "Open Sat 10:00 AM–10:00 PM • Health-focused menu at Waterside Shops • Vegan options: customizable vegan and vegetarian bowls, salads, and entrees • Short detour off I-75 near the midpoint of the drive • Reservations available via OpenTable",
       },
       {
@@ -1551,6 +1635,7 @@
         time: "Dinner Option",
         address: "212 Pine Ave Unit C, Anna Maria, FL 34216",
         phone: "941-254-7941",
+        optional: true,
         note: "Listed hours 11:00 AM–9:00 PM • Fast-casual organic street tacos, burritos, and bowls • Vegan options: tempeh, guacamole, veggies, and black beans • On Anna Maria Island • Easy order-at-the-counter option after the long drive",
         actionNote: "Confirm Saturday hours.",
       },
@@ -1566,6 +1651,7 @@
         phone: "941-296-1042",
         website: "https://www.opentable.com/r/lila-sarasota",
         rating: 4.8,
+        optional: true,
         note: "Dinner daily 4:00 PM–9:00 PM • Mostly-vegetable, farm-to-table menu • Vegan options: vegan sushi, salads, and appetizers • A few non-vegan options for everyone else • Reservations recommended",
       },
       // Sunday, Dec 27
@@ -1578,6 +1664,7 @@
         vegan: true,
         time: "Breakfast Option",
         address: "6656 Cortez Rd W, Bradenton, FL 34210",
+        optional: true,
         note: "Open Sun 7:00 AM–3:00 PM • Breakfast and lunch cafe with classic egg dishes for everyone else • Vegan options: clearly marked (tofu scramble, southwestern skillet, banana crunch oatmeal) • Often busy on Sundays, so arrive early before the 10:00 AM check-out",
       },
       {
@@ -1604,6 +1691,7 @@
         phone: "941-360-7393",
         website: "https://ringling.org/visit/help",
         rating: 4.7,
+        optional: true,
         note: "Open Sun 11:00 AM–5:30 PM • Modern American restaurant in the Visitors Pavilion with a covered patio and garden views • Vegan options: listed on the menu (check dishes with the server) • No need to leave the grounds • Reservations encouraged",
       },
       {
@@ -1618,6 +1706,7 @@
         phone: "941-312-6707",
         website: "https://www.opentable.com/r/green-zebra-cafe-sarasota",
         rating: 4.6,
+        optional: true,
         note: "Listed open daily 8:00 AM–9:30 PM • Casual downtown cafe with seafood and egg dishes • Vegan options: wraps, pancakes, sweet potato toast",
         actionNote: "Confirm hours (some listings show shorter hours).",
       },
@@ -1745,7 +1834,7 @@
     }
 
     // --- App constants & helpers ---
-    const VERSION = '2026-12-19b';
+    const VERSION = '2026-12-19c';
     const $ = (id) => document.getElementById(id);
     const IS_IOS =
       /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -1773,6 +1862,7 @@
     const expandedIds = new Set();
     let snowEnabled = false;
     let userLocation = null;
+    const openBundles = new Set(); // keys like '2026-12-22|food'
 
     function isSearching() {
       return searchQuery.trim() !== '';
@@ -2021,7 +2111,7 @@
       return `<span class="rating" role="img" aria-label="${label}"><span class="stars" aria-hidden="true">${stars}</span><span class="rating-num" aria-hidden="true">${rating.toFixed(1)}</span></span>`;
     }
 
-    function cardHtml(item, stopNum, isLast) {
+    function cardHtml(item, stopNum, isLast, inBundle) {
       const cat = CATEGORY_META[item.category] || CATEGORY_META.activity;
       const status = getStatusBadge(item);
       const isOpen = expandedIds.has(item.id);
@@ -2034,7 +2124,7 @@
       const dirUrl = item.noRoute ? '' : getDirectionsUrl(item.address);
 
       return `
-        <article class="stop cat-${item.category} st-${item.status}${isLast ? ' last' : ''}" data-stop="${item.id}">
+        <article class="stop cat-${item.category} st-${item.status}${isLast ? ' last' : ''}${inBundle ? ' in-bundle' : ''}" data-stop="${item.id}">
           <div class="rail" aria-hidden="true"><span class="num">${stopNum}</span></div>
           <div class="card${isOpen ? ' is-open' : ''}">
             <div class="head">
@@ -2072,6 +2162,45 @@
         </article>`;
     }
 
+    // --- Optional stops fold into one bundle per day and type, so the day reads as a short list ---
+    const BUNDLE_META = {
+      food: { icon: '🍽️', label: 'Food ideas' },
+      do: { icon: '🌴', label: 'Things to do' },
+    };
+    function bundleType(item) {
+      return item.category === 'food' ? 'food' : 'do';
+    }
+    function bundleKey(item) {
+      return `${item.day}|${bundleType(item)}`;
+    }
+    function bundleHtml(key, items, isLast) {
+      const type = key.split('|')[1];
+      const meta = BUNDLE_META[type];
+      const open = openBundles.has(key);
+      const shown = items.slice(0, 3).map((i) => i.title);
+      const more = items.length - shown.length;
+      const preview = shown.join(' · ') + (more > 0 ? ` · +${more} more` : '');
+      const inner = items
+        .map((it, i) => cardHtml(it, CATEGORY_META[it.category].icon, i === items.length - 1, true))
+        .join('');
+      return `
+        <section class="stop bundle${isLast ? ' last' : ''}${open ? ' is-open' : ''}" data-bundle="${key}">
+          <div class="rail" aria-hidden="true"><span class="num num-bundle">${meta.icon}</span></div>
+          <div class="card bundle-card">
+            <h3 class="h">
+              <button type="button" class="head-main bundle-head" data-bundle-toggle="${key}" aria-expanded="${open}" aria-controls="bundle-${type}-${key.slice(5, 10)}">
+                <span class="toprow"><span class="time">Optional • pick what you like</span>${CHEVRON}</span>
+                <span class="title">${meta.icon} ${meta.label} <span class="bundle-count">${items.length}</span></span>
+                <span class="bundle-preview">${escapeHtml(preview)}</span>
+              </button>
+            </h3>
+            <div class="accordion-content${open ? ' open' : ''}" id="bundle-${type}-${key.slice(5, 10)}">
+              <div class="accordion-inner"><div class="bundle-body">${inner}</div></div>
+            </div>
+          </div>
+        </section>`;
+    }
+
     function renderCards() {
       const filtered = getFilteredItems();
       renderDayHead(filtered);
@@ -2084,29 +2213,62 @@
       } else {
         emptyState.hidden = true;
         let html = '';
+        const bundling = !filtersActive();
+        // Which optional stops fold into bundles: grouped by day and type; a group needs 2+ stops, otherwise it stays a normal card
+        const groups = {};
+        if (bundling) {
+          filtered.forEach((it) => {
+            if (it.optional) (groups[bundleKey(it)] = groups[bundleKey(it)] || []).push(it);
+          });
+        }
+        const folded = (it) => it.optional && bundling && groups[bundleKey(it)].length >= 2;
+        // Build the render list: full cards stay in place, each bundle sits where its first stop was
+        const seq = [];
+        const placed = new Set();
+        filtered.forEach((it) => {
+          if (!folded(it)) { seq.push({ item: it }); return; }
+          const key = bundleKey(it);
+          if (placed.has(key)) return;
+          placed.add(key);
+          seq.push({ bundle: key, items: groups[key], day: it.day });
+        });
         let n = 0;
         let prevDay = null;
-        filtered.forEach((item, idx) => {
-          if (item.day !== prevDay) {
+        seq.forEach((entry, idx) => {
+          const day = entry.item ? entry.item.day : entry.day;
+          if (day !== prevDay) {
             n = 0;
             if (isSearching()) {
-              const dObj = DAYS.find((d) => d.id === item.day);
+              const dObj = DAYS.find((d) => d.id === day);
               html += `<div class="day-divider">${escapeHtml(dObj.title)}</div>`;
             }
-            prevDay = item.day;
+            prevDay = day;
           }
-          n += 1;
-          const next = filtered[idx + 1];
-          html += cardHtml(item, String(n).padStart(2, '0'), !next || next.day !== item.day);
+          const next = seq[idx + 1];
+          const isLast = !next || (next.item ? next.item.day : next.day) !== day;
+          if (entry.item) {
+            n += 1;
+            html += cardHtml(entry.item, String(n).padStart(2, '0'), isLast, false);
+          } else {
+            html += bundleHtml(entry.bundle, entry.items, isLast);
+          }
         });
         container.innerHTML = html;
       }
       updateToggleAllLabel(filtered);
     }
 
+    // Keys of the bundles that are on screen for these items (none while a filter or search is active)
+    function bundleKeys(items) {
+      if (filtersActive()) return [];
+      const counts = {};
+      items.forEach((i) => { if (i.optional) counts[bundleKey(i)] = (counts[bundleKey(i)] || 0) + 1; });
+      return Object.keys(counts).filter((k) => counts[k] >= 2);
+    }
+
     function updateToggleAllLabel(filtered) {
       const items = filtered || getFilteredItems();
-      const allOpen = items.length > 0 && items.every((i) => expandedIds.has(i.id));
+      const allOpen = items.length > 0 && items.every((i) => expandedIds.has(i.id)) && bundleKeys(items).every((k) => openBundles.has(k));
       $('toggleAllBtn').textContent = allOpen ? '🎀 Close all' : '🎁 Open all';
       $('toggleAllBtn').hidden = items.length === 0;
     }
@@ -2168,6 +2330,19 @@
       updateToggleAllLabel();
     }
 
+    function toggleBundle(key) {
+      const open = !openBundles.has(key);
+      if (open) openBundles.add(key);
+      else openBundles.delete(key);
+      const sec = document.querySelector(`[data-bundle="${key}"]`);
+      if (sec) {
+        sec.classList.toggle('is-open', open);
+        sec.querySelector(':scope > .card > .accordion-content').classList.toggle('open', open);
+        sec.querySelector('[data-bundle-toggle]').setAttribute('aria-expanded', String(open));
+      }
+      updateToggleAllLabel();
+    }
+
     // --- Toggleable Falling Snowflakes / Flamingos / Palm Leaves ---
     function populateFestiveLayer() {
       const layer = $('festiveLayer');
@@ -2192,6 +2367,8 @@
 
     // --- Event wiring (delegated) ---
     $('cardsContainer').addEventListener('click', (e) => {
+      const bb = e.target.closest('[data-bundle-toggle]');
+      if (bb) { toggleBundle(bb.dataset.bundleToggle); return; }
       const btn = e.target.closest('[data-toggle]');
       if (btn) toggleCard(btn.dataset.toggle);
     });
@@ -2242,11 +2419,13 @@
 
     $('toggleAllBtn').addEventListener('click', () => {
       const visible = getFilteredItems();
-      const allOpen = visible.length > 0 && visible.every((i) => expandedIds.has(i.id));
+      const keys = bundleKeys(visible);
+      const allOpen = visible.length > 0 && visible.every((i) => expandedIds.has(i.id)) && keys.every((k) => openBundles.has(k));
       visible.forEach((i) => {
         if (allOpen) expandedIds.delete(i.id);
         else expandedIds.add(i.id);
       });
+      keys.forEach((k) => (allOpen ? openBundles.delete(k) : openBundles.add(k)));
       renderCards();
     });
 
