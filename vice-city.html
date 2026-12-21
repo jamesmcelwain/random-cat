@@ -565,7 +565,7 @@
         title: "Home → Southbound",
         category: "drive",
         status: "locked",
-        time: "7:00 AM",
+        time: "7:00 AM • Sleigh Launched",
         address: "Everglades City, FL",
         note: "Start on a full tank (SunPass active) • Pack a cooler • Keep bags out of sight at stops • Directions start from your current location",
       },
@@ -575,7 +575,7 @@
         title: "Arrive in Everglades City",
         category: "drive",
         status: "locked",
-        time: "~10:30 AM",
+        time: "~10:30 AM • Welcome to Leonida",
         address: "Everglades City, FL 34139",
         noRoute: true,
         note: "Made it to Everglades City • Havana Cafe, Captain Jack’s, and Wooten’s all happened from here",
@@ -587,7 +587,7 @@
         category: "food",
         status: "locked",
         vegan: true,
-        time: "Lunch • Done ✅",
+        time: "Lunch • Health Restored",
         address: "191 Smallwood Dr, Chokoloskee, FL 34138",
         phone: "239-695-2214",
         website: "https://www.havannacafe.com/",
@@ -600,7 +600,7 @@
         category: "activity",
         status: "locked",
         nature: true,
-        time: "Done ✅ • Combo",
+        time: "Combo Mission • Respect +",
         address: "200 Collier Ave, Everglades City, FL 34139",
         phone: "239-695-4400",
         website: "https://www.captainjacksairboattours.com/",
@@ -613,7 +613,7 @@
         category: "activity",
         status: "locked",
         nature: true,
-        time: "Done ✅ • Airboat and gator show",
+        time: "Side Quest • Gator Whisperer",
         address: "32330 Tamiami Trail E, Ochopee, FL 34141",
         phone: "239-695-2781",
         website: "https://www.wootenseverglades.com/",
@@ -2434,7 +2434,10 @@
       ['verify', '📞 Confirm first'],
     ];
 
+    // Stops already completed on the trip: id -> add here as the days happen
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w']);
     function getStatusBadge(item) {
+      if (DONE.has(item.id)) return { text: '⭐ Mission Passed' };
       if (item.status === 'locked') return { text: '✅ Happening' };
       if (item.status === 'verify') return { text: '📞 Confirm first' };
       return { text: '🤔 Maybe' };
