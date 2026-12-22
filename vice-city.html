@@ -837,6 +837,18 @@
         note: "Vice City turned on the sprinklers while we rode up top • Crew soaked, Little Havana mission skipped • Should have picked the bottom deck",
       },
       {
+        id: "tue-1e",
+        day: "2026-12-22",
+        title: "Art Deco Welcome Center and Gift Shop",
+        category: "activity",
+        status: "locked",
+        time: "Afternoon • Close By",
+        address: "1001 Ocean Dr, Miami Beach, FL 33139",
+        website: "https://www.mdpl.org/",
+        optional: false,
+        note: "Open daily 9:00 AM–5:00 PM • Free visitor center and small Art Deco museum • Guided walking tour departs 10:30 AM daily (about 90 minutes) • Self-guided audio tour also available • Zero driving from Ocean Dr",
+      },
+      {
         id: "tue-diner",
         day: "2026-12-22",
         title: "11th Street Diner",
@@ -874,18 +886,6 @@
         optional: true,
         note: "Listed open 10:30 AM–12:00 AM • Lively Latin and Mexican menu with fajitas, tacos, and nachos • Vegan options: ask the server about plant-based swaps • Right on Ocean Dr with sidewalk seating",
         actionNote: "Confirm hours and vegan modifications with the server.",
-      },
-      {
-        id: "tue-1e",
-        day: "2026-12-22",
-        title: "Art Deco Welcome Center",
-        category: "activity",
-        status: "option",
-        time: "Afternoon • Close By",
-        address: "1001 Ocean Dr, Miami Beach, FL 33139",
-        website: "https://www.mdpl.org/",
-        optional: true,
-        note: "Open daily 9:00 AM–5:00 PM • Free visitor center and small Art Deco museum • Guided walking tour departs 10:30 AM daily (about 90 minutes) • Self-guided audio tour also available • Zero driving from Ocean Dr",
       },
       {
         id: "mon-4",
@@ -2064,7 +2064,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
