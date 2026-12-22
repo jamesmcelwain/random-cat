@@ -717,6 +717,17 @@
         note: "Check-out 11:00 AM Wed Dec 23 • Parking: 7th Street Parking Garage (~3 min walk)",
       },
       {
+        id: "tue-plan",
+        day: "2026-12-22",
+        title: "Game Plan: Burger Shot + Boat (Rideshare)",
+        category: "activity",
+        status: "option",
+        time: "Suggested Plan • Option",
+        address: "322 NW 24th St, Miami, FL 33127",
+        optional: true,
+        note: "11:00 AM: rideshare to Wynwood for Burger Shot at Skinny Louie • 11:45 AM: vegan lunch for Cass at Love Life Cafe • 12:30–2:45 PM: Wynwood Walls and street art • 3:00 PM: rideshare to Bayside and check in by 3:30 • 4:00–5:30 PM: Millionaire’s Row boat cruise • After: wander Bayside, then rideshare back",
+      },
+      {
         id: "tue-1",
         day: "2026-12-22",
         title: "Under the Mango Tree",
@@ -2305,6 +2316,7 @@
       'mon-3b': [25.782, -80.1325],
       'mon-eve-0': [25.7818, -80.1311],
       'mon-beach': [25.7806, -80.1292],
+      'tue-plan': [25.8003, -80.2011],
       'wed-1b': [24.5551, -81.78],
       'wed-2b': [24.5512, -81.8006],
       'wed-8c': [25.0865, -80.4473],
@@ -2723,6 +2735,7 @@
 
     // --- Optional stops fold into bundles by part of the day, placed where they happen in the day's flow ---
     const PARTS = {
+      plan: { icon: '🗺️', label: 'Day plan', short: 'Day plan', rank: -1 },
       bfast: { icon: '🥐', label: 'Breakfast', short: 'Breakfast', rank: 0 },
       am: { icon: '🌅', label: 'Morning', short: 'Morning', rank: 1 },
       lunch: { icon: '🥪', label: 'Lunch', short: 'Lunch', rank: 2 },
@@ -2734,6 +2747,7 @@
     // Which part of the day an optional stop belongs to, read from its time slot
     function partOf(item) {
       const t = String(item.time || '').toLowerCase().trim();
+      if (/^suggested plan/.test(t)) return 'plan';
       if (/^late lunch/.test(t)) return /dinner/.test(t) ? 'dinner' : 'pm';
       if (/^breakfast/.test(t)) return 'bfast';
       if (/^(morning|late morning)/.test(t)) return 'am';
