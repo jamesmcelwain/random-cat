@@ -675,51 +675,24 @@
         note: "Side quest complete: Thai House was a big win • Respect +100 • Hunger meter: full",
       },
       {
-        id: "mon-3c",
-        day: "2026-12-21",
-        title: "Whole Foods Market (Hot and Salad Bar)",
-        category: "food",
-        status: "option",
-        vegan: true,
-        time: "Dinner Option • Open until 11:00 PM",
-        address: "1020 Alton Rd, Miami Beach, FL 33139",
-        phone: "305-938-2800",
-        website: "https://www.wholefoodsmarket.com/stores/southbeach",
-        optional: true,
-        note: "About 15 minutes on foot from the stay • Listed open daily 8:00 AM–11:00 PM • Grab-and-go vegan food from the hot bar, salad bar, and prepared case",
-      },
-      {
         id: "mon-eve-0",
         day: "2026-12-21",
         title: "Versace Mansion (Outside Photo Stop)",
         category: "gta",
-        status: "option",
-        time: "Evening • Free",
+        status: "locked",
+        time: "Night Mission • Sightseeing",
         address: "1116 Ocean Dr, Miami Beach, FL 33139",
-        optional: true,
-        note: "Free to see from the sidewalk • A few minutes up Ocean Dr • The famous former Versace mansion",
+        note: "Seen from the sidewalk • The famous former Versace mansion • Photo evidence secured, no wanted stars",
       },
       {
         id: "mon-eve-1",
         day: "2026-12-21",
         title: "Ocean Drive Art Deco & Vice City Neon Walk",
         category: "gta",
-        status: "option",
-        time: "Evening",
+        status: "locked",
+        time: "Night Mission • Neon Nights",
         address: "736 Ocean Dr, Miami Beach, FL 33139",
-        optional: true,
-        note: "Free • Heads north along Ocean Dr past The Colony Hotel, Lummus Park, and Clevelander • ~1–10 min walk from the Ocean Dr stay • Peak GTA 6 / Vice City neon signs, classic cars, and holiday-lit palm trees",
-      },
-      {
-        id: "mon-eve-4",
-        day: "2026-12-21",
-        title: "Española Way Evening Stroll",
-        category: "activity",
-        status: "option",
-        time: "Evening",
-        address: "Española Way, Miami Beach, FL 33139",
-        optional: true,
-        note: "Free • ~11 min walk from the Ocean Dr stay • Pedestrian-only historic village with glowing overhead string lights, Mediterranean Revival architecture, and street music • Festive holiday vibe and great aesthetic for Cass and Megan",
+        note: "Walked the Ocean Drive neon and Art Deco strip • Vice City vibes unlocked • Night one complete, game saved",
       },
       // Tuesday, Dec 22
       {
@@ -2254,7 +2227,6 @@
       'mon-eve-1': [25.7778, -80.1306],
       'mon-eve-2': [25.7795, -80.1303],
       'mon-eve-3': [25.7860, -80.1322],
-      'mon-eve-4': [25.7871, -80.1329],
       'tue-0': [25.78, -80.13],
       'tue-1': [25.7745, -80.1362],
       'tue-1b': [25.7955, -80.1337],
@@ -2320,7 +2292,6 @@
       'mon-1w': [25.893, -81.348],
       'mon-1p': [25.7825, -80.134],
       'mon-3b': [25.782, -80.1325],
-      'mon-3c': [25.7806, -80.1409],
       'mon-eve-0': [25.7818, -80.1311],
       'wed-1b': [24.5551, -81.78],
       'wed-2b': [24.5512, -81.8006],
@@ -2455,7 +2426,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-eve-1']);
     function getStatusBadge(item) {
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
       if (DONE.has(item.id)) return { text: '⭐ Mission Passed' };
