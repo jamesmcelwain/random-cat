@@ -685,6 +685,17 @@
         note: "Seen from the sidewalk • The famous former Versace mansion • Photo evidence secured, no wanted stars",
       },
       {
+        id: "mon-beach",
+        day: "2026-12-21",
+        title: "Touched the Atlantic (10th St Lifeguard Stand)",
+        category: "activity",
+        status: "locked",
+        nature: true,
+        time: "Night Mission • Ocean Unlocked",
+        address: "10th St Lifeguard Stand, Lummus Park Beach, Miami Beach, FL 33139",
+        note: "Touched the ocean at the 10th St lifeguard stand • Swim stat unlocked • Vice City shoreline: discovered",
+      },
+      {
         id: "mon-eve-1",
         day: "2026-12-21",
         title: "Ocean Drive Art Deco & Vice City Neon Walk",
@@ -2293,6 +2304,7 @@
       'mon-1p': [25.7825, -80.134],
       'mon-3b': [25.782, -80.1325],
       'mon-eve-0': [25.7818, -80.1311],
+      'mon-beach': [25.7806, -80.1292],
       'wed-1b': [24.5551, -81.78],
       'wed-2b': [24.5512, -81.8006],
       'wed-8c': [25.0865, -80.4473],
@@ -2426,7 +2438,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-eve-1']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1']);
     function getStatusBadge(item) {
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
       if (DONE.has(item.id)) return { text: '⭐ Mission Passed' };
