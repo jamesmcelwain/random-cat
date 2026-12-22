@@ -2446,7 +2446,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b']);
     function getStatusBadge(item) {
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
       if (DONE.has(item.id)) return { text: '⭐ Mission Passed' };
