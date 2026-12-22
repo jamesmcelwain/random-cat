@@ -620,6 +620,16 @@
         note: "Airboat round two, this time across the grasslands • Watched the gator show and met the animals • Nobody got eaten, mission success",
       },
       {
+        id: "mon-lion",
+        day: "2026-12-21",
+        title: "NPC Encounter: White Lion Attack Spray",
+        category: "gta",
+        status: "locked",
+        time: "Wooten’s • Side Event",
+        address: "32330 Tamiami Trail E, Ochopee, FL 34141",
+        note: "A big white lion sprayed a family near us • In the scramble to back away, their kid got knocked out cold • Hoping the little one is okay • Lesson learned: never stand behind the lion",
+      },
+      {
         id: "mon-1b",
         day: "2026-12-21",
         title: "Skunk Ape Research Headquarters",
@@ -1913,6 +1923,7 @@
       'tue-1h': [25.7793, -80.1302],
       'tue-5f': [25.7995, -80.199],
       'tue-4k': [25.7833, -80.1321],
+      'mon-lion': [25.8932, -81.3478],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -2069,10 +2080,11 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','mon-npc','tue-murals','tue-4c','tue-zombie','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','mon-npc','tue-murals','tue-4c','tue-zombie','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
+      if (item.id === 'mon-lion') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'mon-npc') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-npc') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
