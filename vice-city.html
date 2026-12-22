@@ -717,6 +717,16 @@
         note: "Check-out 11:00 AM Wed Dec 23 • Parking: 7th Street Parking Garage (~3 min walk)",
       },
       {
+        id: "tue-1f",
+        day: "2026-12-22",
+        title: "Muscle Beach South Beach",
+        category: "activity",
+        status: "locked",
+        time: "Before the Bus • Gains",
+        address: "Ocean Dr at 9th St (Lummus Park), Miami Beach, FL 33139",
+        note: "Checked out Muscle Beach before hopping on the bus • Strength stat: maxed • Side quest complete",
+      },
+      {
         id: "tue-bus",
         day: "2026-12-22",
         title: "Big Bus: Hop On (South Beach Stop)",
@@ -841,17 +851,6 @@
         website: "https://www.mdpl.org/",
         optional: true,
         note: "Open daily 9:00 AM–5:00 PM • Free visitor center and small Art Deco museum • Guided walking tour departs 10:30 AM daily (about 90 minutes) • Self-guided audio tour also available • Zero driving from Ocean Dr",
-      },
-      {
-        id: "tue-1f",
-        day: "2026-12-22",
-        title: "Muscle Beach South Beach",
-        category: "activity",
-        status: "option",
-        time: "Afternoon • Close By",
-        address: "Ocean Dr at 9th St (Lummus Park), Miami Beach, FL 33139",
-        optional: true,
-        note: "Open daily 7:30 AM–sunset • Free outdoor gym on the sand with weights, pull-up bars, and gymnastics rings • Beachfront in Lummus Park along Ocean Dr • Zero driving from the Ocean Dr stay",
       },
       {
         id: "mon-4",
@@ -2026,7 +2025,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-1f']);
     function getStatusBadge(item) {
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
       if (DONE.has(item.id)) return { text: '⭐ Mission Passed' };
