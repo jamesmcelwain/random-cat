@@ -738,19 +738,6 @@
         note: "The crew upgrades to an open-top double-decker • Fast travel, Vice City style",
       },
       {
-        id: "tue-4c",
-        day: "2026-12-22",
-        title: "Wynwood Walls",
-        category: "activity",
-        status: "locked",
-        time: "Wynwood Stop • Street Art",
-        address: "2516 NW 2nd Ave, Miami, FL 33127",
-        phone: "305-576-3334",
-        website: "https://thewynwoodwalls.com/",
-        rating: 4.7,
-        note: "Street art level: walls so loud they have their own soundtrack",
-      },
-      {
         id: "tue-5f",
         day: "2026-12-22",
         title: "Skinny Louie (Burger Shot Pop-Up, Wynwood)",
@@ -775,6 +762,43 @@
         website: "https://www.lovelifecafe.com/",
         rating: 4.6,
         note: "Cass’s refuel stop: a fully plant-based Wynwood favorite",
+      },
+      {
+        id: "tue-murals",
+        day: "2026-12-22",
+        title: "NW 2nd Ave Murals",
+        category: "activity",
+        status: "locked",
+        time: "Next Up • Free Roam",
+        address: "NW 2nd Ave at NW 24th St, Miami, FL 33127",
+        note: "Free open-air gallery just up the block • Walk both sides, the walls face off • Wanted level: paparazzi",
+      },
+      {
+        id: "tue-mog",
+        day: "2026-12-22",
+        title: "Museum of Graffiti",
+        category: "activity",
+        status: "verify",
+        time: "Then • Side Quest",
+        address: "276 NW 26th St, Miami, FL 33127",
+        phone: "786-580-4678",
+        website: "https://museumofgraffiti.com/pages/faq",
+        optional: true,
+        note: "Next door to Wynwood Walls • Indoor graffiti history plus outdoor murals",
+        actionNote: "Call first, listings disagree on Tuesday hours.",
+      },
+      {
+        id: "tue-4c",
+        day: "2026-12-22",
+        title: "Wynwood Walls",
+        category: "activity",
+        status: "locked",
+        time: "Wynwood Stop • Street Art",
+        address: "2516 NW 2nd Ave, Miami, FL 33127",
+        phone: "305-576-3334",
+        website: "https://thewynwoodwalls.com/",
+        rating: 4.7,
+        note: "Street art level: walls so loud they have their own soundtrack",
       },
       {
         id: "tue-6b",
@@ -1873,6 +1897,8 @@
       'tue-1h': [25.7793, -80.1302],
       'tue-5f': [25.7995, -80.199],
       'tue-4k': [25.7833, -80.1321],
+      'tue-murals': [25.8003, -80.1993],
+      'tue-mog': [25.8012, -80.1996],
       'wed-6b': [24.5601, -81.774],
       'wed-6c': [24.5563, -81.79],
       'thu-8c': [25.0944, -80.4438],
@@ -2025,7 +2051,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-1f']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-1f','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
