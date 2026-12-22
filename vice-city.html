@@ -667,13 +667,12 @@
         day: "2026-12-21",
         title: "Thai House South Beach",
         category: "food",
-        status: "option",
+        status: "locked",
         vegan: true,
-        time: "Dinner Option • Open until 11:00 PM",
+        time: "Dinner • Big Win",
         address: "1137 Washington Ave, Miami Beach, FL 33139",
         website: "https://thaihousesouthbeach.com/",
-        optional: true,
-        note: "About 10 minutes on foot from the stay • Listed open Mon 11:30 AM–11:00 PM • Vegan options: tofu curries and stir-fries, so ask for no fish sauce, oyster sauce, or egg",
+        note: "Side quest complete: Thai House was a big win • Respect +100 • Hunger meter: full",
       },
       {
         id: "mon-3c",
@@ -2456,7 +2455,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b']);
     function getStatusBadge(item) {
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
       if (DONE.has(item.id)) return { text: '⭐ Mission Passed' };
