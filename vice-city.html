@@ -766,26 +766,12 @@
       {
         id: "tue-murals",
         day: "2026-12-22",
-        title: "NW 2nd Ave Murals",
+        title: "Wynwood Street Art",
         category: "activity",
         status: "locked",
-        time: "Next Up • Free Roam",
+        time: "Wynwood Stop • Free Roam",
         address: "NW 2nd Ave at NW 24th St, Miami, FL 33127",
-        note: "Free open-air gallery just up the block • Walk both sides, the walls face off • Wanted level: paparazzi",
-      },
-      {
-        id: "tue-mog",
-        day: "2026-12-22",
-        title: "Museum of Graffiti",
-        category: "activity",
-        status: "verify",
-        time: "Then • Side Quest",
-        address: "276 NW 26th St, Miami, FL 33127",
-        phone: "786-580-4678",
-        website: "https://museumofgraffiti.com/pages/faq",
-        optional: true,
-        note: "Next door to Wynwood Walls • Indoor graffiti history plus outdoor murals",
-        actionNote: "Call first, listings disagree on Tuesday hours.",
+        note: "Toured the open-air gallery • Every wall a photo op, wanted level: paparazzi",
       },
       {
         id: "tue-4c",
@@ -1898,7 +1884,6 @@
       'tue-5f': [25.7995, -80.199],
       'tue-4k': [25.7833, -80.1321],
       'tue-murals': [25.8003, -80.1993],
-      'tue-mog': [25.8012, -80.1996],
       'wed-6b': [24.5601, -81.774],
       'wed-6c': [24.5563, -81.79],
       'thu-8c': [25.0944, -80.4438],
@@ -2051,7 +2036,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-1f','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-1f','tue-murals','tue-4c','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
