@@ -787,6 +787,16 @@
         note: "Street art level: walls so loud they have their own soundtrack",
       },
       {
+        id: "tue-zombie",
+        day: "2026-12-22",
+        title: "NPC Encounter: Zombies",
+        category: "gta",
+        status: "locked",
+        time: "Wynwood Bus Stop • Side Event",
+        address: "2450 NW 2nd Ave, Miami, FL 33127",
+        note: "A random NPC called the crew zombies while we waited for the bus • No brains were harmed • Respect level: undead",
+      },
+      {
         id: "tue-6b",
         day: "2026-12-22",
         title: "Domino Park & Calle Ocho (Little Havana)",
@@ -1883,6 +1893,7 @@
       'tue-1h': [25.7793, -80.1302],
       'tue-5f': [25.7995, -80.199],
       'tue-4k': [25.7833, -80.1321],
+      'tue-zombie': [25.8001, -80.1993],
       'tue-murals': [25.8003, -80.1993],
       'wed-6b': [24.5601, -81.774],
       'wed-6c': [24.5563, -81.79],
@@ -2036,9 +2047,10 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-1f','tue-murals','tue-4c','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-1f','tue-murals','tue-4c','tue-zombie','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
+      if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
       if (DONE.has(item.id)) return { text: '⭐ Mission Passed' };
       if (item.status === 'locked') return { text: '✅ Happening' };
