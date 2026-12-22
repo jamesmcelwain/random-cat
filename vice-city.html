@@ -693,7 +693,7 @@
         nature: true,
         time: "Night Mission • Ocean Unlocked",
         address: "10th St Lifeguard Stand, Lummus Park Beach, Miami Beach, FL 33139",
-        note: "Touched the ocean at the 10th St lifeguard stand • Swim stat unlocked • Vice City shoreline: discovered",
+        note: "Achievement unlocked: Touched Sand (like touching grass, but make it Vice City) • Touched the ocean at the 10th St lifeguard stand • Swim stat unlocked • Vice City shoreline: discovered",
       },
       {
         id: "mon-eve-1",
@@ -2027,6 +2027,7 @@
     // Stops already completed on the trip: id -> add here as the days happen
     const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-1f']);
     function getStatusBadge(item) {
+      if (item.id === 'mon-beach') return { text: '🏆 Touched Sand' };
       if (item.id === 'mon-1p') return { text: '💀 Mission Failed' };
       if (DONE.has(item.id)) return { text: '⭐ Mission Passed' };
       if (item.status === 'locked') return { text: '✅ Happening' };
