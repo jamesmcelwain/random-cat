@@ -1058,6 +1058,16 @@
         note: "Open daily 9:00 AM–5:00 PM • Last admission 4:30 PM • Normal hours on Dec 23 (early closing applies only on Christmas Eve and Christmas Day) • Climate-controlled glass habitat with hundreds of butterflies, exotic birds, and flamingos • A typical visit is 45–60 minutes, and re-entry is allowed with your receipt until 4:30 PM • Parking lot next to the conservatory",
       },
       {
+        id: "wed-chosen",
+        day: "2026-12-23",
+        title: "Chosen One: Butterfly Whisperer",
+        category: "gta",
+        status: "locked",
+        time: "~3:00 PM • Rare Drop",
+        address: "1316 Duval St, Key West, FL 33040",
+        note: "Jim was the only one in the crew to have a butterfly land on his hand, and it stayed a few minutes • Jeff got a brief back rider • Respect from the butterfly faction: maxed",
+      },
+      {
         id: "wed-3",
         day: "2026-12-23",
         title: "Southernmost Point & Duval Street Stroll",
@@ -1900,6 +1910,7 @@
       'wed-tumble': [25.7806, -80.13],
       'wed-glitch': [25.7808, -80.131],
       'wed-mm': [24.705, -81.12],
+      'wed-chosen': [24.5478, -81.7966],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -2052,10 +2063,11 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
+      if (item.id === 'wed-chosen') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-tumble') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-glitch') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-singer') return { text: '🏆 Achievement Unlocked' };
