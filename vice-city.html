@@ -997,6 +997,16 @@
         note: "Flamingo power couple Scarlett and Rhett started throwing hands until the attendant broke it up • Two turtles got very friendly, and we had to tell some kids they were playing leap frog • Nature is rated M for Mature",
       },
       {
+        id: "wed-fail",
+        day: "2026-12-23",
+        title: "Mission Failed: Moondog Cafe",
+        category: "gta",
+        status: "locked",
+        time: "~3:20 PM • Wasted",
+        address: "823 Whitehead St, Key West, FL 33040",
+        note: "Rolled up hungry and found it packed • No table, no snacks, straight to respawn at the Hemingway House",
+      },
+      {
         id: "wed-2b",
         day: "2026-12-23",
         title: "Ernest Hemingway Home & Museum",
@@ -1881,6 +1891,7 @@
       'wed-mm': [24.705, -81.12],
       'wed-chosen': [24.5478, -81.7966],
       'wed-wildlife': [24.5479, -81.7967],
+      'wed-fail': [24.5516, -81.8009],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -2034,6 +2045,7 @@
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
+      if (item.id === 'wed-fail') return { text: '❌ Mission Failed' };
       if (item.id === 'wed-wildlife') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-chosen') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-tumble') return { text: '🏆 Achievement Unlocked' };
