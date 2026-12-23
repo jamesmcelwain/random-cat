@@ -849,6 +849,16 @@
         note: "Open daily 9:00 AM–5:00 PM • Free visitor center and small Art Deco museum • Guided walking tour departs 10:30 AM daily (about 90 minutes) • Self-guided audio tour also available • Zero driving from Ocean Dr",
       },
       {
+        id: "tue-lemur",
+        day: "2026-12-22",
+        title: "NPC Encounter: Lemurs in Diapers",
+        category: "gta",
+        status: "locked",
+        time: "On the Way to Dinner • Side Event",
+        address: "Ocean Dr, Miami Beach, FL 33139",
+        note: "A man on a bike rolled by with two lemurs in diapers • He was offering photos to passersby • Only in Vice City",
+      },
+      {
         id: "mon-5",
         day: "2026-12-22",
         title: "Havana 1957 Cuban Cuisine",
@@ -860,6 +870,16 @@
         website: "https://havana1957.com/locations/ocean-drive-1410",
         optional: false,
         note: "Classic Ocean Drive Cuban dining • Right down the strip from the Ocean Dr stay",
+      },
+      {
+        id: "tue-favors",
+        day: "2026-12-22",
+        title: "NPC Encounter: Sketchy Side Quest II",
+        category: "gta",
+        status: "locked",
+        time: "Walk Back • Side Event",
+        address: "Ocean Dr, Miami Beach, FL 33139",
+        note: "More highly illegal party favors offered on the way to the hotel • Side quest declined again • Game saved, crew heading to bed",
       },
       // Wednesday, Dec 23
       {
@@ -1823,6 +1843,8 @@
       'tue-rain': [25.7785, -80.1866],
       'mon-lion': [25.8932, -81.3478],
       'wed-sunrise': [25.7806, -80.1295],
+      'tue-lemur': [25.7805, -80.1303],
+      'tue-favors': [25.7785, -80.1308],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -1975,10 +1997,12 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
+      if (item.id === 'tue-lemur') return { text: '🏆 Achievement Unlocked' };
+      if (item.id === 'tue-favors') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-rain') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'mon-lion') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'mon-npc') return { text: '🏆 Achievement Unlocked' };
