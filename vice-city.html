@@ -1026,7 +1026,17 @@
         status: "locked",
         time: "~4:00 PM • Retry Mission",
         address: "823 Whitehead St, Key West, FL 33040",
-        note: "Cass went back for a rematch and is grabbing Moondog to go • The rest of the crew is still hunting for loot (food)",
+        note: "Cass went back for a rematch and scored Moondog to go • Mission redeemed",
+      },
+      {
+        id: "wed-flash",
+        day: "2026-12-23",
+        title: "NPC Encounter: Surprise Cutscene",
+        category: "gta",
+        status: "locked",
+        time: "~4:05 PM • Mature Content",
+        address: "Duval St, Key West, FL 33040",
+        note: "On the walk to the sleigh, an NPC outside a gentlemen’s club flashed Jim and Meg • Nobody had that on the bingo card",
       },
       {
         id: "wed-3",
@@ -1034,10 +1044,20 @@
         title: "Southernmost Point & Duval Street Stroll",
         category: "gta",
         status: "locked",
-        time: "Next Up • ~4:15 PM",
+        time: "~4:15 PM • Photo Op",
         address: "Whitehead St & South St, Key West, FL 33040",
         optional: false,
-        note: "Walking back to the sleigh by the butterfly place, then the southernmost buoy • End of the map reached",
+        note: "Jim and Meg made it to the southernmost buoy • End of the map officially reached",
+      },
+      {
+        id: "wed-pickup",
+        day: "2026-12-23",
+        title: "Side Quest: Crew Extraction",
+        category: "gta",
+        status: "locked",
+        time: "~4:30 PM • Party Reassembled",
+        address: "823 Whitehead St, Key West, FL 33040",
+        note: "Grabbed the sleigh and scooped up Jeff and Cass at Moondog • Full squad back in the ride",
       },
       {
         id: "wed-d1",
@@ -1902,6 +1922,8 @@
       'wed-d1': [24.5654, -81.7343],
       'wed-d2': [24.6639, -81.5396],
       'wed-d3': [24.7195, -81.079],
+      'wed-flash': [24.549, -81.7975],
+      'wed-pickup': [24.5516, -81.8009],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -2048,12 +2070,13 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-fail') return { text: '❌ Mission Failed' };
       if (item.id === 'wed-redeem') return { text: '🔄 Redemption Arc' };
+      if (item.id === 'wed-flash') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-wildlife') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-chosen') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-tumble') return { text: '🏆 Achievement Unlocked' };
