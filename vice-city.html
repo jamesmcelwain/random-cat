@@ -1134,7 +1134,7 @@
         time: "~12:00 PM • Stop • Open until 2:00",
         address: "100211 Overseas Hwy, Key Largo, FL 33037",
         phone: "(305) 453-4844",
-        note: "Cass’s pick for today’s fuel stop • Old Keys house with a porch and garden seating",
+        note: "Jim scored a slice of key lime pie and reports it was amazing • Sweet loot acquired",
       },
       {
         id: "thu-2",
@@ -1143,7 +1143,7 @@
         category: "activity",
         status: "locked",
         nature: true,
-        time: "~1:30 PM • Side Quest",
+        time: "Next Up • ~1:30 PM",
         address: "93600 Overseas Hwy, Tavernier, FL 33070",
         phone: "305-852-4486",
         website: "https://www.keepthemflying.org/",
@@ -2087,7 +2087,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','wed-publix','thu-breakfast','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','thu-conch','wed-publix','thu-breakfast','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
