@@ -1106,18 +1106,52 @@
       },
       // Thursday, Dec 24
       {
+        id: "thu-conch",
+        day: "2026-12-24",
+        title: "Key Largo Conch House",
+        category: "food",
+        status: "locked",
+        time: "~12:00 PM • Stop • Open until 2:00",
+        address: "100211 Overseas Hwy, Key Largo, FL 33037",
+        phone: "(305) 453-4844",
+        note: "Cass’s pick for today’s fuel stop • Old Keys house with a porch and garden seating",
+      },
+      {
         id: "thu-2",
         day: "2026-12-24",
         title: "Florida Keys Wild Bird Center",
         category: "activity",
-        status: "option",
+        status: "locked",
         nature: true,
-        time: "Morning",
+        time: "~1:30 PM • Side Quest",
         address: "93600 Overseas Hwy, Tavernier, FL 33070",
         phone: "305-852-4486",
         website: "https://www.keepthemflying.org/",
-        optional: true,
+        optional: false,
         note: "Laura Quinn Wild Bird Sanctuary is listed open daily, sunrise to sunset • Top wildlife and birding stop for Cass in the Upper Keys • Boardwalk through mangroves with 40+ non-releasable wild birds and views of Florida Bay • Admission by donation",
+      },
+      {
+        id: "thu-tiki",
+        day: "2026-12-24",
+        title: "Gilbert’s Tiki Bar",
+        category: "activity",
+        status: "locked",
+        time: "~3:30 PM • Open until 5:00",
+        address: "107900 Overseas Hwy, Key Largo, FL 33037",
+        note: "Home base refills on Jewfish Creek • Last call comes early on Christmas Eve, so get there before 5",
+      },
+      {
+        id: "thu-8b",
+        day: "2026-12-24",
+        title: "Caribbean Club (GTA 6’s Rusty Anchor)",
+        category: "gta",
+        status: "locked",
+        time: "~5:15 PM • Sunset Mission",
+        address: "104080 Overseas Hwy, Key Largo, FL 33037",
+        phone: "305-451-4466",
+        website: "https://www.caribbeanclubkl.com/",
+        optional: false,
+        note: "GTA 6’s Rusty Anchor bar is matched to this spot by fan map sites and press reports, though Rockstar has not confirmed it • Reports say the bar now shows Rusty Anchor banners and GTA 6 signs, so expect other fans taking photos • Listed open every day from 7:00 AM until about 1:00 AM, with live music Thursday through Sunday • An older listing showed Christmas Day hours of 4:00 PM to midnight, so check before counting on Friday • Oldest bar in the Upper Keys (since 1938) and a filming location for the 1948 movie Key Largo • Sunset over Florida Bay, a dog-friendly backyard, a food truck on the property most days, and cash only (ATM on site)",
       },
       {
         id: "thu-2b",
@@ -1390,19 +1424,6 @@
         address: "103950 Overseas Hwy, Key Largo, FL 33037",
         optional: true,
         note: "GTA 6’s Brian’s Boat Works and Marina is matched to this marina, and the red sign in the launch trailer is the clue fans point to • Working marina, so view it from the road or the parking lot and ask before walking onto the docks • Exterior stop only, so no opening hours needed • Sundowners is next door, which makes it an easy pairing with the Rusty Anchor bar",
-      },
-      {
-        id: "thu-8b",
-        day: "2026-12-24",
-        title: "Caribbean Club (GTA 6’s Rusty Anchor)",
-        category: "gta",
-        status: "option",
-        time: "Evening • Rusty Anchor sunset drinks",
-        address: "104080 Overseas Hwy, Key Largo, FL 33037",
-        phone: "305-451-4466",
-        website: "https://www.caribbeanclubkl.com/",
-        optional: true,
-        note: "GTA 6’s Rusty Anchor bar is matched to this spot by fan map sites and press reports, though Rockstar has not confirmed it • Reports say the bar now shows Rusty Anchor banners and GTA 6 signs, so expect other fans taking photos • Listed open every day from 7:00 AM until about 1:00 AM, with live music Thursday through Sunday • An older listing showed Christmas Day hours of 4:00 PM to midnight, so check before counting on Friday • Oldest bar in the Upper Keys (since 1938) and a filming location for the 1948 movie Key Largo • Sunset over Florida Bay, a dog-friendly backyard, a food truck on the property most days, and cash only (ATM on site)",
       },
       {
         id: "thu-8c",
@@ -1896,6 +1917,8 @@
       'wed-flash': [24.549, -81.7975],
       'wed-pickup': [24.5516, -81.8009],
       'wed-fish': [24.729, -81.041],
+      'thu-conch': [25.1003, -80.4383],
+      'thu-tiki': [25.1807, -80.3895],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -2042,7 +2065,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
