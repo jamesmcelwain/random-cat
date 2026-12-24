@@ -1082,6 +1082,16 @@
         note: "Late lunch turned dinner once we escaped the Key West crowds • Stone crab appetizer acquired, health bar fully restored",
       },
       {
+        id: "wed-publix",
+        day: "2026-12-23",
+        title: "Side Quest: Publix Supply Run",
+        category: "gta",
+        status: "locked",
+        time: "~7:00 PM • Restock",
+        address: "Overseas Hwy, Key Largo, FL 33037",
+        note: "Quick loot stop on the way to the hotel • Inventory restocked",
+      },
+      {
         id: "wed-8c",
         day: "2026-12-23",
         title: "Arrive in Key Largo",
@@ -1105,6 +1115,16 @@
         note: "Check-in opens 4:00 PM Dec 23 • Check-out 11:00 AM Dec 26 • Front desk is reported open 8:00 AM–9:00 PM daily, so call ahead if you’re running late • On-site marina, beach area, pool, and tiki bar right on Jewfish Creek",
       },
       // Thursday, Dec 24
+      {
+        id: "thu-breakfast",
+        day: "2026-12-24",
+        title: "Continental Breakfast at Gilbert’s",
+        category: "food",
+        status: "locked",
+        time: "~8:30 AM • Health Restored",
+        address: "107900 Overseas Hwy, Key Largo, FL 33037",
+        note: "Christmas Eve spawn point secured • Complimentary continental breakfast, no side mission required",
+      },
       {
         id: "thu-conch",
         day: "2026-12-24",
@@ -1919,6 +1939,8 @@
       'wed-fish': [24.729, -81.041],
       'thu-conch': [25.1003, -80.4383],
       'thu-tiki': [25.1807, -80.3895],
+      'wed-publix': [25.113, -80.428],
+      'thu-breakfast': [25.1807, -80.3895],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -2065,7 +2087,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','wed-publix','thu-breakfast','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
