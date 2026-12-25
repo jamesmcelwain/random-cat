@@ -1228,6 +1228,28 @@
         note: "Christmas Day began with a continental breakfast • Ready to see where the day takes us",
       },
       {
+        id: "fri-ape",
+        day: "2026-12-25",
+        title: "Side Quest: Skunk Ape Walking Challenge",
+        category: "activity",
+        status: "locked",
+        time: "Midday",
+        address: "102601 Overseas Hwy, Key Largo, FL 33037",
+        optional: false,
+        note: "Meg conquered an 8 mile skunk ape walking challenge at Pennekamp • Cryptid stamina: legendary",
+      },
+      {
+        id: "fri-chill",
+        day: "2026-12-25",
+        title: "Side Quest: Operation Veg Out",
+        category: "gta",
+        status: "locked",
+        time: "Midday",
+        address: "107900 Overseas Hwy, Key Largo, FL 33037",
+        optional: false,
+        note: "The rest of us vegged out and messaged family • Christmas wanted level: zero",
+      },
+      {
         id: "fri-a1",
         day: "2026-12-25",
         title: "Harry Harris Park (Beach Picnic)",
@@ -1711,6 +1733,8 @@
       'thu-johns': [25.128, -80.411],
       'thu-gas': [25.14, -80.4],
       'fri-breakfast': [25.1807, -80.3895],
+      'fri-ape': [25.1259, -80.4071],
+      'fri-chill': [25.1807, -80.3895],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -1838,9 +1862,10 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','thu-gas','thu-tiki','fri-breakfast','thu-johns','thu-cargo','thu-2','thu-conch','wed-publix','thu-breakfast','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5','mon-1p','tue-0','tue-bus','wed-mm','wed-fail','wed-redeem','wed-flash']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','fri-ape','fri-chill','thu-gas','thu-tiki','fri-breakfast','thu-johns','thu-cargo','thu-2','thu-conch','wed-publix','thu-breakfast','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5','mon-1p','tue-0','tue-bus','wed-mm','wed-fail','wed-redeem','wed-flash']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
+      if (item.id === 'fri-ape') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-fail') return { text: '❌ Mission Failed' };
       if (item.id === 'wed-redeem') return { text: '🔄 Redemption Arc' };
