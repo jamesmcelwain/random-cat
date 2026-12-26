@@ -1329,6 +1329,17 @@
         note: "Jeff wussed out of peeing on the side of the road, so we made an emergency stop at Sawgrass Recreation Park • Bladder boss defeated",
       },
       {
+        id: "sat-park",
+        day: "2026-12-26",
+        title: "Side Quest: Parking Wars",
+        category: "gta",
+        status: "locked",
+        time: "Midday",
+        address: "5375 Tamiami Trail N, Naples, FL 34108",
+        optional: false,
+        note: "We fought tooth and nail for a parking spot at True Food Kitchen and won • Wanted level dropped to zero",
+      },
+      {
         id: "sat-1b",
         day: "2026-12-26",
         title: "True Food Kitchen",
@@ -1339,7 +1350,7 @@
         address: "5375 Tamiami Trail N Ste E15, Naples, FL 34108",
         rating: 4.3,
         optional: false,
-        note: "We set a course for True Food Kitchen in Naples • Health bar refill incoming",
+        note: "We made it to True Food Kitchen in Naples • Health bar refill unlocked",
       },
       {
         id: "sat-1c",
@@ -1543,6 +1554,7 @@
       'fri-tiki': [25.1807, -80.3895],
       'sat-breakfast': [25.1807, -80.3895],
       'sat-sawgrass': [26.1757, -80.4463],
+      'sat-park': [26.254, -81.8015],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -1667,9 +1679,10 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','fri-tiki','sat-breakfast','mon-1c','sat-sawgrass','fri-anchor','fri-lobster','fri-ape','fri-chill','thu-gas','thu-tiki','fri-breakfast','thu-johns','thu-cargo','thu-2','thu-conch','wed-publix','thu-breakfast','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5','mon-1p','tue-0','tue-bus','wed-mm','wed-fail','wed-redeem','wed-flash']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','sat-park','sat-1b','fri-tiki','sat-breakfast','mon-1c','sat-sawgrass','fri-anchor','fri-lobster','fri-ape','fri-chill','thu-gas','thu-tiki','fri-breakfast','thu-johns','thu-cargo','thu-2','thu-conch','wed-publix','thu-breakfast','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5','mon-1p','tue-0','tue-bus','wed-mm','wed-fail','wed-redeem','wed-flash']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
+      if (item.id === 'sat-park') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'fri-ape') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'tue-zombie') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'wed-fail') return { text: '❌ Mission Failed' };
