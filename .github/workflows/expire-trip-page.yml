@@ -1,10 +1,10 @@
 name: Expire trip page
 
-# Replaces the Vice City trip pages with a blank "trip ended" stub on Dec 28 (09:00 UTC = 4 AM Eastern).
+# Replaces the Vice City trip pages with a blank "trip ended" stub on Jan 10, 2027 (09:00 UTC = 4 AM Eastern).
 # Run it by hand any time from the Actions tab (Run workflow) to expire the page early.
 on:
   schedule:
-    - cron: '0 9 28 12 *'
+    - cron: '0 9 10 1 *'
   workflow_dispatch:
 
 permissions:
