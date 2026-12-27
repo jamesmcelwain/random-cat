@@ -1358,10 +1358,11 @@
         title: "Arrive in Bradenton",
         category: "drive",
         status: "locked",
-        time: "~4:00 PM",
+        time: "Evening",
         address: "Bradenton, FL 34209",
         noRoute: true,
-        note: "About 6 hours after a ~10:00 AM start, including the Micro Center stop • Add about an hour if you take the Naples lunch stop; check-in opens at 3:00 PM, so a later arrival is fine • Dinner ideas are below once you settle in",
+        optional: false,
+        note: "The sleigh pulled into Bradenton • Gulf Coast unlocked",
       },
       {
         id: "sat-2",
@@ -1369,9 +1370,10 @@
         title: "Bradenton Saltwater Pool House",
         category: "lodging",
         status: "locked",
-        time: "Check-In 3:00 PM • 1 Night",
+        time: "Evening",
         address: "Bradenton, FL 34209",
-        note: "Check-in 3:00 PM Dec 26 • Check-out 10:00 AM Dec 27 • One-night return-leg stay • Relax by the saltwater pool before Sunday’s museum finale",
+        optional: false,
+        note: "We checked into our Bradenton pool house • Safehouse secured",
       },
       {
         id: "sat-pool",
@@ -1383,6 +1385,17 @@
         address: "Bradenton, FL",
         optional: false,
         note: "We showed up ready for a heated pool and found an ice bath garnished with leaves • Swim mission failed",
+      },
+      {
+        id: "sat-dinner",
+        day: "2026-12-26",
+        title: "Stone Bowl Pan Asian",
+        category: "food",
+        status: "locked",
+        time: "Evening",
+        address: "5516 Manatee Ave W, Bradenton, FL 34209",
+        optional: false,
+        note: "We ordered Stone Bowl straight to the safehouse • Health bar refill inbound",
       },
       {
         id: "sat-5",
@@ -1397,35 +1410,6 @@
         optional: true,
         note: "Usual hours Mon–Sat 10:00 AM–9:00 PM • Sunday hours are shorter, 11:00 AM–6:00 PM • Anchored by Saks Fifth Avenue, Macy’s, and Dillard’s, with 150+ stores and restaurants • A good way to stretch your legs and get out of the car after the long drive • Just across the county line in Sarasota, so plan on a short drive from Bradenton",
         actionNote: "Confirm Saturday Dec 26 mall hours, since stores can run shorter after Christmas.",
-      },
-      {
-        id: "sat-3",
-        day: "2026-12-26",
-        title: "Poppo’s Taqueria (Anna Maria)",
-        category: "food",
-        status: "verify",
-        vegan: true,
-        time: "Dinner Option",
-        address: "212 Pine Ave Unit C, Anna Maria, FL 34216",
-        phone: "941-254-7941",
-        optional: true,
-        note: "Listed hours 11:00 AM–9:00 PM • Fast-casual organic street tacos, burritos, and bowls • Vegan options: tempeh, guacamole, veggies, and black beans • On Anna Maria Island • Easy order-at-the-counter option after the long drive",
-        actionNote: "Confirm Saturday hours.",
-      },
-      {
-        id: "sat-4",
-        day: "2026-12-26",
-        title: "Lila (Downtown Sarasota)",
-        category: "food",
-        status: "option",
-        vegan: true,
-        time: "Dinner Option",
-        address: "1576 Main St, Sarasota, FL 34236",
-        phone: "941-296-1042",
-        website: "https://www.opentable.com/r/lila-sarasota",
-        rating: 4.8,
-        optional: true,
-        note: "Dinner daily 4:00 PM–9:00 PM • Mostly-vegetable, farm-to-table menu • Vegan options: vegan sushi, salads, and appetizers • A few non-vegan options for everyone else • Reservations recommended",
       },
       // Sunday, Dec 27
       {
@@ -1567,6 +1551,7 @@
       'sat-sawgrass': [26.1757, -80.4463],
       'sat-park': [26.254, -81.8015],
       'sat-pool': [27.4989, -82.5748],
+      'sat-dinner': [27.496161, -82.616995],
       'mon-npc': [25.7808, -80.1305],
       'tue-npc': [25.7806, -80.1295],
       'tue-zombie': [25.8001, -80.1993],
@@ -1598,8 +1583,6 @@
       'sat-1': [25.1763, -80.3665],
       'sat-1b': [26.2224, -81.8040],
       'sat-2': [27.48, -82.66],
-      'sat-3': [27.5313, -82.7342],
-      'sat-4': [27.3365, -82.5390],
       'sun-1': [27.4664, -82.6372],
       'sun-2': [27.3865, -82.5594],
       'sun-3': [27.3869, -82.5597],
@@ -1691,7 +1674,7 @@
     ];
 
     // Stops already completed on the trip: id -> add here as the days happen
-    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','sat-pool','sat-park','sat-1b','fri-tiki','sat-breakfast','mon-1c','sat-sawgrass','fri-anchor','fri-lobster','fri-ape','fri-chill','thu-gas','thu-tiki','fri-breakfast','thu-johns','thu-cargo','thu-2','thu-conch','wed-publix','thu-breakfast','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5','mon-1p','tue-0','tue-bus','wed-mm','wed-fail','wed-redeem','wed-flash']);
+    const DONE = new Set(['mon-0', 'mon-0b', 'mon-lunch-1b', 'mon-1a', 'mon-1w','mon-lion', 'mon-1b', 'mon-2', 'mon-2b', 'mon-3b', 'mon-eve-0', 'mon-beach', 'mon-eve-1', 'tue-npc','tue-1f','sat-1c','sat-2','sat-dinner','sat-pool','sat-park','sat-1b','fri-tiki','sat-breakfast','mon-1c','sat-sawgrass','fri-anchor','fri-lobster','fri-ape','fri-chill','thu-gas','thu-tiki','fri-breakfast','thu-johns','thu-cargo','thu-2','thu-conch','wed-publix','thu-breakfast','wed-8c','wed-9','wed-fish','wed-8b','wed-3','wed-pickup','wed-2b','wed-wildlife','wed-chosen','wed-1b','wed-2','wed-breakfast','wed-1','wed-sunrise','wed-tumble','wed-glitch','tue-singer','tue-lemur','tue-favors','mon-5','tue-1e','mon-npc','tue-murals','tue-4c','tue-zombie','tue-rain','tue-5f','tue-5','mon-1p','tue-0','tue-bus','wed-mm','wed-fail','wed-redeem','wed-flash']);
     function getStatusBadge(item) {
       if (item.id === 'mon-beach') return { text: '🏆 Achievement Unlocked' };
       if (item.id === 'sat-park') return { text: '🏆 Achievement Unlocked' };
